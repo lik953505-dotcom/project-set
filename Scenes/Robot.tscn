@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ba08anbor1t5i"]
+
+[ext_resource type="Texture2D" uid="uid://sdelkyirpjb5" path="res://Assets/Retro-Lines-16x16/Player.png" id="1_g4lcf"]
+[ext_resource type="Script" uid="uid://x60eo3ptae8e" path="res://Scripts/Robot.cs" id="1_kqei7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v1qfn"]
+atlas = ExtResource("1_g4lcf")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hh5uf"]
+atlas = ExtResource("1_g4lcf")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hknda"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v1qfn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hh5uf")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kqei7"]
+radius = 4.0
+height = 14.0
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_kqei7"]
+
+[node name="Robot" type="CharacterBody2D" unique_id=1555567863]
+script = ExtResource("1_kqei7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=597750585]
+texture_filter = 1
+position = Vector2(17, -12)
+sprite_frames = SubResource("SpriteFrames_hknda")
+animation = &"idle"
+frame_progress = 0.78353107
+
+[node name="BodyCollision" type="CollisionShape2D" parent="." unique_id=1153338602]
+position = Vector2(17, -11)
+shape = SubResource("CapsuleShape2D_kqei7")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1329363491]
+replication_config = SubResource("SceneReplicationConfig_kqei7")
