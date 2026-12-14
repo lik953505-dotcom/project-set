@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://3hnpooo1b2u8" path="res://src/Robot.cs" id="1_br0rw"]
 [ext_resource type="Texture2D" uid="uid://o7yvym7jepeu" path="res://assets/image/Characters/Player.png" id="2_ykvnc"]
 
+[ext_resource type="PackedScene" uid="uid://33siaqsgxpt7" path="res://scenes/area_2d.tscn" id="3_1vg6f"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_i42o3"]
 atlas = ExtResource("2_ykvnc")
 region = Rect2(0, 32, 16, 16)
@@ -83,6 +85,10 @@ size = Vector2(6, 12)
 [node name="Robot" type="CharacterBody2D" unique_id=857412747]
 script = ExtResource("1_br0rw")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=395051605]
+scale = Vector2(3, 3)
+zoom = Vector2(2, 2)
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=551834872]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_yqjtg")
@@ -92,6 +98,10 @@ frame_progress = 0.20680475
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=952161864]
 shape = SubResource("RectangleShape2D_ykvnc")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=395051605]
-scale = Vector2(3, 3)
-zoom = Vector2(2, 2)
+[node name="Interaction" type="Node2D" parent="." unique_id=1192680653]
+
+[node name="CarryPoint" type="Marker2D" parent="." unique_id=252389185]
+texture_filter = 1
+position = Vector2(0, -12)
+
+[node name="CarryArea" parent="." instance=ExtResource("3_1vg6f")]

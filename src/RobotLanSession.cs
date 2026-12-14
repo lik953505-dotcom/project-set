@@ -1,7 +1,5 @@
 using Godot;
 
-/// Attach to a CanvasLayer in the level and assign the two existing robot bodies.
-/// This script owns one local GD-Sync session while this level is open.
 public partial class RobotLanSession : CanvasLayer
 {
     [Export] public CharacterBody2D HostRobot { get; set; }
@@ -16,10 +14,25 @@ public partial class RobotLanSession : CanvasLayer
     private bool creating, joined, subscribed;
     private double sendTime;
     private long sequence, lastReceived = -1;
-    private Callable receivePose;
+    private enum CarryAction { None, Grab, StepOff, JumpOff }
+    private enum Carrier { None, Host, Guest }
+
+    private Callable receivePose, requestCarry, receiveCarry;
+    private RobotCarry hostCarry, guestCarry;
+    private Carrier carrier;
+    private long carryRevision, requestedRevision;
+    private CarryAction guestAction;
+    private bool remoteGrounded;
+
+    private Carrier LocalPlayer => creating ? Carrier.Host : Carrier.Guest;
+    private bool LocalIsRider => carrier != Carrier.None && carrier != LocalPlayer;
+    private RobotCarry ActiveCarry => carrier == Carrier.Host ? hostCarry : guestCarry;
+
+    [Export] public float SeparationDistance { get; set; } = 32.0f;
 
     public override void _Ready()
     {
+        ProcessPhysicsPriority = 10;
         BuildMenu();
         if (HostRobot == null || GuestRobot == null || HostRobot == GuestRobot)
         {
@@ -44,6 +57,10 @@ public partial class RobotLanSession : CanvasLayer
 
         receivePose = new Callable(this, nameof(ReceivePose));
         GDSync.ExposeFunction(receivePose);
+        requestCarry = new Callable(this, nameof(RequestCarry));
+        receiveCarry = new Callable(this, nameof(ReceiveCarry));
+        GDSync.ExposeFunction(requestCarry);
+        GDSync.ExposeFunction(receiveCarry);
         GDSync.StartLocalMultiplayer();
     }
 
@@ -127,11 +144,14 @@ public partial class RobotLanSession : CanvasLayer
             localCamera.MakeCurrent();
         }
 
-        // Robot.cs continues reading the keyboard on just the locally owned body.
         localRobot.SetPhysicsProcess(true);
         remoteRobot.SetPhysicsProcess(false);
         remoteRobot.ProcessMode = ProcessModeEnum.Disabled;
         remoteRobot.Hide();
+        hostCarry = HostRobot.GetNode<RobotCarry>("CarryArea");
+        guestCarry = GuestRobot.GetNode<RobotCarry>("CarryArea");
+        hostCarry.Configure(HostRobot, GuestRobot, controlsRider: !creating);
+        guestCarry.Configure(GuestRobot, HostRobot, controlsRider: creating);
         joined = true;
         controls.Hide();
         status.Text = $"Joined {name}. You control {localRobot.Name}. Waiting for teammate...";
@@ -142,32 +162,157 @@ public partial class RobotLanSession : CanvasLayer
         if (!joined || GDSync.GetLobbyPlayerCount() < 2)
             return;
 
-        sendTime += delta;
-        if (sendTime < 1.0 / 20.0)
-            return;
-        sendTime = 0;
+        var action = ReadCarryAction();
+        if (action != CarryAction.None)
+        {
+            if (creating)
+                HandleCarry(Carrier.Host, action);
+            else
+            {
+                if (action == CarryAction.Grab)
+                    SendPose();
+                GDSync.CallFunc(requestCarry, carryRevision, (int)action);
+            }
+        }
+        if (creating && guestAction != CarryAction.None)
+        {
+            if (requestedRevision == carryRevision)
+                HandleCarry(Carrier.Guest, guestAction);
+            guestAction = CarryAction.None;
+        }
 
+        if (carrier != Carrier.None)
+            ActiveCarry.Follow();
+        if (LocalIsRider)
+            return;
+        sendTime += delta;
+        if (sendTime >= 1.0 / 20.0)
+        {
+            sendTime = 0;
+            SendPose();
+        }
+    }
+
+    private CarryAction ReadCarryAction()
+    {
+        if (LocalIsRider && Input.IsActionJustPressed("jump"))
+            return CarryAction.JumpOff;
+        if (!Input.IsActionJustPressed("Stack"))
+            return CarryAction.None;
+        if (LocalIsRider)
+            return CarryAction.StepOff;
+        return carrier == Carrier.None ? CarryAction.Grab : CarryAction.None;
+    }
+
+    public void RequestCarry(long revision, int action)
+    {
+        if (!joined || !creating || revision != carryRevision ||
+            action < (int)CarryAction.Grab || action > (int)CarryAction.JumpOff)
+            return;
+        guestAction = (CarryAction)action;
+        requestedRevision = revision;
+    }
+
+    private void HandleCarry(Carrier actor, CarryAction action)
+    {
+        if (!remoteRobot.Visible)
+            return;
+        if (action == CarryAction.Grab)
+        {
+            if (carrier != Carrier.None)
+                return;
+            bool hostActs = actor == Carrier.Host;
+            var area = hostActs ? hostCarry : guestCarry;
+            if (area.CanLift(hostActs ? HostRobot.IsOnFloor() : remoteGrounded))
+            {
+                var body = hostActs ? HostRobot : GuestRobot;
+                PublishCarry(actor, body.GlobalPosition, body.Velocity);
+            }
+            return;
+        }
+        if (carrier == Carrier.None || actor == carrier)
+            return;
+        var carrierBody = carrier == Carrier.Host ? HostRobot : GuestRobot;
+        Vector2 position = ActiveCarry.CarryPosition;
+        Vector2 velocity = carrierBody.Velocity;
+        if (action == CarryAction.JumpOff)
+            velocity.Y = Mathf.Min(velocity.Y, 0f) + Robot.JumpVelocity;
+        else
+        {
+            float offset = ActiveCarry.FindStepOffset(SeparationDistance);
+            if (offset == 0f)
+                return;
+            position.X += offset;
+        }
+        PublishCarry(Carrier.None, position, velocity);
+    }
+
+    private void PublishCarry(Carrier next, Vector2 position, Vector2 velocity)
+    {
+        ApplyCarry(carryRevision + 1, next, position, velocity);
+        GDSync.CallFunc(receiveCarry, carryRevision, (int)next, position, velocity);
+    }
+
+    public void ReceiveCarry(long revision, int next, Vector2 position, Vector2 velocity)
+    {
+        if (!joined || creating || revision <= carryRevision ||
+            next < (int)Carrier.None || next > (int)Carrier.Guest)
+            return;
+        ShowRemote();
+        ApplyCarry(revision, (Carrier)next, position, velocity);
+    }
+
+    private void ApplyCarry(long revision, Carrier next, Vector2 position, Vector2 velocity)
+    {
+        if (carrier != Carrier.None)
+            ActiveCarry.SetAttached(false, position, velocity);
+        carrier = next;
+        carryRevision = revision;
+        if (carrier != Carrier.None)
+        {
+            if (carrier != LocalPlayer)
+            {
+                remoteRobot.GlobalPosition = position;
+                remoteRobot.Velocity = velocity;
+            }
+            ActiveCarry.SetAttached(true, Vector2.Zero, Vector2.Zero);
+        }
+        status.Text = LocalIsRider ? "W: jump off. Q: step off."
+            : carrier == Carrier.None ? "Move close and press Q to grab." : "Carrying teammate.";
+    }
+
+    private void SendPose()
+    {
         string animation = localSprite == null ? "" : localSprite.Animation.ToString();
-        GDSync.CallFunc(receivePose, ++sequence, localRobot.GlobalPosition,
-    localRobot.Velocity, animation, localSprite?.Frame ?? 0, localSprite?.FlipH ?? false);
+        GDSync.CallFunc(receivePose, ++sequence, localRobot.GlobalPosition, localRobot.Velocity,
+            animation, localSprite?.Frame ?? 0, localSprite?.FlipH ?? false,
+            carryRevision, localRobot.IsOnFloor());
+    }
+
+    private void ShowRemote()
+    {
+        if (remoteRobot.Visible)
+            return;
+        remoteRobot.ProcessMode = ProcessModeEnum.Inherit;
+        remoteRobot.SetPhysicsProcess(false);
+        remoteRobot.Show();
+        status.Text = "Connected. Move close and press Q to grab.";
     }
 
     public void ReceivePose(long number, Vector2 position, Vector2 velocity,
-        string animation, int frame, bool flipH)
+        string animation, int frame, bool flipH, long revision, bool grounded)
     {
-        if (!joined || number <= lastReceived)
+        if (!joined || number <= lastReceived || revision != carryRevision)
             return;
         lastReceived = number;
-
+        if (carrier == LocalPlayer)
+            return;
+        ShowRemote();
+        remoteGrounded = grounded;
         remoteRobot.GlobalPosition = position;
         remoteRobot.Velocity = velocity;
-        if (!remoteRobot.Visible)
-        {
-            remoteRobot.ProcessMode = ProcessModeEnum.Inherit;
-            remoteRobot.SetPhysicsProcess(false);
-            remoteRobot.Show();
-            status.Text = $"Connected. You control {localRobot.Name}.";
-        }
+        if (LocalIsRider)
+            ActiveCarry.Follow();
         if (remoteSprite != null && remoteSprite.SpriteFrames != null &&
             remoteSprite.SpriteFrames.HasAnimation(animation))
         {
@@ -178,12 +323,23 @@ public partial class RobotLanSession : CanvasLayer
         }
     }
 
+    private void ResetCarry()
+    {
+        if (carrier != Carrier.None)
+            ActiveCarry.SetAttached(false, ActiveCarry.CarryPosition, Vector2.Zero);
+        carrier = Carrier.None;
+        carryRevision = 0;
+        guestAction = CarryAction.None;
+        remoteGrounded = false;
+    }
+
     private void OnClientLeft(int clientId)
     {
         if (!joined || clientId == GDSync.GetClientID())
             return;
         remoteRobot.Hide();
         remoteRobot.ProcessMode = ProcessModeEnum.Disabled;
+        ResetCarry();
         lastReceived = -1;
         status.Text = "Teammate left the room.";
     }
@@ -197,6 +353,7 @@ public partial class RobotLanSession : CanvasLayer
     {
         if (joined)
         {
+            ResetCarry();
             remoteRobot.Hide();
             remoteRobot.ProcessMode = ProcessModeEnum.Disabled;
             localRobot.SetPhysicsProcess(false);
@@ -218,6 +375,8 @@ public partial class RobotLanSession : CanvasLayer
         GDSync.LobbyCreationFailed -= OnRoomError;
         GDSync.LobbyJoinFailed -= OnRoomError;
         GDSync.ClientLeft -= OnClientLeft;
+        GDSync.HideFunction(requestCarry);
+        GDSync.HideFunction(receiveCarry);
         GDSync.HideFunction(receivePose);
         GDSync.StopMultiplayer();
     }

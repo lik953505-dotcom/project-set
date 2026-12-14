@@ -1,76 +1,39 @@
 using Godot;
-using System;
 
 public partial class Robot : CharacterBody2D
 {
-	public const float Speed = 250.0f;
-	public const float JumpVelocity = -750.0f;
-	private AnimatedSprite2D _sprite;
+    public const float Speed = 250.0f;
+    public const float JumpVelocity = -750.0f;
 
-	public override void _Ready()
-	{
-		_sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-	}
+    private AnimatedSprite2D sprite;
 
-	public override void _PhysicsProcess(double delta)
-	{
-		// add animation
-		if (!IsOnFloor())
-		{
-			_sprite.Play("jump");
-		}
-		else if (!Mathf.IsZeroApprox(Velocity.X))
-		{
-			_sprite.Play("walk");
-		}
-		else
-		{
-			_sprite.Play("idle");
-		}
+    public override void _Ready()
+    {
+        sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+    }
 
+    public override void _PhysicsProcess(double delta)
+    {
+        Vector2 velocity = Velocity;
+        float direction = Input.GetAxis("left", "right");
+        velocity.X = direction * Speed;
 
-		Vector2 velocity = Velocity;
+        if (!IsOnFloor())
+            velocity += GetGravity() * (float)delta;
+        else if (Input.IsActionJustPressed("jump"))
+            velocity.Y = JumpVelocity;
 
-		// Add the gravity.
-		if (!IsOnFloor())
-		{
-			velocity += GetGravity() * (float)delta;
-		}
+        Velocity = velocity;
+        MoveAndSlide();
 
-		// Handle Jump.
-		if (Input.IsActionJustPressed("jump") && IsOnFloor())
-		{
-			velocity.Y = JumpVelocity;
-		}
+        if (direction != 0f)
+            sprite.FlipH = direction < 0f;
 
-		// Get the input direction and handle the movement/deceleration.
-		// As good practice, you should replace UI actions with custom gameplay actions.
-		float direction = Input.GetAxis("left", "right");
-
-		// direction gives -1, 0, 1
-		if (direction != 0f)
-		{
-			velocity.X = direction * Speed;
-		}
-		else
-		{
-			velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
-		}
-
-		Velocity = velocity;
-
-		MoveAndSlide();
-		// physic finished here
-
-		// flip animation
-		if (direction == 1f){
-			_sprite.FlipH = false;
-		}
-		if (direction == -1f)
-		{
-			_sprite.FlipH = true;
-		}
-		
-		
-	}
+        if (!IsOnFloor())
+            sprite.Play("jump");
+        else if (Mathf.IsZeroApprox(Velocity.X))
+            sprite.Play("idle");
+        else
+            sprite.Play("walk");
+    }
 }

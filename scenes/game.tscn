@@ -6,4 +6,6 @@
 [node name="Game" type="Node2D" unique_id=784956701]
 script = ExtResource("1_yqjtg")
 
+[node name="Node2D" type="Node2D" parent="." unique_id=295046870]
+
 [node name="LevelRoot" parent="." unique_id=1389635528 instance=ExtResource("2_yqjtg")]

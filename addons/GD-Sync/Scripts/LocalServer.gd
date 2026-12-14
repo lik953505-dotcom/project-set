@@ -286,9 +286,9 @@ func _is_local_address(ip : String) -> bool:
 
 func _ingest_local_broadcasts() -> void:
 	while local_peer.get_available_packet_count() > 0:
+		var bytes : PackedByteArray = local_peer.get_packet()
 		var server_ip : String = local_peer.get_packet_ip()
 		var port : int = local_peer.get_packet_port()
-		var bytes : PackedByteArray = local_peer.get_packet()
 		
 		if server_ip == '' or port <= 0:
 			continue
@@ -328,10 +328,11 @@ func perform_local_scan() -> void:
 			lobby_dict["IP"] = found_lobbies[local_lobby_name].get("IP", "127.0.0.1")
 			lobby_dict["DetectionTime"] = Time.get_unix_time_from_system()
 			found_lobbies[local_lobby_name] = lobby_dict
+		var packet := var_to_bytes(get_lobby_dictionary())
 		for port in range(min_port_range, max_port_range):
-			var bind_error : int = local_peer.set_dest_address("255.255.255.255", port)
-			if bind_error == OK:
-				local_peer.put_packet(var_to_bytes(get_lobby_dictionary()))
+			for address in ["255.255.255.255", "127.0.0.1"]:
+				if local_peer.set_dest_address(address, port) == OK:
+					local_peer.put_packet(packet)
 
 func is_local_server() -> bool:
 	return local_lobby_name != ""
