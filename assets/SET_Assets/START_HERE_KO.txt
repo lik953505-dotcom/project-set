@@ -1,0 +1,52 @@
+Project S.E.T. — 선택한 배경 / 발판 / 장식 후보
+
+프로젝트 위치: /Users/hajimin/project-set-1
+Godot 경로: res://assets/SET_Assets/
+현재 맵에 배치한 것이 아니라, FileSystem에서 선택해 사용할 수 있게 가져온 에셋 후보입니다.
+
+CH1_Discarded_Earth
+- Backgrounds/01_Forest_EderMuniz: 숲 실루엣과 빛. 시작 지역의 따뜻함과 잊힌 지구 분위기.
+- Backgrounds/02_Distant_City_Karsiori: 버려진 도시의 먼 스카이라인 대안.
+- Platforms/Anokolisa: 16px 자연 지형.
+- Decorations/Anokolisa: 나무·바위. 자연과 폐허를 연결하는 장식.
+- 숲과 도시 중 방의 주제에 맞는 배경 하나를 기본으로 선택합니다.
+
+CH2_The_Purge
+- Backgrounds/01_Industrial_Ansimuz: 가장 추천. 폐공장 실루엣 + 여러 거리의 배경.
+- Backgrounds/02_Caves_SzadiArt: 지하/침수 구역용 동굴 배경 2개.
+- Platforms/SzadiArt: 16px 동굴 지형.
+- Decorations/SzadiArt: 바위/동굴 환경 장식.
+- 산업 발판은 Shared_16px_Industrial을 사용합니다.
+
+CH3_The_Old_Mission
+- Backgrounds/01_Blue_Space_Ansimuz: 차가운 우주/별 배경. 발사장 창문 너머에 사용.
+- Backgrounds/02_Distant_Space_Ansimuz: 어두운 우주 배경 대안.
+- Decorations/TPC_Station_Panels.png: 창문·패널·콘솔·별 배경 부품.
+  TPC는 16px terrain 시트가 아닙니다. Sprite2D의 영역/AtlasTexture로 장식만 골라 사용합니다.
+- 산업 발판은 Shared_16px_Industrial을 사용해 스타일을 통일합니다.
+
+Shared_16px_Industrial
+- IndustrialPunk_Tileset.png: 캐릭터가 없는 16px 산업 타일·건물·금속·전선 시트.
+- 기본 색상이 밝으므로 어두운 중성 타일 위주로 선택합니다.
+- 도시·공장·교통역에 공통 사용하면 서로 다른 팩을 섞는 느낌이 줄어듭니다.
+
+고정 조건
+- 1280 x 720 유지.
+- Player/TileMapLayer Scale (3, 3), 원본 terrain 16 x 16 유지.
+- 배경 이미지는 16px일 필요가 없고, 별도 스케일/크롭/반복으로 맞춥니다.
+- 이번 작업에서는 맵/충돌/룸 이동/스크립트/프로젝트 설정을 변경하지 않았습니다.
+
+제외한 것
+- 캐릭터, 적, HUD, 캐릭터 애니메이션, 음악, PSD/Aseprite 원본, ZIP, 광고 이미지, 미리보기.
+- 캐릭터가 함께 들어 있는 0x72 통합 시트와 32px Atomic Realm 팩도 프로젝트 후보에서 제외.
+- 전체 원본은 Downloads/SET_Assets에 보관되어 있습니다.
+
+크레딧 / 권한
+- Eder Muniz: 크레딧 필수. Forest background by Eder Muniz (edermunizz.itch.io).
+  원본 에셋 재배포 금지. 공개 저장소에 raw 파일 업로드하지 마세요.
+- Anokolisa: 원본 Terms 파일 참조. 에셋 자체 판매 금지.
+- SzadiArt: https://szadiart.itch.io/pixel-fantasy-caves — 페이지의 개인/상업 이용 허용 조건 참조.
+- Karsiori / GiMiCkO: 공식 페이지 CC0. 출처 파일 보관.
+- Ansimuz: 포함된 LICENSE.pdf CC0. Industrial 페이지 표기 차이가 있어 출처/크레딧도 유지 권장.
+- TPC: 공식 페이지에서 무료 상업 사용/수정 허용, 크레딧 권장. CC0로 단정하지 않음.
+이 폴더는 팀 프로젝트용 개인 작업 자료이며 재배포용 에셋 팩이 아닙니다.

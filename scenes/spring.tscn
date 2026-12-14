@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://dvqpbh8jk8ao"]
+
+[ext_resource type="Texture2D" uid="uid://d3nf3r3o0iwf1" path="res://assets/image/Spring/Idle.png" id="2_idle"]
+[ext_resource type="Texture2D" uid="uid://df3mxw22kbk3y" path="res://assets/image/Spring/Jump (28x28).png" id="3_bounce"]
+[ext_resource type="AudioStream" uid="uid://r3rlr2ybjvn5" path="res://assets/Audio/power_up.wav" id="4_audio"]
+
+[ext_resource type="Script" path="res://src/Spring.cs" id="5_spring_script"]
+
+[sub_resource type="AtlasTexture" id="Bounce0"]
+atlas = ExtResource("3_bounce")
+region = Rect2(0, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="Bounce1"]
+atlas = ExtResource("3_bounce")
+region = Rect2(28, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="Bounce2"]
+atlas = ExtResource("3_bounce")
+region = Rect2(56, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="Bounce3"]
+atlas = ExtResource("3_bounce")
+region = Rect2(84, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="Bounce4"]
+atlas = ExtResource("3_bounce")
+region = Rect2(112, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="Bounce5"]
+atlas = ExtResource("3_bounce")
+region = Rect2(140, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="Bounce6"]
+atlas = ExtResource("3_bounce")
+region = Rect2(168, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="Bounce7"]
+atlas = ExtResource("3_bounce")
+region = Rect2(196, 0, 28, 28)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Bounce0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Bounce1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Bounce2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Bounce3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Bounce4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Bounce5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Bounce6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Bounce7")
+}],
+"loop": 0,
+"name": &"bounce",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="Trigger"]
+size = Vector2(22, 4)
+
+[node name="Spring" type="Area2D" unique_id=1373890368]
+texture_filter = 1
+scale = Vector2(3, 3)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("5_spring_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1935111971]
+position = Vector2(0, -14)
+sprite_frames = SubResource("Frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=648908146]
+position = Vector2(-0.5, -10)
+shape = SubResource("Trigger")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1983708686]
+stream = ExtResource("4_audio")

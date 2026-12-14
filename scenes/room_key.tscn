@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dl403ahm1ay2j"]
+
+[ext_resource type="Script" uid="uid://fdd666cmnigc" path="res://src/RoomKey.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bgm3iii7mc8mr" path="res://assets/Project_SET/01_Forgotten_Earth/Props.png" id="2_art"]
+
+[sub_resource type="AtlasTexture" id="KeyArt"]
+atlas = ExtResource("2_art")
+region = Rect2(880, 150, 240, 140)
+
+[sub_resource type="RectangleShape2D" id="PickupShape"]
+size = Vector2(16, 12)
+
+[node name="RoomKey" type="Area2D" unique_id=488541368]
+scale = Vector2(3, 3)
+collision_layer = 0
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2094099064]
+scale = Vector2(0.06666667, 0.06666667)
+texture = SubResource("KeyArt")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=624692196]
+shape = SubResource("PickupShape")
+
+[node name="Label" type="Label" parent="." unique_id=1845942257]
+offset_left = -16.0
+offset_top = -18.0
+offset_right = 16.0
+offset_bottom = -8.0
+theme_override_font_sizes/font_size = 6
+text = "KEY"
+horizontal_alignment = 1

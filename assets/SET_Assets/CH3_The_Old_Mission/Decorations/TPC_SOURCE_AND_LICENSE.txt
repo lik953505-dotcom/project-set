@@ -1,0 +1,13 @@
+2D Space Station Tile Set and Assets
+Creator: The Pixelist Creator / TPC
+Official source: https://thepixelistcreator.itch.io/2d-space-station-tile-set-and-assets
+Checked: 2026-12-11 (Toronto)
+Download cost: $0; no paid expansion purchased
+
+Included: PNG atlas 806 x 844 with starfield, station panels, windows, consoles and elevator parts.
+
+License: Official page permits free commercial use and modification; credit appreciated. This is custom permission, not claimed as CC0.
+
+Project use: Secondary background and prop candidate. Atlas is not a clean 16 x 16 terrain sheet: manually select regions for Sprite2D/AtlasTexture. Do not replace the team 16px terrain grid with this atlas.
+
+This folder is a private local working collection. Original creator retains rights where applicable.
