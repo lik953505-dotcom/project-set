@@ -1,5 +1,4 @@
 using Godot;
-using System.Collections.Generic;
 
 public partial class LevelManager : Node2D
 {
@@ -16,8 +15,6 @@ public partial class LevelManager : Node2D
 
 	private double _exitCooldown = 1.0;
 	private Callable _receiveRoom;
-	private Callable _receiveKey;
-	private readonly HashSet<string> _collectedKeys = new();
 	private Label _roomLabel;
 
 	private const int CopyFlags = (int)(
@@ -63,8 +60,6 @@ public partial class LevelManager : Node2D
 
 			GDSync.ExposeFunction(_receiveRoom, GDSync.EXPOSE_PERMISSION.HOST);
 
-			_receiveKey = new Callable(this, nameof(ReceiveKey));
-			GDSync.ExposeFunction(_receiveKey, GDSync.EXPOSE_PERMISSION.HOST);
 			GDSync.ClientJoined += OnClientJoined;
 		}
 	}
@@ -74,35 +69,9 @@ public partial class LevelManager : Node2D
 		_exitCooldown = Mathf.Max(0, _exitCooldown - delta);
 	}
 
-
-	public bool HasKey(string keyId) => _collectedKeys.Contains(keyId);
-
-	public void TryCollectKey(RoomKey key)
-	{
-		if (IsChanging || HasKey(key.KeyId) || string.IsNullOrWhiteSpace(key.KeyId)) return;
-		if (UseLan && (!GDSync.IsActive() || !GDSync.IsHost() || GDSync.GetLobbyPlayerCount() != 2)) return;
-		foreach (var robot in _robots)
-		{
-			if (!robot.Visible || !key.ContainsRobot(robot)) continue;
-			ReceiveKey(key.KeyId);
-			if (UseLan && GDSync.IsActive()) GDSync.CallFunc(_receiveKey, key.KeyId);
-			return;
-		}
-	}
-
-	// Host-only exposed function. Keys belong to the team and survive room reloads.
-	public void ReceiveKey(string keyId)
-	{
-		if (string.IsNullOrWhiteSpace(keyId)) return;
-		_collectedKeys.Add(keyId);
-		foreach (Node node in GetTree().GetNodesInGroup("room_keys"))
-			if (node is RoomKey key) key.Refresh();
-		if (_roomLabel != null) UpdateLabel();
-	}
-
 	public void TryExit(LevelExit exit)
 	{
-		if (IsChanging || _exitCooldown > 0 || !exit.CanOpen)
+		if (IsChanging || _exitCooldown > 0)
 			return;
 
 		// Only the host decides when both players can leave.
@@ -231,7 +200,7 @@ public partial class LevelManager : Node2D
 		// Let the physics engine register the new map.
 		await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
 
-		await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+		await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame	);
 
 		if (!IsInsideTree())
 			return;
@@ -256,22 +225,19 @@ public partial class LevelManager : Node2D
 		};
 
 		_roomLabel.Text =
-			$"{CurrentRoom + 1}/3  {title}" + "  |  Find key, then BOTH meet at exit" + $"  |  Team keys: {_collectedKeys.Count}";
+			$"{CurrentRoom + 1}/3  {title}" + "  |  Meet at the marked exit";
 	}
 
 	private async void OnClientJoined(int clientId)
 	{
-		if (!GDSync.IsHost())
+		if (!GDSync.IsHost() || CurrentRoom == 0)
 			return;
 
 		await ToSignal(GetTree().CreateTimer(0.4), Timer.SignalName.Timeout);
 
 		if (IsInsideTree() && GDSync.IsActive() && GDSync.IsHost())
 		{
-			foreach (string keyId in _collectedKeys)
-				GDSync.CallFuncOn(clientId, _receiveKey, keyId);
-			if (CurrentRoom != 0)
-				GDSync.CallFuncOn(clientId, _receiveRoom, CurrentRoom, "Left");
+			GDSync.CallFuncOn( clientId, _receiveRoom, CurrentRoom, "Left");
 		}
 	}
 
@@ -281,7 +247,6 @@ public partial class LevelManager : Node2D
 		{
 			GDSync.ClientJoined -= OnClientJoined;
 			GDSync.HideFunction(_receiveRoom);
-			GDSync.HideFunction(_receiveKey);
 		}
 
 		if (GodotObject.IsInstanceValid(_startTemplate))
