@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c8wnxy80iq6qv" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
 [ext_resource type="PackedScene" uid="uid://3k6ywanpeymi" path="res://scenes/Objects/room_key.tscn" id="play_key"]
 [ext_resource type="PackedScene" uid="uid://dvqpbh8jk8ao" path="res://scenes/Objects/spring.tscn" id="play_spring"]
-[ext_resource type="Texture2D" uid="uid://clmfgkrq1wgeo" path="res://assets/Platforms/Shared/Tilemap/tilemap_packed.png" id="terrain_1_1vg6f"]
+[ext_resource type="Texture2D" uid="uid://clmfgkrq1wgeo" path="res://assets/Sprites/Shared/Tilemap/tilemap_packed.png" id="terrain_1_1vg6f"]
 
 [sub_resource type="TileSetAtlasSource" id="terrain_TileSetAtlasSource_w3gk0"]
 texture = ExtResource("terrain_1_1vg6f")

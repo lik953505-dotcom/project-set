@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dt0kn3s4vwupw"]
 
-[ext_resource type="Texture2D" uid="uid://clmfgkrq1wgeo" path="res://assets/Platforms/Shared/Tilemap/tilemap_packed.png" id="1_1vg6f"]
+[ext_resource type="Texture2D" uid="uid://clmfgkrq1wgeo" path="res://assets/Sprites/Shared/Tilemap/tilemap_packed.png" id="1_1vg6f"]
 [ext_resource type="PackedScene" path="res://scenes/Robot/robot.tscn" id="2_w3gk0"]
 [ext_resource type="Script" path="res://src/Network/RobotLanSession.cs" id="3_w3gk0"]
 [ext_resource type="Script" path="res://src/Level/LevelManager.cs" id="room_manager"]

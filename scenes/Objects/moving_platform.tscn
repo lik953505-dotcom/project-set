@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b02g8kq85aopf"]
 
 [ext_resource type="Script" path="res://src/LevelObjects/MovingPlatform.cs" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://clmfgkrq1wgeo" path="res://assets/Platforms/Shared/Tilemap/tilemap_packed.png" id="2_existing"]
+[ext_resource type="Texture2D" uid="uid://clmfgkrq1wgeo" path="res://assets/Sprites/Shared/Tilemap/tilemap_packed.png" id="2_existing"]
 
 [sub_resource type="TileSetAtlasSource" id="ExistingAtlas"]
 texture = ExtResource("2_existing")

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://3k6ywanpeymi" path="res://scenes/Objects/room_key.tscn" id="play_key"]
 [ext_resource type="PackedScene" uid="uid://dvqpbh8jk8ao" path="res://scenes/Objects/spring.tscn" id="play_spring"]
 [ext_resource type="Texture2D" uid="uid://pw2khvg4tf7y" path="res://assets/Backgrounds/Shared/RoomHorizons/relay_cistern_horizon.png" id="terrain_1_er142"]
-[ext_resource type="Texture2D" uid="uid://clmfgkrq1wgeo" path="res://assets/Platforms/Shared/Tilemap/tilemap_packed.png" id="terrain_2_si05f"]
+[ext_resource type="Texture2D" uid="uid://clmfgkrq1wgeo" path="res://assets/Sprites/Shared/Tilemap/tilemap_packed.png" id="terrain_2_si05f"]
 [ext_resource type="PackedScene" uid="uid://b02g8kq85aopf" path="res://scenes/Objects/moving_platform.tscn" id="terrain_7_ux4wf"]
 
 [sub_resource type="Gradient" id="terrain_Gradient_soft_light"]
