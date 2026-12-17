@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://3k6ywanpeymi"]
 
 [ext_resource type="Script" path="res://src/LevelObjects/RoomKey.cs" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/Project_SET/01_Forgotten_Earth/Props.png" id="2_art"]
+[ext_resource type="Texture2D" path="res://assets/Objects/CH1_Earth/ProjectSET/Props.png" id="2_art"]
 
 [sub_resource type="AtlasTexture" id="KeyArt"]
 atlas = ExtResource("2_art")

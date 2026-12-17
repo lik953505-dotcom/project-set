@@ -1,12 +1,12 @@
 [gd_scene load_steps=26 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/SET_Assets/Shared_16px_Industrial/IndustrialPunk_Tileset.png" id="terrain_1_jw1sc"]
-[ext_resource type="Texture2D" path="res://assets/SET_Assets/CH1_Discarded_Earth/Platforms/Anokolisa/Tiles.png" id="terrain_2_w5yn0"]
-[ext_resource type="Texture2D" path="res://assets/SET_Assets/CH2_The_Purge/Backgrounds/02_Caves_SzadiArt/background2.png" id="terrain_3_svtqj"]
-[ext_resource type="Texture2D" path="res://assets/SET_Assets/CH2_The_Purge/Backgrounds/02_Caves_SzadiArt/background3.png" id="terrain_4_yi1a1"]
-[ext_resource type="Texture2D" path="res://assets/SET_Assets/CH1_Discarded_Earth/Decorations/Anokolisa/Props-Rocks.png" id="terrain_5_djj8u"]
+[ext_resource type="Texture2D" path="res://assets/Platforms/Shared/IndustrialPunk_GiMiCkO/IndustrialPunk_Tileset.png" id="terrain_1_jw1sc"]
+[ext_resource type="Texture2D" path="res://assets/Platforms/CH1_Earth/Anokolisa/Tiles.png" id="terrain_2_w5yn0"]
+[ext_resource type="Texture2D" path="res://assets/Backgrounds/CH2_Purge/Caves_SzadiArt/background2.png" id="terrain_3_svtqj"]
+[ext_resource type="Texture2D" path="res://assets/Backgrounds/CH2_Purge/Caves_SzadiArt/background3.png" id="terrain_4_yi1a1"]
+[ext_resource type="Texture2D" path="res://assets/Decorations/CH1_Earth/Anokolisa/Props-Rocks.png" id="terrain_5_djj8u"]
 [ext_resource type="PackedScene" path="res://scenes/Objects/spring.tscn" id="play_spring"]
-[ext_resource type="Script" path="res://src/LevelObjects/LevelExit.cs" id="play_exit"]
+[ext_resource type="Script" path="res://src/Level/LevelExit.cs" id="play_exit"]
 [ext_resource type="PackedScene" path="res://scenes/Objects/room_key.tscn" id="play_key"]
 [ext_resource type="PackedScene" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
 

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cih43oqu0ievy"]
 
 [ext_resource type="Script" path="res://src/Robot/Robot.cs" id="1_br0rw"]
-[ext_resource type="Texture2D" uid="uid://o7yvym7jepeu" path="res://assets/image/Characters/Player.png" id="2_ykvnc"]
-[ext_resource type="PackedScene" path="res://scenes/area_2d.tscn" id="3_1vg6f"]
+[ext_resource type="Texture2D" uid="uid://o7yvym7jepeu" path="res://assets/Characters/Player.png" id="2_ykvnc"]
+[ext_resource type="PackedScene" path="res://scenes/Robot/area_2d.tscn" id="3_1vg6f"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i42o3"]
 atlas = ExtResource("2_ykvnc")

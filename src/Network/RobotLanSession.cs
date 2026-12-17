@@ -2,332 +2,315 @@ using Godot;
 
 public partial class RobotLanSession : CanvasLayer
 {
-    [Export] public CharacterBody2D HostRobot { get; set; }
-    [Export] public CharacterBody2D GuestRobot { get; set; }
+	[Export] public CharacterBody2D HostRobot { get; set; }
+	[Export] public CharacterBody2D GuestRobot { get; set; }
 
-    private CharacterBody2D localRobot;
-    private CharacterBody2D remoteRobot;
-    private RobotSync robotSynchronization;
-    private CarrySync carrySynchronization;
-    // Level transitions are handled by the Rooms/LevelManager node.
+	private CharacterBody2D localRobot;
+	private CharacterBody2D remoteRobot;
+	private RobotSync robotSynchronization;
+	private CarrySync carrySynchronization;
+	private Level
 
-    private LineEdit roomNameInput;
-    private Button hostButton;
-    private Button joinButton;
-    private Label statusLabel;
-    private HBoxContainer controls;
+	private LineEdit roomNameInput;
+	private Button hostButton;
+	private Button joinButton;
+	private Label statusLabel;
+	private HBoxContainer controls;
 
-    private bool subscribedToNetworkEvents;
-    private bool joinedRoom;
-    private bool teammateConnected;
-    private int teammateIdentifier;
-    private double timeSinceLastPose;
+	private bool subscribedToNetworkEvents;
+	private bool joinedRoom;
+	private bool teammateConnected;
+	private int teammateIdentifier;
+	private double timeSinceLastPose;
 
-    private LevelManager Rooms => GetParent().GetNodeOrNull<LevelManager>("Rooms");
-    private int LevelRevision => Rooms?.Revision ?? 0;
+	private Callable receivePose;
+	private Callable receiveCarryState;
 
-    public void BeginLevelTransition()
-    {
-        carrySynchronization?.Reset();
-        robotSynchronization?.ResetMovement();
-    }
+	public override void _Ready()
+	{
+		BuildMenu();
 
-    public void EndLevelTransition()
-    {
-        robotSynchronization?.ResetMovement();
-        timeSinceLastPose = 0;
-    }
+		if (HostRobot == null || GuestRobot == null || HostRobot == GuestRobot)
+		{
+			statusLabel.Text = "Assign two different robots in the Inspector.";
+			return;
+		}
 
-    private Callable receivePose;
-    private Callable receiveCarryState;
+		HostRobot.SetPhysicsProcess(false);
+		GuestRobot.SetPhysicsProcess(false);
 
-    public override void _Ready()
-    {
-        BuildMenu();
+		hostButton.Pressed += () => RequestRoom(true);
+		joinButton.Pressed += () => RequestRoom(false);
 
-        if (HostRobot == null || GuestRobot == null || HostRobot == GuestRobot)
-        {
-            statusLabel.Text = "Assign two different robots in the Inspector.";
-            return;
-        }
+		GDSync.Connected += OnReadyForLan;
+		GDSync.ConnectionFailed += OnConnectionFailed;
+		GDSync.Disconnected += OnDisconnected;
+		GDSync.Kicked += OnDisconnected;
+		GDSync.LobbyCreated += OnCreated;
+		GDSync.LobbyJoined += OnJoined;
+		GDSync.LobbyCreationFailed += OnRoomError;
+		GDSync.LobbyJoinFailed += OnRoomError;
+		GDSync.ClientJoined += OnClientJoined;
+		GDSync.ClientLeft += OnClientLeft;
+		subscribedToNetworkEvents = true;
 
-        HostRobot.SetPhysicsProcess(false);
-        GuestRobot.SetPhysicsProcess(false);
+		receivePose = new Callable(this, nameof(ReceivePose));
+		receiveCarryState = new Callable(this, nameof(ReceiveCarryState));
+		GDSync.ExposeFunction(receivePose);
+		GDSync.ExposeFunction(receiveCarryState);
+		GDSync.StartLocalMultiplayer();
+	}
 
-        hostButton.Pressed += () => RequestRoom(true);
-        joinButton.Pressed += () => RequestRoom(false);
+	private void BuildMenu()
+	{
+		PanelContainer panel = new PanelContainer();
+		panel.Position = new Vector2(12, 12);
+		AddChild(panel);
 
-        GDSync.Connected += OnReadyForLan;
-        GDSync.ConnectionFailed += OnConnectionFailed;
-        GDSync.Disconnected += OnDisconnected;
-        GDSync.Kicked += OnDisconnected;
-        GDSync.LobbyCreated += OnCreated;
-        GDSync.LobbyJoined += OnJoined;
-        GDSync.LobbyCreationFailed += OnRoomError;
-        GDSync.LobbyJoinFailed += OnRoomError;
-        GDSync.ClientJoined += OnClientJoined;
-        GDSync.ClientLeft += OnClientLeft;
-        subscribedToNetworkEvents = true;
+		VBoxContainer rows = new VBoxContainer();
+		panel.AddChild(rows);
 
-        receivePose = new Callable(this, nameof(ReceivePose));
-        receiveCarryState = new Callable(this, nameof(ReceiveCarryState));
-        GDSync.ExposeFunction(receivePose);
-        GDSync.ExposeFunction(receiveCarryState);
-        GDSync.StartLocalMultiplayer();
-    }
+		controls = new HBoxContainer();
+		rows.AddChild(controls);
 
-    private void BuildMenu()
-    {
-        PanelContainer panel = new PanelContainer();
-        panel.Position = new Vector2(12, 12);
-        AddChild(panel);
+		roomNameInput = new LineEdit();
+		roomNameInput.Text = "ROBOT01";
+		roomNameInput.MaxLength = 32;
+		roomNameInput.CustomMinimumSize = new Vector2(140, 0);
+		controls.AddChild(roomNameInput);
 
-        VBoxContainer rows = new VBoxContainer();
-        panel.AddChild(rows);
+		hostButton = new Button();
+		hostButton.Text = "Host";
+		hostButton.FocusMode = Control.FocusModeEnum.None;
+		controls.AddChild(hostButton);
 
-        controls = new HBoxContainer();
-        rows.AddChild(controls);
+		joinButton = new Button();
+		joinButton.Text = "Join";
+		joinButton.FocusMode = Control.FocusModeEnum.None;
+		controls.AddChild(joinButton);
 
-        roomNameInput = new LineEdit();
-        roomNameInput.Text = "ROBOT01";
-        roomNameInput.MaxLength = 32;
-        roomNameInput.CustomMinimumSize = new Vector2(140, 0);
-        controls.AddChild(roomNameInput);
+		statusLabel = new Label();
+		statusLabel.Text = "Starting LAN...";
+		rows.AddChild(statusLabel);
+		EnableButtons(false);
+	}
 
-        hostButton = new Button();
-        hostButton.Text = "Host";
-        hostButton.FocusMode = Control.FocusModeEnum.None;
-        controls.AddChild(hostButton);
+	private void EnableButtons(bool enabled)
+	{
+		hostButton.Disabled = !enabled;
+		joinButton.Disabled = !enabled;
+		roomNameInput.Editable = enabled;
+	}
 
-        joinButton = new Button();
-        joinButton.Text = "Join";
-        joinButton.FocusMode = Control.FocusModeEnum.None;
-        controls.AddChild(joinButton);
+	private void OnReadyForLan()
+	{
+		EnableButtons(true);
+		statusLabel.Text = "LAN ready. Choose Host or Join.";
+	}
 
-        statusLabel = new Label();
-        statusLabel.Text = "Starting LAN...";
-        rows.AddChild(statusLabel);
-        EnableButtons(false);
-    }
+	private void RequestRoom(bool createRoom)
+	{
+		string roomName = roomNameInput.Text.Trim();
+		if (roomName.Length < 3)
+		{
+			statusLabel.Text = "Enter a room name of 3 to 32 characters.";
+			return;
+		}
 
-    private void EnableButtons(bool enabled)
-    {
-        hostButton.Disabled = !enabled;
-        joinButton.Disabled = !enabled;
-        roomNameInput.Editable = enabled;
-    }
+		roomNameInput.ReleaseFocus();
+		EnableButtons(false);
 
-    private void OnReadyForLan()
-    {
-        EnableButtons(true);
-        statusLabel.Text = "LAN ready. Choose Host or Join.";
-    }
+		if (createRoom)
+		{
+			statusLabel.Text = $"Creating {roomName}...";
+			GDSync.CreateLobby(roomName, playerLimit: 2);
+		}
+		else
+		{
+			statusLabel.Text = $"Joining {roomName}...";
+			GDSync.JoinLobby(roomName);
+		}
+	}
 
-    private void RequestRoom(bool createRoom)
-    {
-        string roomName = roomNameInput.Text.Trim();
-        if (roomName.Length < 3)
-        {
-            statusLabel.Text = "Enter a room name of 3 to 32 characters.";
-            return;
-        }
+	// The host must join the room after GD-Sync creates it.
+	private void OnCreated(string roomName) => GDSync.JoinLobby(roomName);
 
-        roomNameInput.ReleaseFocus();
-        EnableButtons(false);
+	private void OnRoomError(string roomName, int errorCode)
+	{
+		EnableButtons(true);
+		statusLabel.Text = $"Room {roomName}: error {errorCode}. Check the name and try again.";
+	}
 
-        if (createRoom)
-        {
-            statusLabel.Text = $"Creating {roomName}...";
-            GDSync.CreateLobby(roomName, playerLimit: 2);
-        }
-        else
-        {
-            statusLabel.Text = $"Joining {roomName}...";
-            GDSync.JoinLobby(roomName);
-        }
-    }
+	private void OnJoined(string roomName)
+	{
+		if (GDSync.IsHost())
+		{
+			localRobot = HostRobot;
+			remoteRobot = GuestRobot;
+		}
+		else
+		{
+			localRobot = GuestRobot;
+			remoteRobot = HostRobot;
+		}
 
-    // The host must join the room after GD-Sync creates it.
-    private void OnCreated(string roomName) => GDSync.JoinLobby(roomName);
+		Camera2D localCamera = localRobot.GetNode<Camera2D>("Camera2D");
+		Camera2D remoteCamera = remoteRobot.GetNode<Camera2D>("Camera2D");
+		remoteCamera.Enabled = false;
+		localCamera.Enabled = true;
+		localCamera.MakeCurrent();
 
-    private void OnRoomError(string roomName, int errorCode)
-    {
-        EnableButtons(true);
-        statusLabel.Text = $"Room {roomName}: error {errorCode}. Check the name and try again.";
-    }
+		// Only the local robot runs the input and movement code in Robot.cs.
+		localRobot.SetPhysicsProcess(true);
+		remoteRobot.SetPhysicsProcess(false);
+		remoteRobot.ProcessMode = ProcessModeEnum.Disabled;
+		remoteRobot.Hide();
 
-    private void OnJoined(string roomName)
-    {
-        if (GDSync.IsHost())
-        {
-            localRobot = HostRobot;
-            remoteRobot = GuestRobot;
-        }
-        else
-        {
-            localRobot = GuestRobot;
-            remoteRobot = HostRobot;
-        }
+		carrySynchronization = new CarrySync(localRobot, remoteRobot);
+		joinedRoom = true;
+		controls.Hide();
+		statusLabel.Text = $"Joined {roomName}. You control {localRobot.Name}. Waiting for teammate...";
+	}
 
-        Camera2D localCamera = localRobot.GetNode<Camera2D>("Camera2D");
-        Camera2D remoteCamera = remoteRobot.GetNode<Camera2D>("Camera2D");
-        remoteCamera.Enabled = false;
-        localCamera.Enabled = true;
-        localCamera.MakeCurrent();
+	private void OnClientJoined(int clientIdentifier)
+	{
+		if (joinedRoom == false || clientIdentifier == GDSync.GetClientID())
+		{
+			return;
+		}
 
-        // Only the local robot runs the input and movement code in Robot.cs.
-        localRobot.SetPhysicsProcess(true);
-        remoteRobot.SetPhysicsProcess(false);
-        remoteRobot.ProcessMode = ProcessModeEnum.Disabled;
-        remoteRobot.Hide();
+		teammateIdentifier = clientIdentifier;
+		teammateConnected = true;
+		robotSynchronization = new RobotSync(localRobot, remoteRobot);
+		remoteRobot.ProcessMode = ProcessModeEnum.Inherit;
+		remoteRobot.SetPhysicsProcess(false);
+		remoteRobot.Show();
+		statusLabel.Text = $"Connected. You control {localRobot.Name}.";
+	}
 
-        carrySynchronization = new CarrySync(localRobot, remoteRobot);
-        joinedRoom = true;
-        controls.Hide();
-        statusLabel.Text = $"Joined {roomName}. You control {localRobot.Name}. Waiting for teammate...";
-    }
+	public override void _PhysicsProcess(double delta)
+	{
+		if (teammateConnected == false)
+		{
+			return;
+		}
 
-    private void OnClientJoined(int clientIdentifier)
-    {
-        if (joinedRoom == false || clientIdentifier == GDSync.GetClientID())
-        {
-            return;
-        }
+		// Send carry changes immediately and movement updates 20 times per second.
+		carrySynchronization.SendCarryChange(receiveCarryState);
 
-        teammateIdentifier = clientIdentifier;
-        teammateConnected = true;
-        robotSynchronization = new RobotSync(localRobot, remoteRobot);
-        remoteRobot.ProcessMode = ProcessModeEnum.Inherit;
-        remoteRobot.SetPhysicsProcess(false);
-        remoteRobot.Show();
-        statusLabel.Text = $"Connected. You control {localRobot.Name}.";
-    }
+		if (carrySynchronization.LocalRobotIsCarrying)
+		{
+			robotSynchronization.ResetMovement();
+		}
+		else
+		{
+			robotSynchronization.UpdateRemotePosition(delta, carrySynchronization.RemoteRobotIsCarrying);
+		}
 
-    public override void _PhysicsProcess(double delta)
-    {
-        if (teammateConnected == false || Rooms?.IsChanging == true)
-        {
-            return;
-        }
+		// A rider follows the carrier and has no independent motion to send.
+		if (carrySynchronization.RemoteRobotIsCarrying)
+		{
+			return;
+		}
 
-        // Send carry changes immediately and movement updates 20 times per second.
-        carrySynchronization.SendCarryChange(receiveCarryState, LevelRevision);
+		timeSinceLastPose = timeSinceLastPose + delta;
+		if (timeSinceLastPose >= RobotSync.PoseInterval)
+		{
+			timeSinceLastPose = timeSinceLastPose - RobotSync.PoseInterval;
+			robotSynchronization.SendPose(receivePose);
+		}
+	}
 
-        if (carrySynchronization.LocalRobotIsCarrying)
-        {
-            robotSynchronization.ResetMovement();
-        }
-        else
-        {
-            robotSynchronization.UpdateRemotePosition(delta, carrySynchronization.RemoteRobotIsCarrying);
-        }
+	public void ReceivePose(long sequenceNumber, Vector2 position, Vector2 velocity,
+							string animationName, int animationFrame, bool facingLeft)
+	{
+		if (teammateConnected == false || GDSync.GetSenderID() != teammateIdentifier)
+		{
+			return;
+		}
 
-        // A rider follows the carrier and has no independent motion to send.
-        if (carrySynchronization.RemoteRobotIsCarrying)
-        {
-            return;
-        }
+		// While carrying a teammate, use CarryPoint and ignore stale position updates.
+		if (carrySynchronization.LocalRobotIsCarrying)
+		{
+			return;
+		}
 
-        timeSinceLastPose = timeSinceLastPose + delta;
-        if (timeSinceLastPose >= RobotSync.PoseInterval)
-        {
-            timeSinceLastPose = timeSinceLastPose - RobotSync.PoseInterval;
-            robotSynchronization.SendPose(receivePose, LevelRevision);
-        }
-    }
+		robotSynchronization.ApplyPose(
+			sequenceNumber, position, velocity, animationName, animationFrame, facingLeft
+		);
+	}
 
-    public void ReceivePose(long sequenceNumber, Vector2 position, Vector2 velocity,
-                            string animationName, int animationFrame, bool facingLeft, int revision = 0)
-    {
-        if (Rooms?.IsChanging == true || revision != LevelRevision) return;
-        if (teammateConnected == false || GDSync.GetSenderID() != teammateIdentifier)
-        {
-            return;
-        }
+	public void ReceiveCarryState(bool teammateIsCarrying, Vector2 position, Vector2 velocity)
+	{
+		if (teammateConnected == false || GDSync.GetSenderID() != teammateIdentifier)
+		{
+			return;
+		}
 
-        // While carrying a teammate, use CarryPoint and ignore stale position updates.
-        if (carrySynchronization.LocalRobotIsCarrying)
-        {
-            return;
-        }
+		carrySynchronization.ApplyCarryState(teammateIsCarrying, position, velocity);
+		if (carrySynchronization.RemoteRobotIsCarrying)
+		{
+			robotSynchronization.ResetMovement();
+		}
+	}
 
-        robotSynchronization.ApplyPose(
-            sequenceNumber, position, velocity, animationName, animationFrame, facingLeft
-        );
-    }
+	private void OnClientLeft(int clientIdentifier)
+	{
+		if (teammateConnected == false || clientIdentifier != teammateIdentifier)
+		{
+			return;
+		}
 
-    public void ReceiveCarryState(bool teammateIsCarrying, Vector2 position, Vector2 velocity, int revision = 0)
-    {
-        if (Rooms?.IsChanging == true || revision != LevelRevision) return;
-        if (teammateConnected == false || GDSync.GetSenderID() != teammateIdentifier)
-        {
-            return;
-        }
+		RemoveTeammate();
+		statusLabel.Text = "Teammate left the room.";
+	}
 
-        carrySynchronization.ApplyCarryState(teammateIsCarrying, position, velocity);
-        if (carrySynchronization.RemoteRobotIsCarrying)
-        {
-            robotSynchronization.ResetMovement();
-        }
-    }
+	private void RemoveTeammate()
+	{
+		teammateConnected = false;
+		carrySynchronization.Reset();
+		remoteRobot.Hide();
+		remoteRobot.ProcessMode = ProcessModeEnum.Disabled;
+	}
 
-    private void OnClientLeft(int clientIdentifier)
-    {
-        if (teammateConnected == false || clientIdentifier != teammateIdentifier)
-        {
-            return;
-        }
+	private void OnConnectionFailed(int errorCode)
+	{
+		statusLabel.Text = $"LAN startup failed ({errorCode}). Check network and restart.";
+	}
 
-        RemoveTeammate();
-        statusLabel.Text = "Teammate left the room.";
-    }
+	private void OnDisconnected()
+	{
+		if (joinedRoom)
+		{
+			RemoveTeammate();
+			localRobot.SetPhysicsProcess(false);
+			joinedRoom = false;
+		}
 
-    private void RemoveTeammate()
-    {
-        teammateConnected = false;
-        carrySynchronization.Reset();
-        remoteRobot.Hide();
-        remoteRobot.ProcessMode = ProcessModeEnum.Disabled;
-    }
+		EnableButtons(false);
+		statusLabel.Text = "Disconnected. Restart the level to reconnect.";
+	}
 
-    private void OnConnectionFailed(int errorCode)
-    {
-        statusLabel.Text = $"LAN startup failed ({errorCode}). Check network and restart.";
-    }
+	public override void _ExitTree()
+	{
+		if (subscribedToNetworkEvents == false)
+		{
+			return;
+		}
 
-    private void OnDisconnected()
-    {
-        if (joinedRoom)
-        {
-            RemoveTeammate();
-            localRobot.SetPhysicsProcess(false);
-            joinedRoom = false;
-        }
+		GDSync.Connected -= OnReadyForLan;
+		GDSync.ConnectionFailed -= OnConnectionFailed;
+		GDSync.Disconnected -= OnDisconnected;
+		GDSync.Kicked -= OnDisconnected;
+		GDSync.LobbyCreated -= OnCreated;
+		GDSync.LobbyJoined -= OnJoined;
+		GDSync.LobbyCreationFailed -= OnRoomError;
+		GDSync.LobbyJoinFailed -= OnRoomError;
+		GDSync.ClientJoined -= OnClientJoined;
+		GDSync.ClientLeft -= OnClientLeft;
 
-        EnableButtons(false);
-        statusLabel.Text = "Disconnected. Restart the level to reconnect.";
-    }
-
-    public override void _ExitTree()
-    {
-        if (subscribedToNetworkEvents == false)
-        {
-            return;
-        }
-
-        GDSync.Connected -= OnReadyForLan;
-        GDSync.ConnectionFailed -= OnConnectionFailed;
-        GDSync.Disconnected -= OnDisconnected;
-        GDSync.Kicked -= OnDisconnected;
-        GDSync.LobbyCreated -= OnCreated;
-        GDSync.LobbyJoined -= OnJoined;
-        GDSync.LobbyCreationFailed -= OnRoomError;
-        GDSync.LobbyJoinFailed -= OnRoomError;
-        GDSync.ClientJoined -= OnClientJoined;
-        GDSync.ClientLeft -= OnClientLeft;
-
-        GDSync.HideFunction(receivePose);
-        GDSync.HideFunction(receiveCarryState);
-        GDSync.StopMultiplayer();
-    }
+		GDSync.HideFunction(receivePose);
+		GDSync.HideFunction(receiveCarryState);
+		GDSync.StopMultiplayer();
+	}
 }
