@@ -24,7 +24,7 @@ public class CarrySync
         remoteCarry.Configure(remoteRobot, localRobot);
     }
 
-    public void SendCarryChange(Callable receiveCarryState)
+    public void SendCarryChange(Callable receiveCarryState, int revision = 0)
     {
         if (localCarry.IsAttached == lastSentCarryState)
         {
@@ -34,11 +34,11 @@ public class CarrySync
         if (localCarry.IsAttached)
         {
             // Start the stack at the actual pickup point, even if a pose is delayed.
-            GDSync.CallFunc(receiveCarryState, true, localRobot.GlobalPosition, localRobot.Velocity);
+            GDSync.CallFunc(receiveCarryState, true, localRobot.GlobalPosition, localRobot.Velocity, revision);
         }
         else
         {
-            GDSync.CallFunc(receiveCarryState, false, remoteRobot.GlobalPosition, remoteRobot.Velocity);
+            GDSync.CallFunc(receiveCarryState, false, remoteRobot.GlobalPosition, remoteRobot.Velocity, revision);
         }
 
         lastSentCarryState = localCarry.IsAttached;

@@ -9,6 +9,7 @@ public partial class RobotLanSession : CanvasLayer
     private CharacterBody2D remoteRobot;
     private RobotSync robotSynchronization;
     private CarrySync carrySynchronization;
+    // Level transitions are handled by the Rooms/LevelManager node.
 
     private LineEdit roomNameInput;
     private Button hostButton;
@@ -21,6 +22,21 @@ public partial class RobotLanSession : CanvasLayer
     private bool teammateConnected;
     private int teammateIdentifier;
     private double timeSinceLastPose;
+
+    private LevelManager Rooms => GetParent().GetNodeOrNull<LevelManager>("Rooms");
+    private int LevelRevision => Rooms?.Revision ?? 0;
+
+    public void BeginLevelTransition()
+    {
+        carrySynchronization?.Reset();
+        robotSynchronization?.ResetMovement();
+    }
+
+    public void EndLevelTransition()
+    {
+        robotSynchronization?.ResetMovement();
+        timeSinceLastPose = 0;
+    }
 
     private Callable receivePose;
     private Callable receiveCarryState;
@@ -189,13 +205,13 @@ public partial class RobotLanSession : CanvasLayer
 
     public override void _PhysicsProcess(double delta)
     {
-        if (teammateConnected == false)
+        if (teammateConnected == false || Rooms?.IsChanging == true)
         {
             return;
         }
 
         // Send carry changes immediately and movement updates 20 times per second.
-        carrySynchronization.SendCarryChange(receiveCarryState);
+        carrySynchronization.SendCarryChange(receiveCarryState, LevelRevision);
 
         if (carrySynchronization.LocalRobotIsCarrying)
         {
@@ -216,13 +232,14 @@ public partial class RobotLanSession : CanvasLayer
         if (timeSinceLastPose >= RobotSync.PoseInterval)
         {
             timeSinceLastPose = timeSinceLastPose - RobotSync.PoseInterval;
-            robotSynchronization.SendPose(receivePose);
+            robotSynchronization.SendPose(receivePose, LevelRevision);
         }
     }
 
     public void ReceivePose(long sequenceNumber, Vector2 position, Vector2 velocity,
-                            string animationName, int animationFrame, bool facingLeft)
+                            string animationName, int animationFrame, bool facingLeft, int revision = 0)
     {
+        if (Rooms?.IsChanging == true || revision != LevelRevision) return;
         if (teammateConnected == false || GDSync.GetSenderID() != teammateIdentifier)
         {
             return;
@@ -239,8 +256,9 @@ public partial class RobotLanSession : CanvasLayer
         );
     }
 
-    public void ReceiveCarryState(bool teammateIsCarrying, Vector2 position, Vector2 velocity)
+    public void ReceiveCarryState(bool teammateIsCarrying, Vector2 position, Vector2 velocity, int revision = 0)
     {
+        if (Rooms?.IsChanging == true || revision != LevelRevision) return;
         if (teammateConnected == false || GDSync.GetSenderID() != teammateIdentifier)
         {
             return;

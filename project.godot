@@ -16,13 +16,13 @@ csharp=true
 [application]
 
 config/name="Project-set"
-run/main_scene="uid://hi8sco1j6esa"
+run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.7", "C#", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
-GDSync="*uid://cgo4kiocg4a4a"
+GDSync="*res://addons/GD-Sync/MultiplayerClient.gd"
 GDSyncSharp="*res://addons/GD-Sync/GDSync.cs"
 
 [display]

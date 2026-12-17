@@ -25,7 +25,7 @@ public class RobotSync
         remoteAnimatedSprite = remoteRobot.GetNode<AnimatedSprite2D>("AnimatedSprite2D");
     }
 
-    public void SendPose(Callable receivePose)
+    public void SendPose(Callable receivePose, int revision = 0)
     {
         sentSequenceNumber = sentSequenceNumber + 1;
 
@@ -36,7 +36,8 @@ public class RobotSync
             localRobot.Velocity,
             localAnimatedSprite.Animation.ToString(),
             localAnimatedSprite.Frame,
-            localAnimatedSprite.FlipH
+            localAnimatedSprite.FlipH,
+            revision
         );
     }
 

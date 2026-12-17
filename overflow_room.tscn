@@ -1,0 +1,340 @@
+[gd_scene format=4 uid="uid://61hm10skqgsm"]
+
+[ext_resource type="Texture2D" uid="uid://csv6eqnbqglel" path="res://assets/SET_Assets/Shared_16px_Industrial/IndustrialPunk_Tileset.png" id="1_qjqsk"]
+[ext_resource type="Texture2D" uid="uid://b4g4tl2ukg7mo" path="res://assets/Project_SET/02_The_Purge/Background.png" id="2_3326y"]
+[ext_resource type="Texture2D" uid="uid://dk4it76ocywca" path="res://assets/SET_Assets/Final_Atmosphere_Picks/CH2_Purge_Industry/Decorations/Bench.png" id="3_3llw4"]
+[ext_resource type="Texture2D" uid="uid://3r6kw4vs7upd" path="res://assets/SET_Assets/Final_Atmosphere_Picks/CH2_Purge_Industry/Decorations/Barrel1.png" id="4_tgucn"]
+[ext_resource type="Texture2D" uid="uid://7pu1mt08087" path="res://assets/SET_Assets/Final_Atmosphere_Picks/CH2_Purge_Industry/Decorations/Fence2.png" id="5_hmer5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ma1ec"]
+texture = ExtResource("1_qjqsk")
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+18:8/0 = 0
+18:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+19:8/0 = 0
+19:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+20:8/0 = 0
+20:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_sp3pn"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_ma1ec")
+
+[sub_resource type="Gradient" id="Gradient_pytn3"]
+colors = PackedColorArray(0.02, 0.035, 0.055, 0, 0.01, 0.02, 0.035, 0.43)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_at5uh"]
+gradient = SubResource("Gradient_pytn3")
+width = 256
+height = 144
+fill = 1
+fill_from = Vector2(0.5, 0.45)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sp3pn"]
+texture = ExtResource("1_qjqsk")
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:4/0/physics_layer_0/polygon_0/one_way = true
+0:4/0/physics_layer_0/polygon_0/one_way_margin = 2.0
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:5/0/physics_layer_0/polygon_0/one_way = true
+0:5/0/physics_layer_0/polygon_0/one_way_margin = 2.0
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:1/0/physics_layer_0/polygon_0/one_way = true
+7:1/0/physics_layer_0/polygon_0/one_way_margin = 2.0
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:0/0/physics_layer_0/polygon_0/one_way = true
+7:0/0/physics_layer_0/polygon_0/one_way_margin = 2.0
+18:8/0 = 0
+18:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+18:8/0/physics_layer_0/polygon_0/one_way = true
+18:8/0/physics_layer_0/polygon_0/one_way_margin = 2.0
+19:8/0 = 0
+19:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+19:8/0/physics_layer_0/polygon_0/one_way = true
+19:8/0/physics_layer_0/polygon_0/one_way_margin = 2.0
+20:8/0 = 0
+20:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+20:8/0/physics_layer_0/polygon_0/one_way = true
+20:8/0/physics_layer_0/polygon_0/one_way_margin = 2.0
+
+[sub_resource type="TileSet" id="TileSet_4r548"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_sp3pn")
+
+[sub_resource type="Gradient" id="Gradient_mtjfv"]
+colors = PackedColorArray(0.34, 0.67, 0.76, 0.12, 0.4, 0.6, 0.7, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pytn3"]
+gradient = SubResource("Gradient_mtjfv")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="OverflowRoom" type="Node2D" unique_id=1963906849]
+metadata/chapter = 2
+metadata/design_only = true
+metadata/bounds = Rect2(0, 0, 1280, 720)
+metadata/native_tile_size = 16
+metadata/safe_entry = Vector2(88, 594)
+metadata/safe_exit = Vector2(1192, 594)
+metadata/background_variant = "waterfall"
+metadata/navigation_design_only = true
+metadata/neighbours = {
+"Down": "CH3_Old_Directive/01_arrival_concourse",
+"Left": "CH2_The_Purge/01_sluice_walk"
+}
+metadata/room_identity = "Spillway balcony and massive dam wall"
+metadata/design_revision = 3
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=721920433]
+modulate = Color(0.65, 0.89, 1, 1)
+texture_filter = 1
+position = Vector2(16, 0)
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAAAAA0AAAAAAAQAAAAAAA4AAAAAAAUAAAABAA0AAAAAAAQAAAABAA4AAAAAAAUAAAACAA0AAAAAAAQAAAACAA4AAAAAAAUAAAADAA0AAAAAAAQAAAADAA4AAAAAAAUAAAAEAA0AAAAAAAUAAAAEAA4AAAAAAAUAAAAFAA0AAAAAAAQAAAAFAA4AAAAAAAUAAAAGAA0AAAAAAAUAAAAGAA4AAAAAAAUAAAAKAA0AAAAAAAUAAAAKAA4AAAAAAAUAAAAPAA0AAAAAAAUAAAAPAA4AAAAAAAUAAAATAA0AAAAAAAUAAAATAA4AAAAAAAUAAAAUAA0AAAAAAAUAAAAUAA4AAAAAAAUAAAAVAA0AAAAAAAUAAAAVAA4AAAAAAAUAAAAWAA0AAAAAAAUAAAAWAA4AAAAAAAUAAAAXAA0AAAAAAAUAAAAXAA4AAAAAAAUAAAAYAA0AAAAAAAUAAAAYAA4AAAAAAAUAAAAZAA0AAAAAAAUAAAAZAA4AAAAAAAUAAAAEAAsAAAAAAAQAAAAGAAsAAAAAAAQAAAAWAAsAAAAAAAUAAAAXAAsAAAAAAAUAAAAYAAsAAAAAAAUAAAAZAAsAAAAAAAUAAAAHAA4AAAAAAAUAAAAIAA4AAAAAAAUAAAAJAA4AAAAAAAUAAAAQAA4AAAAAAAUAAAARAA4AAAAAAAUAAAASAA4AAAAAAAUAAAAHAA0AAAAAAAUAAAAIAA0AAAAAAAUAAAAJAA0AAAAAAAUAAAAQAA0AAAAAAAUAAAARAA0AAAAAAAQAAAASAA0AAAAAAAQAAAAHAAkAAAAAAAQAAAAJAAwAAAAAAAQAAAAKAAwAAAAAAAQAAAAPAAwAAAAAAAQAAAAQAAwAAAAAAAQAAAAEAAwAAAAAAAUAAAAGAAwAAAAAAAUAAAAHAAoAAAAAAAUAAAAHAAsAAAAAAAUAAAAHAAwAAAAAAAUAAAAIAAsAAAAAAAQAAAAIAAwAAAAAAAUAAAATAAwAAAAAAAQAAAAUAAoAAAAAAAQAAAAUAAsAAAAAAAUAAAAUAAwAAAAAAAUAAAAVAAwAAAAAAAQAAAAWAAYAAAAAAAQAAAAWAAcAAAAAAAUAAAAWAAgAAAAAAAUAAAAWAAkAAAAAAAUAAAAWAAoAAAAAAAUAAAAWAAwAAAAAAAUAAAAXAAQAAAAAAAQAAAAXAAUAAAAAAAUAAAAXAAYAAAAAAAUAAAAXAAcAAAAAAAUAAAAXAAgAAAAAAAUAAAAXAAkAAAAAAAUAAAAXAAoAAAAAAAUAAAAXAAwAAAAAAAUAAAAYAAQAAAAAAAQAAAAYAAUAAAAAAAUAAAAYAAYAAAAAAAUAAAAYAAcAAAAAAAUAAAAYAAgAAAAAAAUAAAAYAAkAAAAAAAUAAAAYAAoAAAAAAAUAAAAYAAwAAAAAAAUAAAAZAAYAAAAAAAQAAAAZAAcAAAAAAAUAAAAZAAgAAAAAAAUAAAAZAAkAAAAAAAUAAAAZAAoAAAAAAAUAAAAZAAwAAAAAAAUAAAAAAAAAAAAAAAQAAAAAAAEAAAAAAAUAAAABAAAAAAAAAAQAAAABAAEAAAAAAAUAAAACAAAAAAAAAAQAAAACAAEAAAAAAAUAAAADAAAAAAAAAAQAAAADAAEAAAAAAAUAAAA=")
+tile_set = SubResource("TileSet_sp3pn")
+
+[node name="DistantStructure" type="TileMapLayer" parent="." unique_id=27512033]
+modulate = Color(0.18, 0.28, 0.3, 0.8)
+z_index = -20
+texture_filter = 1
+position = Vector2(16, 0)
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAAIAAgAAAAAAAUAAAAIAAkAAAAAAAUAAAAIAAoAAAAAAAUAAAAIAAsAAAAAAAUAAAAIAAwAAAAAAAUAAAAIAA0AAAAAAAUAAAAIAA4AAAAAAAUAAAARAAkAAAAAAAUAAAARAAoAAAAAAAUAAAARAAsAAAAAAAUAAAARAAwAAAAAAAUAAAARAA0AAAAAAAUAAAARAA4AAAAAAAUAAAAUAAkAAAAAAAUAAAAUAAoAAAAAAAUAAAAUAAsAAAAAAAUAAAAUAAwAAAAAAAUAAAAUAA0AAAAAAAUAAAAUAA4AAAAAAAUAAAA=")
+tile_set = SubResource("TileSet_sp3pn")
+collision_enabled = false
+
+[node name="BackgroundLayers" type="Node2D" parent="." unique_id=768198483]
+
+[node name="StoryVista" type="Sprite2D" parent="BackgroundLayers" unique_id=14079702]
+modulate = Color(0.88, 0.92, 0.96, 1)
+z_index = -50
+position = Vector2(0, -0.38277513)
+scale = Vector2(0.76555026, 0.76555026)
+texture = ExtResource("2_3326y")
+centered = false
+
+[node name="EdgeAtmosphere" type="Sprite2D" parent="." unique_id=1033736171]
+z_index = 20
+scale = Vector2(5, 5)
+texture = SubResource("GradientTexture2D_at5uh")
+centered = false
+
+[node name="NavigationDesign" type="Node2D" parent="." unique_id=1846012927]
+metadata/not_a_transition_system = true
+
+[node name="LeftOpening" type="Marker2D" parent="NavigationDesign" unique_id=945019869]
+position = Vector2(16, 606)
+metadata/planned_neighbour = "CH2_The_Purge/01_sluice_walk"
+metadata/opening_size = Vector2(96, 96)
+
+[node name="DownOpening" type="Marker2D" parent="NavigationDesign" unique_id=761260561]
+position = Vector2(640, 720)
+metadata/planned_neighbour = "CH3_Old_Directive/01_arrival_concourse"
+metadata/opening_size = Vector2(192, 96)
+
+[node name="LeftArrival" type="Marker2D" parent="NavigationDesign" unique_id=567700995]
+position = Vector2(72, 606)
+metadata/design_only = true
+
+[node name="DownArrival" type="Marker2D" parent="NavigationDesign" unique_id=1348426074]
+position = Vector2(496, 558)
+metadata/design_only = true
+
+[node name="Catwalks_OneWay" type="TileMapLayer" parent="." unique_id=774924386]
+modulate = Color(0.65, 0.89, 1, 1)
+texture_filter = 1
+position = Vector2(16, 0)
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAAIAAcAAAAAAAQAAAAJAAcAAAAAAAQAAAAKAAcAAAAAAAQAAAALAAcAAAAAAAQAAAAMAAcAAAAAAAQAAAANAAcAAAAAAAQAAAAOAAcAAAAAAAQAAAAPAAcAAAAAAAQAAAAQAAcAAAAAAAQAAAARAAcAAAAAAAQAAAARAAgAAAAAAAUAAAASAAgAAAAAAAQAAAATAAgAAAAAAAQAAAAUAAgAAAAAAAQAAAATAAYAAAAAAAQAAAAUAAYAAAAAAAQAAAAVAAYAAAAAAAQAAAAEAAUAAAAAAAQAAAAFAAUAAAAAAAQAAAAGAAUAAAAAAAQAAAA=")
+tile_set = SubResource("TileSet_4r548")
+
+[node name="TerrainShadow" type="TileMapLayer" parent="." unique_id=1624031252]
+modulate = Color(0.015, 0.025, 0.04, 0.68)
+z_index = -5
+texture_filter = 1
+position = Vector2(25, 12)
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAAAAA0AAAAAAAQAAAABAA0AAAAAAAQAAAACAA0AAAAAAAQAAAADAA0AAAAAAAQAAAAEAA0AAAAAAAUAAAAFAA0AAAAAAAQAAAAGAA0AAAAAAAUAAAAHAA0AAAAAAAUAAAAIAA0AAAAAAAUAAAAJAA0AAAAAAAUAAAAKAA0AAAAAAAUAAAAPAA0AAAAAAAUAAAAQAA0AAAAAAAUAAAARAA0AAAAAAAQAAAASAA0AAAAAAAQAAAATAA0AAAAAAAUAAAAUAA0AAAAAAAUAAAAVAA0AAAAAAAUAAAAWAA0AAAAAAAUAAAAXAA0AAAAAAAUAAAAYAA0AAAAAAAUAAAAZAA0AAAAAAAUAAAAAAA4AAAAAAAUAAAABAA4AAAAAAAUAAAACAA4AAAAAAAUAAAADAA4AAAAAAAUAAAAEAA4AAAAAAAUAAAAFAA4AAAAAAAUAAAAGAA4AAAAAAAUAAAAHAA4AAAAAAAUAAAAIAA4AAAAAAAUAAAAJAA4AAAAAAAUAAAAKAA4AAAAAAAUAAAAPAA4AAAAAAAUAAAAQAA4AAAAAAAUAAAARAA4AAAAAAAUAAAASAA4AAAAAAAUAAAATAA4AAAAAAAUAAAAUAA4AAAAAAAUAAAAVAA4AAAAAAAUAAAAWAA4AAAAAAAUAAAAXAA4AAAAAAAUAAAAYAA4AAAAAAAUAAAAZAA4AAAAAAAUAAAAEAAsAAAAAAAQAAAAEAAwAAAAAAAUAAAAGAAsAAAAAAAQAAAAGAAwAAAAAAAUAAAAHAAkAAAAAAAQAAAAHAAoAAAAAAAUAAAAHAAsAAAAAAAUAAAAHAAwAAAAAAAUAAAAIAAsAAAAAAAQAAAAIAAwAAAAAAAUAAAATAAwAAAAAAAQAAAAUAAoAAAAAAAQAAAAUAAsAAAAAAAUAAAAUAAwAAAAAAAUAAAAVAAwAAAAAAAQAAAAWAAYAAAAAAAQAAAAWAAcAAAAAAAUAAAAWAAgAAAAAAAUAAAAWAAkAAAAAAAUAAAAWAAoAAAAAAAUAAAAWAAsAAAAAAAUAAAAWAAwAAAAAAAUAAAAXAAQAAAAAAAQAAAAXAAUAAAAAAAUAAAAXAAYAAAAAAAUAAAAXAAcAAAAAAAUAAAAXAAgAAAAAAAUAAAAXAAkAAAAAAAUAAAAXAAoAAAAAAAUAAAAXAAsAAAAAAAUAAAAXAAwAAAAAAAUAAAAYAAQAAAAAAAQAAAAYAAUAAAAAAAUAAAAYAAYAAAAAAAUAAAAYAAcAAAAAAAUAAAAYAAgAAAAAAAUAAAAYAAkAAAAAAAUAAAAYAAoAAAAAAAUAAAAYAAsAAAAAAAUAAAAYAAwAAAAAAAUAAAAZAAYAAAAAAAQAAAAZAAcAAAAAAAUAAAAZAAgAAAAAAAUAAAAZAAkAAAAAAAUAAAAZAAoAAAAAAAUAAAAZAAsAAAAAAAUAAAAZAAwAAAAAAAUAAAAAAAAAAAAAAAQAAAAAAAEAAAAAAAUAAAABAAAAAAAAAAQAAAABAAEAAAAAAAUAAAACAAAAAAAAAAQAAAACAAEAAAAAAAUAAAADAAAAAAAAAAQAAAADAAEAAAAAAAUAAAAIAAcAAAAAAAQAAAAJAAcAAAAAAAQAAAAKAAcAAAAAAAQAAAALAAcAAAAAAAQAAAAMAAcAAAAAAAQAAAANAAcAAAAAAAQAAAAOAAcAAAAAAAQAAAAPAAcAAAAAAAQAAAAQAAcAAAAAAAQAAAARAAcAAAAAAAQAAAARAAgAAAAAAAUAAAASAAgAAAAAAAQAAAATAAgAAAAAAAQAAAAUAAgAAAAAAAQAAAATAAYAAAAAAAQAAAAUAAYAAAAAAAQAAAAVAAYAAAAAAAQAAAAEAAUAAAAAAAQAAAAFAAUAAAAAAAQAAAAGAAUAAAAAAAQAAAAJAAwAAAAAAAQAAAAKAAwAAAAAAAQAAAAPAAwAAAAAAAQAAAAQAAwAAAAAAAQAAAA=")
+tile_set = SubResource("TileSet_sp3pn")
+collision_enabled = false
+
+[node name="WalkableRims" type="Node2D" parent="." unique_id=1568137396]
+
+[node name="Rim01" type="Line2D" parent="WalkableRims" unique_id=319574134]
+z_index = 1
+points = PackedVector2Array(1120, 194, 1216, 194)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim02" type="Line2D" parent="WalkableRims" unique_id=1565197799]
+z_index = 1
+points = PackedVector2Array(208, 242, 352, 242)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim03" type="Line2D" parent="WalkableRims" unique_id=1261392511]
+z_index = 1
+points = PackedVector2Array(928, 290, 1120, 290)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim04" type="Line2D" parent="WalkableRims" unique_id=303445931]
+z_index = 1
+points = PackedVector2Array(1216, 290, 1264, 290)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim05" type="Line2D" parent="WalkableRims" unique_id=850710256]
+z_index = 1
+points = PackedVector2Array(400, 338, 880, 338)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim06" type="Line2D" parent="WalkableRims" unique_id=451023763]
+z_index = 1
+points = PackedVector2Array(880, 386, 1024, 386)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim07" type="Line2D" parent="WalkableRims" unique_id=245826462]
+z_index = 1
+points = PackedVector2Array(352, 434, 400, 434)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim08" type="Line2D" parent="WalkableRims" unique_id=1663625356]
+z_index = 1
+points = PackedVector2Array(976, 482, 1024, 482)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim09" type="Line2D" parent="WalkableRims" unique_id=653315821]
+z_index = 1
+points = PackedVector2Array(208, 530, 256, 530)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim10" type="Line2D" parent="WalkableRims" unique_id=1567271536]
+z_index = 1
+points = PackedVector2Array(304, 530, 352, 530)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim11" type="Line2D" parent="WalkableRims" unique_id=2051313713]
+z_index = 1
+points = PackedVector2Array(400, 530, 448, 530)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim12" type="Line2D" parent="WalkableRims" unique_id=1748404824]
+z_index = 1
+points = PackedVector2Array(448, 578, 544, 578)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim13" type="Line2D" parent="WalkableRims" unique_id=199775263]
+z_index = 1
+points = PackedVector2Array(736, 578, 832, 578)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim14" type="Line2D" parent="WalkableRims" unique_id=1313260448]
+z_index = 1
+points = PackedVector2Array(928, 578, 976, 578)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim15" type="Line2D" parent="WalkableRims" unique_id=223880917]
+z_index = 1
+points = PackedVector2Array(1024, 578, 1072, 578)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim16" type="Line2D" parent="WalkableRims" unique_id=2113023567]
+z_index = 1
+points = PackedVector2Array(16, 626, 208, 626)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim17" type="Line2D" parent="WalkableRims" unique_id=153009855]
+z_index = 1
+points = PackedVector2Array(256, 626, 304, 626)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="Rim18" type="Line2D" parent="WalkableRims" unique_id=1141901865]
+z_index = 1
+points = PackedVector2Array(832, 626, 928, 626)
+width = 3.0
+default_color = Color(0.34, 0.53, 0.59, 0.65)
+
+[node name="LandmarkLight" type="Sprite2D" parent="." unique_id=860023607]
+z_index = -8
+texture_filter = 2
+position = Vector2(230, 25)
+scale = Vector2(1.71875, 1.71875)
+texture = SubResource("GradientTexture2D_pytn3")
+centered = false
+
+[node name="Scenery_NoCollision" type="Node2D" parent="." unique_id=1201546201]
+metadata/visual_only = true
+
+[node name="LedgeScenery00" type="Sprite2D" parent="Scenery_NoCollision" unique_id=1557271080]
+modulate = Color(0.5, 0.65, 0.72, 1)
+z_index = -2
+texture_filter = 1
+position = Vector2(40, 570)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_3llw4")
+centered = false
+
+[node name="LedgeScenery01" type="Sprite2D" parent="Scenery_NoCollision" unique_id=388215827]
+modulate = Color(0.5, 0.65, 0.72, 1)
+z_index = -2
+texture_filter = 1
+position = Vector2(904, 345)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_tgucn")
+centered = false
+
+[node name="LedgeScenery02" type="Sprite2D" parent="Scenery_NoCollision" unique_id=1049549460]
+modulate = Color(0.5, 0.65, 0.72, 1)
+z_index = -2
+texture_filter = 1
+position = Vector2(424, 288)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_hmer5")
+centered = false
+
+[node name="LedgeScenery03" type="Sprite2D" parent="Scenery_NoCollision" unique_id=958623963]
+modulate = Color(0.5, 0.65, 0.72, 1)
+z_index = -2
+texture_filter = 1
+position = Vector2(952, 234)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_3llw4")
+centered = false
+
+[node name="LedgeScenery04" type="Sprite2D" parent="Scenery_NoCollision" unique_id=813858075]
+modulate = Color(0.5, 0.65, 0.72, 1)
+z_index = -2
+texture_filter = 1
+position = Vector2(232, 201)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_tgucn")
+centered = false

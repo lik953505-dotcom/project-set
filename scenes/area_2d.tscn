@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://33siaqsgxpt7"]
 
-[ext_resource type="Script" uid="uid://t2rbah1trqb3" path="res://src/Modules/RobotCarry.cs" id="1_svk5y"]
+[ext_resource type="Script" path="res://src/Modules/RobotCarry.cs" id="1_svk5y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hknda"]
 size = Vector2(27.999998, 11.000001)

@@ -1,0 +1,327 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/image/Tilemap/tilemap_packed.png" id="terrain_1_1vg6f"]
+[ext_resource type="PackedScene" path="res://scenes/Objects/spring.tscn" id="play_spring"]
+[ext_resource type="Script" path="res://src/LevelObjects/LevelExit.cs" id="play_exit"]
+[ext_resource type="PackedScene" path="res://scenes/Objects/room_key.tscn" id="play_key"]
+[ext_resource type="PackedScene" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
+
+
+
+[sub_resource type="TileSetAtlasSource" id="terrain_TileSetAtlasSource_w3gk0"]
+texture = ExtResource("terrain_1_1vg6f")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+16:2/0 = 0
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+16:3/0 = 0
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+16:4/0 = 0
+17:4/0 = 0
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:5/0 = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:5/0 = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:5/0 = 0
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+16:5/0 = 0
+17:5/0 = 0
+0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:6/0 = 0
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+16:6/0 = 0
+17:6/0 = 0
+18:6/0 = 0
+19:6/0 = 0
+0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:7/0 = 0
+1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:7/0 = 0
+3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:7/0 = 0
+5:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+13:7/0 = 0
+14:7/0 = 0
+15:7/0 = 0
+16:7/0 = 0
+17:7/0 = 0
+18:7/0 = 0
+19:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+10:8/0 = 0
+11:8/0 = 0
+12:8/0 = 0
+13:8/0 = 0
+14:8/0 = 0
+15:8/0 = 0
+16:8/0 = 0
+17:8/0 = 0
+18:8/0 = 0
+19:8/0 = 0
+6:7/0 = 0
+17:3/0 = 0
+17:0/0 = 0
+18:0/0 = 0
+19:0/0 = 0
+19:1/0 = 0
+18:1/0 = 0
+17:1/0 = 0
+17:2/0 = 0
+18:2/0 = 0
+19:2/0 = 0
+19:3/0 = 0
+18:3/0 = 0
+18:5/size_in_atlas = Vector2i(2, 1)
+18:5/0 = 0
+18:4/size_in_atlas = Vector2i(2, 1)
+18:4/0 = 0
+
+[sub_resource type="TileSet" id="terrain_TileSet_hdseh"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("terrain_TileSetAtlasSource_w3gk0")
+
+
+
+
+[sub_resource type="RectangleShape2D" id="play_ExitTrigger"]
+size = Vector2(96, 96)
+
+
+[node name="Level_01_Starting_Area" type="Node2D"]
+
+editor_description = "Level 01 - Starting Area. Ordered entry to the original map. Source: scenes/level_root.tscn. Numbering is for organization; gameplay order is unchanged."
+metadata/map_order = 1
+metadata/map_title = "Starting Area"
+metadata/original_scene = "res://scenes/Maps/Starting_Area_Layout.tscn"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAAAAA4AAQAEAAAAAAABAA4AAQAEAAAAAAACAA4AAQAEAAAAAAADAA4AAQAEAAAAAAAEAA4AAQAEAAAAAAAFAA4AAQAEAAAAAAAGAA4AAQAEAAAAAAAHAA4AAQAEAAAAAAAIAA4AAQAEAAAAAAAJAA4AAQAEAAAAAAAKAA4AAQAEAAAAAAALAA4AAQAEAAAAAAAMAA4AAQAEAAAAAAANAA4AAQAEAAAAAAAOAA4AAQAEAAAAAAAPAA4AAQAEAAAAAAAQAA4AAQAEAAAAAAARAA4AAQAEAAAAAAASAA4AAQAEAAAAAAATAA4AAQAEAAAAAAAUAA4AAQAEAAAAAAAVAA4AAQAEAAAAAAAWAA4AAQAEAAAAAAAXAA4AAQAEAAAAAAAYAA4AAQAEAAAAAAAZAA4AAQAEAAAAAAAaAA4AAQAEAAAAAAABAAAAAQAEAAAAAAACAAAAAQAEAAAAAAADAAAAAQAEAAAAAAAEAAAAAQAEAAAAAAAFAAAAAQAEAAAAAAAGAAAAAQAEAAAAAAAHAAAAAQAEAAAAAAAIAAAAAQAEAAAAAAAJAAAAAQAEAAAAAAAKAAAAAQAEAAAAAAAPAAAAAQAEAAAAAAAQAAAAAQAEAAAAAAARAAAAAQAEAAAAAAASAAAAAQAEAAAAAAATAAAAAQAEAAAAAAAUAAAAAQAEAAAAAAAVAAAAAQAEAAAAAAAWAAAAAQAEAAAAAAAXAAAAAQAEAAAAAAAZAAAAAQAEAAAAAAAYAAAAAQAEAAAAAAAAAA0AAQAEAAAAAAAAAAwAAQAEAAAAAAAAAAsAAQAEAAAAAAAAAAoAAQAEAAAAAAAAAAkAAQAEAAAAAAAAAAgAAQAEAAAAAAAAAAcAAQAEAAAAAAAAAAYAAQAEAAAAAAAAAAUAAQAEAAAAAAAAAAEAAQAEAAAAAAAAAAAAAQAEAAAAAAAaAAAAAQAEAAAAAAAaAAEAAQAEAAAAAAAaAAIAAQAEAAAAAAAaAAMAAQAEAAAAAAAaAAQAAQAEAAAAAAAaAAcAAQAAAAAAAAAaAAgAAQAEAAAAAAAaAAkAAQAEAAAAAAAaAAoAAQAEAAAAAAAaAAsAAQAEAAAAAAAaAAwAAQAEAAAAAAAaAA0AAQAEAAAAAAAFAAwAAQAAAAAAAAAJAAoAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAkAAQAAAAAAAAAOAAgAAQAAAAAAAAAPAAgAAQAAAAAAAAARAAcAAQAAAAAAAAASAAcAAQAAAAAAAAATAAcAAQAAAAAAAAAUAAcAAQAAAAAAAAAVAAcAAQAAAAAAAAAWAAcAAQAAAAAAAAAXAAcAAQAAAAAAAAAYAAcAAQAAAAAAAAAZAAcAAQAAAAAAAAAUAAUAAQAAAAAAAAASAAQAAQAAAAAAAAARAAQAAQAAAAAAAAAPAAMAAQAAAAAAAAAOAAMAAQAAAAAAAAALAAAAAQAEAAAAAAANAAMAAQABAAAAAAABAAUAAQABAAAAAAACAAUAAQABAAAAAAADAAUAAQABAAAAAAAEAAUAAQABAAAAAAAFAAUAAQABAAAAAAAGAAUAAQABAAAAAAAHAAUAAQABAAAAAAAIAAUAAQABAAAAAAAJAAUAAQABAAAAAAABAAYAAQABAAAAAAACAAYAAQABAAAAAAADAAYAAQABAAAAAAAEAAYAAQABAAAAAAAFAAYAAQABAAAAAAAGAAYAAQABAAAAAAAHAAYAAQABAAAAAAAIAAYAAQABAAAAAAAJAAYAAQABAAAAAAAKAAYAAQABAAAAAAABAA0AAQABAAAAAAACAA0AAQABAAAAAAADAA0AAQABAAAAAAAEAA0AAQABAAAAAAAFAA0AAQABAAAAAAADAAwAAQABAAAAAAAEAAwAAQABAAAAAAABAAwAAQABAAAAAAACAAwAAQABAAAAAAAGAA0AAQABAAAAAAAHAA0AAQABAAAAAAAGAAwAAQABAAAAAAAHAAwAAQABAAAAAAAIAA0AAQABAAAAAAAIAAwAAQABAAAAAAAJAAwAAQABAAAAAAAJAA0AAQABAAAAAAAKAA0AAQABAAAAAAALAA0AAQABAAAAAAAMAA0AAQABAAAAAAANAA0AAQABAAAAAAAOAA0AAQABAAAAAAAPAA0AAQABAAAAAAAQAA0AAQABAAAAAAARAA0AAQABAAAAAAASAA0AAQABAAAAAAATAA0AAQABAAAAAAAUAA0AAQABAAAAAAAVAA0AAQABAAAAAAAWAA0AAQABAAAAAAAXAA0AAQABAAAAAAAYAA0AAQABAAAAAAAZAA0AAQABAAAAAAA=")
+tile_set = SubResource("terrain_TileSet_hdseh")
+
+[node name="StartLeft" type="Marker2D" parent="."]
+position = Vector2(192, 214)
+
+[node name="StartRight" type="Marker2D" parent="."]
+position = Vector2(1148, 310)
+
+[node name="Springs" type="Node2D" parent="."]
+
+[node name="Spring01" parent="Springs" instance=ExtResource("play_spring")]
+position = Vector2(264, 576)
+LaunchSpeed = 1000.0
+
+[node name="Spring02" parent="Springs" instance=ExtResource("play_spring")]
+position = Vector2(696, 384)
+LaunchSpeed = 1000.0
+
+[node name="RoomKey" parent="." instance=ExtResource("play_key")]
+position = Vector2(408, 210)
+KeyId = "start_key"
+
+[node name="ExitNext" type="Area2D" parent="."]
+position = Vector2(1244, 306)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("play_exit")
+TargetRoom = 1
+ArrivalSide = "Entry"
+RequiredKeyId = "start_key"
+Direction = "Right"
+
+[node name="Shape" type="CollisionShape2D" parent="ExitNext"]
+shape = SubResource("play_ExitTrigger")
+
+[node name="LockedGate" parent="ExitNext" instance=ExtResource("play_gate")]
+
+[node name="Label" type="Label" parent="ExitNext"]
+offset_left = -70.0
+offset_top = -74.0
+offset_right = 70.0
+offset_bottom = -48.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "NEXT >"
+horizontal_alignment = 1
+
+[node name="StartEntry" type="Marker2D" parent="."]
+position = Vector2(192, 214)
+
+[node name="StartReturn" type="Marker2D" parent="."]
+position = Vector2(1148, 310)
+
+[node name="ExitBack" type="Area2D" parent="."]
+position = Vector2(88, 214)
+collision_layer = 0
+script = ExtResource("play_exit")
+TargetRoom = 11
+ArrivalSide = "Return"
+
+[node name="Shape" type="CollisionShape2D" parent="ExitBack"]
+shape = SubResource("play_ExitTrigger")
+
+[node name="LockedGate" parent="ExitBack" instance=ExtResource("play_gate")]
+
+[node name="Label" type="Label" parent="ExitBack"]
+offset_left = -70.0
+offset_top = -74.0
+offset_right = 70.0
+offset_bottom = -48.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "< BACK"
+horizontal_alignment = 1

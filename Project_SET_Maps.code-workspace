@@ -1,0 +1,25 @@
+{
+  "folders": [
+    {
+      "name": "Maps - 01 to 12",
+      "path": "scenes/Maps"
+    },
+    {
+      "name": "Scripts",
+      "path": "src"
+    },
+    {
+      "name": "Assets",
+      "path": "assets"
+    }
+  ],
+  "settings": {
+    "explorer.sortOrder": "default",
+    "files.exclude": {
+      "**/.DS_Store": true,
+      "**/.godot": true,
+      "**/bin": true,
+      "**/obj": true
+    }
+  }
+}

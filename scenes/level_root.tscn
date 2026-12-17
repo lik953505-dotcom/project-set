@@ -1,8 +1,22 @@
-[gd_scene format=4 uid="uid://cxucmqt4hufyq"]
+[gd_scene format=4 uid="uid://dt0kn3s4vwupw"]
 
 [ext_resource type="Texture2D" uid="uid://clmfgkrq1wgeo" path="res://assets/image/Tilemap/tilemap_packed.png" id="1_1vg6f"]
-[ext_resource type="PackedScene" uid="uid://cih43oqu0ievy" path="res://scenes/robot.tscn" id="2_w3gk0"]
-[ext_resource type="Script" uid="uid://clu0jrhbq3mln" path="res://src/Network/RobotLanSession.cs" id="3_w3gk0"]
+[ext_resource type="PackedScene" path="res://scenes/robot.tscn" id="2_w3gk0"]
+[ext_resource type="Script" path="res://src/Network/RobotLanSession.cs" id="3_w3gk0"]
+[ext_resource type="Script" path="res://src/LevelObjects/LevelManager.cs" id="room_manager"]
+[ext_resource type="PackedScene" path="res://scenes/Maps/01_Starting_Area.tscn" id="room_00"]
+[ext_resource type="PackedScene" path="res://scenes/Maps/02_Relay_Cistern.tscn" id="room_01"]
+[ext_resource type="PackedScene" path="res://scenes/Maps/03_Transit_Vault.tscn" id="room_02"]
+[ext_resource type="PackedScene" path="res://scenes/Maps/04_Tram_Approach.tscn" id="room_03"]
+[ext_resource type="PackedScene" path="res://scenes/Maps/05_Root_Gallery.tscn" id="room_04"]
+[ext_resource type="PackedScene" path="res://scenes/Maps/06_Viaduct_Remains.tscn" id="room_05"]
+[ext_resource type="PackedScene" path="res://scenes/Maps/07_Sluice_Walk.tscn" id="room_06"]
+[ext_resource type="PackedScene" path="res://scenes/Maps/08_Filter_Chamber.tscn" id="room_07"]
+[ext_resource type="PackedScene" path="res://scenes/Maps/09_Overflow_Balcony.tscn" id="room_08"]
+[ext_resource type="PackedScene" path="res://scenes/Maps/10_Arrival_Concourse.tscn" id="room_09"]
+[ext_resource type="PackedScene" path="res://scenes/Maps/11_Departure_Gallery.tscn" id="room_10"]
+[ext_resource type="PackedScene" path="res://scenes/Maps/12_Last_Moonlight.tscn" id="room_11"]
+
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w3gk0"]
 texture = ExtResource("1_1vg6f")
@@ -229,13 +243,8 @@ texture_region_size = Vector2i(18, 18)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_w3gk0")
 
-[node name="LevelRoot" type="Node2D" unique_id=1389635528]
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2080523479]
-texture_filter = 1
-scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAAAA4AAQAEAAAAAAABAA4AAQAEAAAAAAACAA4AAQAEAAAAAAADAA4AAQAEAAAAAAAEAA4AAQAEAAAAAAAFAA4AAQAEAAAAAAAGAA4AAQAEAAAAAAAHAA4AAQAEAAAAAAAIAA4AAQAEAAAAAAAJAA4AAQAEAAAAAAAKAA4AAQAEAAAAAAALAA4AAQAEAAAAAAAMAA4AAQAEAAAAAAANAA4AAQAEAAAAAAAOAA4AAQAEAAAAAAAPAA4AAQAEAAAAAAAQAA4AAQAEAAAAAAARAA4AAQAEAAAAAAASAA4AAQAEAAAAAAATAA4AAQAEAAAAAAAUAA4AAQAEAAAAAAAVAA4AAQAEAAAAAAAWAA4AAQAEAAAAAAAXAA4AAQAEAAAAAAAYAA4AAQAEAAAAAAAZAA4AAQAEAAAAAAAaAA4AAQAEAAAAAAABAAAAAQAEAAAAAAACAAAAAQAEAAAAAAADAAAAAQAEAAAAAAAEAAAAAQAEAAAAAAAFAAAAAQAEAAAAAAAGAAAAAQAEAAAAAAAHAAAAAQAEAAAAAAAIAAAAAQAEAAAAAAAJAAAAAQAEAAAAAAAKAAAAAQAEAAAAAAAPAAAAAQAEAAAAAAAQAAAAAQAEAAAAAAARAAAAAQAEAAAAAAASAAAAAQAEAAAAAAATAAAAAQAEAAAAAAAUAAAAAQAEAAAAAAAVAAAAAQAEAAAAAAAWAAAAAQAEAAAAAAAXAAAAAQAEAAAAAAAZAAAAAQAEAAAAAAAYAAAAAQAEAAAAAAAAAA0AAQAEAAAAAAAAAAwAAQAEAAAAAAAAAAsAAQAEAAAAAAAAAAoAAQAEAAAAAAAAAAkAAQAEAAAAAAAAAAgAAQAEAAAAAAAAAAcAAQAEAAAAAAAAAAYAAQAEAAAAAAAAAAUAAQAEAAAAAAAAAAEAAQAEAAAAAAAAAAAAAQAEAAAAAAAaAAAAAQAEAAAAAAAaAAEAAQAEAAAAAAAaAAIAAQAEAAAAAAAaAAMAAQAEAAAAAAAaAAQAAQAEAAAAAAAaAAcAAQAAAAAAAAAaAAgAAQAEAAAAAAAaAAkAAQAEAAAAAAAaAAoAAQAEAAAAAAAaAAsAAQAEAAAAAAAaAAwAAQAEAAAAAAAaAA0AAQAEAAAAAAAFAAwAAQAAAAAAAAAJAAoAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAkAAQAAAAAAAAAOAAgAAQAAAAAAAAAPAAgAAQAAAAAAAAARAAcAAQAAAAAAAAASAAcAAQAAAAAAAAATAAcAAQAAAAAAAAAUAAcAAQAAAAAAAAAVAAcAAQAAAAAAAAAWAAcAAQAAAAAAAAAXAAcAAQAAAAAAAAAYAAcAAQAAAAAAAAAZAAcAAQAAAAAAAAAUAAUAAQAAAAAAAAASAAQAAQAAAAAAAAARAAQAAQAAAAAAAAAPAAMAAQAAAAAAAAAOAAMAAQAAAAAAAAALAAAAAQAEAAAAAAANAAMAAQABAAAAAAABAAUAAQABAAAAAAACAAUAAQABAAAAAAADAAUAAQABAAAAAAAEAAUAAQABAAAAAAAFAAUAAQABAAAAAAAGAAUAAQABAAAAAAAHAAUAAQABAAAAAAAIAAUAAQABAAAAAAAJAAUAAQABAAAAAAABAAYAAQABAAAAAAACAAYAAQABAAAAAAADAAYAAQABAAAAAAAEAAYAAQABAAAAAAAFAAYAAQABAAAAAAAGAAYAAQABAAAAAAAHAAYAAQABAAAAAAAIAAYAAQABAAAAAAAJAAYAAQABAAAAAAAKAAYAAQABAAAAAAABAA0AAQABAAAAAAACAA0AAQABAAAAAAADAA0AAQABAAAAAAAEAA0AAQABAAAAAAAFAA0AAQABAAAAAAADAAwAAQABAAAAAAAEAAwAAQABAAAAAAABAAwAAQABAAAAAAACAAwAAQABAAAAAAAGAA0AAQABAAAAAAAHAA0AAQABAAAAAAAGAAwAAQABAAAAAAAHAAwAAQABAAAAAAAIAA0AAQABAAAAAAAIAAwAAQABAAAAAAAJAAwAAQABAAAAAAAJAA0AAQABAAAAAAAKAA0AAQABAAAAAAALAA0AAQABAAAAAAAMAA0AAQABAAAAAAANAA0AAQABAAAAAAAOAA0AAQABAAAAAAAPAA0AAQABAAAAAAAQAA0AAQABAAAAAAARAA0AAQABAAAAAAASAA0AAQABAAAAAAATAA0AAQABAAAAAAAUAA0AAQABAAAAAAAVAA0AAQABAAAAAAAWAA0AAQABAAAAAAAXAA0AAQABAAAAAAAYAA0AAQABAAAAAAAZAA0AAQABAAAAAAA=")
-tile_set = SubResource("TileSet_hdseh")
+[node name="LevelRoot" type="Node2D" unique_id=1389635528]
 
 [node name="Robot" parent="." unique_id=857412747 instance=ExtResource("2_w3gk0")]
 position = Vector2(106, 189)
@@ -250,3 +259,10 @@ scale = Vector2(3, 3)
 script = ExtResource("3_w3gk0")
 HostRobot = NodePath("../Robot")
 GuestRobot = NodePath("../Robot2")
+
+[node name="Rooms" type="Node2D" parent="."]
+script = ExtResource("room_manager")
+RoomScenes = Array[PackedScene]([ExtResource("room_00"), ExtResource("room_01"), ExtResource("room_02"), ExtResource("room_03"), ExtResource("room_04"), ExtResource("room_05"), ExtResource("room_06"), ExtResource("room_07"), ExtResource("room_08"), ExtResource("room_09"), ExtResource("room_10"), ExtResource("room_11")])
+RoomTitles = Array[String](["Starting Area", "Relay Cistern", "Transit Vault", "Tram Approach", "Root Gallery", "Viaduct Remains", "Sluice Walk", "Filter Chamber", "Overflow Balcony", "Arrival Concourse", "Departure Gallery", "Last Moonlight"])
+
+[node name="StartRoom" parent="Rooms" instance=ExtResource("room_00")]

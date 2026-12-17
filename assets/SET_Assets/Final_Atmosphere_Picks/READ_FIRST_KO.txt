@@ -1,0 +1,56 @@
+Project S.E.T. — Final Atmosphere Picks (추가 후보)
+
+새로 받은 4개 무료 팩에서 배경 3개와 공통 16px 환경만 선별했습니다.
+기존 맵·후보·스크립트·충돌·룸 이동·프로젝트 설정은 수정하지 않았습니다.
+캐릭터/적/탈것/음악/광고/PSD/ZIP은 이 폴더에 넣지 않았습니다.
+
+가장 추천하는 한 가지 조합
+- 공통 플랫폼/문/벽: Shared_16px_Warped_City/Platforms/tileset_16px.png
+- 공통 제어함/안테나: Shared_16px_Warped_City/Decorations
+- 챕터1: CH1_Reclaimed_Earth — 덩굴에 잠긴 도시. 인간이 떠난 지구를 보여주는 장면.
+- 챕터2: CH2_Purge_Industry — 낡은 공장 실루엣. 폐기·회수·오염·Purge 시설에 맞는 배경.
+- 챕터3: CH3_Lunar_Directive — 산 뒤의 푸른 달. 지구의 발사장/교통역에서 목표를 바라보는 장면.
+  달 표면에 도착한 장면이 아닙니다. 우리 이야기의 오래된 지시를 시각적으로 연결합니다.
+
+통일할 아트 방향
+- 전경은 공통 Warped City의 청록/남색 금속 구조를 계속 사용합니다.
+- 챕터1은 회녹색과 식생, 챕터2는 어두운 청록과 경고등, 챕터3는 차가운 파랑과 달빛.
+- 다른 작가/시기의 팩이라 픽셀 밀도와 명암이 완전히 같지는 않습니다.
+  같은 전경 타일·제한된 색상·같은 조명 방식으로 연결하는 것이 이 후보 조합의 핵심입니다.
+- SHEEPY의 아트를 복제하거나 추출하지 않았습니다. 원본과 동일한 마감을 보장하는 팩도 아닙니다.
+  레이어 깊이·안개·빛·환경음은 Godot에서 추가해야 합니다.
+
+Godot 사용
+- res://assets/SET_Assets/Final_Atmosphere_Picks/
+- 창 1280 x 720, Player/TileMapLayer Scale (3,3), terrain 16 x 16 유지.
+- Warped City 원본은 공식적으로 16 x 16 terrain입니다.
+- CraftPix Industrial Zone의 32 x 32 terrain은 제외했습니다. 큰 장식은 Sprite2D로 사용합니다.
+- 배경 PNG는 자체 그림 크기가 서로 다릅니다. terrain처럼 무조건 3배로 설정하지 말고,
+  화면에 맞춰 비율 유지·크롭·반복을 선택합니다. 이 파일들은 설정값을 자동 변경하지 않습니다.
+- COMPOSITE_PREVIEW.png / Background.png는 겹친 전체 보기용입니다.
+  레이어 PNG들을 사용하는 경우 전체 보기 파일을 추가로 겹쳐서 중복 표시하지 마세요.
+- 숫자 레이어는 원본 순서를 유지했습니다. 실제 앞뒤 순서는 미리보기와 비교해서 설정합니다.
+- 필요하면 고정방은 Sprite2D, 이동 카메라는 Parallax2D로 깊이를 구성합니다.
+
+공식 출처 / 무료 버전
+1. Free Pixel City Ruin Backgrounds — CraftPix
+https://free-game-assets.itch.io/free-city-ruin-backgrounds-pixel-art
+선택: background 1 (Overgrown Wasteland). UFO/거대 전투로봇/전쟁 장면 제외.
+2. Free Industrial Zone Tileset — CraftPix
+https://free-game-assets.itch.io/free-industrial-zone-tileset-pixel-art
+선택: 배경 레이어와 환경 장식 8개. 32px 지형 제외.
+3. Free Big Moon Pixel Art Backgrounds — CraftPix
+https://free-game-assets.itch.io/free-moon-pixel-game-backgrounds
+선택: 4 background (푸른 달과 산). 붉은 달/황금 달 대안은 제외.
+4. Warped City — Luis Zuno / Ansimuz
+https://ansimuz.itch.io/warped-city
+선택: FREE base assets의 16px 타일과 제어함/안테나. 유료 Addon은 받지 않았습니다.
+
+권한
+- CraftPix FREEBIE PRODUCTS: https://craftpix.net/file-licenses/
+  개인/상업 게임 이용·수정 허용, 크레딧 필수 아님. 에셋 자체 판매/재배포용 상품으로 사용 금지.
+  AI/ML 학습·개발·테스트용 사용 금지. 이번 목적은 일반 Godot 게임 아트 사용입니다.
+- Warped City: 받은 원본 public-license.pdf에서 모든 포함 에셋 CC0 명시. PDF 보관.
+- 권장 크레딧: Environment backgrounds and selected props — CraftPix.net;
+  Warped City environment — Luis Zuno (Ansimuz).
+- Downloads의 전체 원본 및 기존 후보는 유지했습니다. 이 폴더는 선별 후보이며 완성된 레벨이 아닙니다.

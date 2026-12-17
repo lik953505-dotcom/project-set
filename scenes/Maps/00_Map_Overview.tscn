@@ -1,0 +1,190 @@
+[gd_scene load_steps=13 format=3]
+
+
+[ext_resource type="PackedScene" path="res://scenes/Maps/01_Starting_Area.tscn" id="map_01"]
+
+[ext_resource type="PackedScene" path="res://scenes/Maps/02_Relay_Cistern.tscn" id="map_02"]
+
+[ext_resource type="PackedScene" path="res://scenes/Maps/03_Transit_Vault.tscn" id="map_03"]
+
+[ext_resource type="PackedScene" path="res://scenes/Maps/04_Tram_Approach.tscn" id="map_04"]
+
+[ext_resource type="PackedScene" path="res://scenes/Maps/05_Root_Gallery.tscn" id="map_05"]
+
+[ext_resource type="PackedScene" path="res://scenes/Maps/06_Viaduct_Remains.tscn" id="map_06"]
+
+[ext_resource type="PackedScene" path="res://scenes/Maps/07_Sluice_Walk.tscn" id="map_07"]
+
+[ext_resource type="PackedScene" path="res://scenes/Maps/08_Filter_Chamber.tscn" id="map_08"]
+
+[ext_resource type="PackedScene" path="res://scenes/Maps/09_Overflow_Balcony.tscn" id="map_09"]
+
+[ext_resource type="PackedScene" path="res://scenes/Maps/10_Arrival_Concourse.tscn" id="map_10"]
+
+[ext_resource type="PackedScene" path="res://scenes/Maps/11_Departure_Gallery.tscn" id="map_11"]
+
+[ext_resource type="PackedScene" path="res://scenes/Maps/12_Last_Moonlight.tscn" id="map_12"]
+
+
+[node name="Game" type="Node2D"]
+process_mode = 4
+editor_description = "Ordered map overview for editing. Open the numbered map scene to edit a level. Run the original game.tscn for gameplay. Each floor is separated by 960 px only in this overview; original maps are unchanged."
+
+[node name="LevelRoot" type="Node2D" parent="."]
+
+
+[node name="Level_01_Starting_Area" parent="LevelRoot" instance=ExtResource("map_01")]
+position = Vector2(0, 0)
+process_mode = 4
+
+[node name="FloorTitle" type="Label" parent="LevelRoot/Level_01_Starting_Area"]
+offset_top = -60.0
+offset_right = 1280.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "01  Starting Area"
+
+
+[node name="Level_02_Relay_Cistern" parent="LevelRoot" instance=ExtResource("map_02")]
+position = Vector2(0, 960)
+process_mode = 4
+
+[node name="FloorTitle" type="Label" parent="LevelRoot/Level_02_Relay_Cistern"]
+offset_top = -60.0
+offset_right = 1280.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "02  Relay Cistern"
+
+
+[node name="Level_03_Transit_Vault" parent="LevelRoot" instance=ExtResource("map_03")]
+position = Vector2(0, 1920)
+process_mode = 4
+
+[node name="FloorTitle" type="Label" parent="LevelRoot/Level_03_Transit_Vault"]
+offset_top = -60.0
+offset_right = 1280.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "03  Transit Vault"
+
+
+[node name="Level_04_Tram_Approach" parent="LevelRoot" instance=ExtResource("map_04")]
+position = Vector2(0, 2880)
+process_mode = 4
+
+[node name="FloorTitle" type="Label" parent="LevelRoot/Level_04_Tram_Approach"]
+offset_top = -60.0
+offset_right = 1280.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "04  Tram Approach"
+
+
+[node name="Level_05_Root_Gallery" parent="LevelRoot" instance=ExtResource("map_05")]
+position = Vector2(0, 3840)
+process_mode = 4
+
+[node name="FloorTitle" type="Label" parent="LevelRoot/Level_05_Root_Gallery"]
+offset_top = -60.0
+offset_right = 1280.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "05  Root Gallery"
+
+
+[node name="Level_06_Viaduct_Remains" parent="LevelRoot" instance=ExtResource("map_06")]
+position = Vector2(0, 4800)
+process_mode = 4
+
+[node name="FloorTitle" type="Label" parent="LevelRoot/Level_06_Viaduct_Remains"]
+offset_top = -60.0
+offset_right = 1280.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "06  Viaduct Remains"
+
+
+[node name="Level_07_Sluice_Walk" parent="LevelRoot" instance=ExtResource("map_07")]
+position = Vector2(0, 5760)
+process_mode = 4
+
+[node name="FloorTitle" type="Label" parent="LevelRoot/Level_07_Sluice_Walk"]
+offset_top = -60.0
+offset_right = 1280.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "07  Sluice Walk"
+
+
+[node name="Level_08_Filter_Chamber" parent="LevelRoot" instance=ExtResource("map_08")]
+position = Vector2(0, 6720)
+process_mode = 4
+
+[node name="FloorTitle" type="Label" parent="LevelRoot/Level_08_Filter_Chamber"]
+offset_top = -60.0
+offset_right = 1280.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "08  Filter Chamber"
+
+
+[node name="Level_09_Overflow_Balcony" parent="LevelRoot" instance=ExtResource("map_09")]
+position = Vector2(0, 7680)
+process_mode = 4
+
+[node name="FloorTitle" type="Label" parent="LevelRoot/Level_09_Overflow_Balcony"]
+offset_top = -60.0
+offset_right = 1280.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "09  Overflow Balcony"
+
+
+[node name="Level_10_Arrival_Concourse" parent="LevelRoot" instance=ExtResource("map_10")]
+position = Vector2(0, 8640)
+process_mode = 4
+
+[node name="FloorTitle" type="Label" parent="LevelRoot/Level_10_Arrival_Concourse"]
+offset_top = -60.0
+offset_right = 1280.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "10  Arrival Concourse"
+
+
+[node name="Level_11_Departure_Gallery" parent="LevelRoot" instance=ExtResource("map_11")]
+position = Vector2(0, 9600)
+process_mode = 4
+
+[node name="FloorTitle" type="Label" parent="LevelRoot/Level_11_Departure_Gallery"]
+offset_top = -60.0
+offset_right = 1280.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "11  Departure Gallery"
+
+
+[node name="Level_12_Last_Moonlight" parent="LevelRoot" instance=ExtResource("map_12")]
+position = Vector2(0, 10560)
+process_mode = 4
+
+[node name="FloorTitle" type="Label" parent="LevelRoot/Level_12_Last_Moonlight"]
+offset_top = -60.0
+offset_right = 1280.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "12  Last Moonlight"
+

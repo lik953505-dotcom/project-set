@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b02g8kq85aopf"]
+
+[ext_resource type="Script" path="res://src/LevelObjects/MovingPlatform.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://clmfgkrq1wgeo" path="res://assets/image/Tilemap/tilemap_packed.png" id="2_existing"]
+
+[sub_resource type="TileSetAtlasSource" id="ExistingAtlas"]
+texture = ExtResource("2_existing")
+texture_region_size = Vector2i(18, 18)
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSet" id="ExistingTiles"]
+sources/0 = SubResource("ExistingAtlas")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1tdcd"]
+resource_local_to_scene = true
+size = Vector2(144, 48)
+
+[node name="MovingPlatform" type="AnimatableBody2D" unique_id=1896879340]
+texture_filter = 1
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="PlatformTiles" type="TileMapLayer" parent="." unique_id=573737056]
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0)
+tile_set = SubResource("ExistingTiles")
+collision_enabled = false
+
+[node name="Surface" type="CollisionShape2D" parent="." unique_id=1259982470]
+position = Vector2(72, 24)
+shape = SubResource("RectangleShape2D_1tdcd")
+one_way_collision = true
+one_way_collision_margin = 4.0
