@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cipt2eta64t6s"
-path="res://.godot/imported/Tiles.png-20c023ca1a977562089c91bf244c3ec1.ctex"
+uid="uid://cxwdv7u1yd8ix"
+path="res://.godot/imported/Background.png-61f4666b0405d89ffd660e97a1d2d9c4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/CH1_Earth/Anokolisa/Tiles.png"
-dest_files=["res://.godot/imported/Tiles.png-20c023ca1a977562089c91bf244c3ec1.ctex"]
+source_file="res://assets/Backgrounds/CH1_Earth/Forest/Background.png"
+dest_files=["res://.godot/imported/Background.png-61f4666b0405d89ffd660e97a1d2d9c4.ctex"]
 
 [params]
 

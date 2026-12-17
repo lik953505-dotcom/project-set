@@ -1,15 +1,15 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene format=3 uid="uid://dd3tdn7b4w1q3"]
 
-[ext_resource type="Texture2D" path="res://assets/Sprites/Shared/IndustrialPunk_GiMiCkO/IndustrialPunk_Tileset.png" id="terrain_1_fj7ff"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/CH1_Earth/Anokolisa/Tiles.png" id="terrain_2_07qeo"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/Shared/OldGrowth/old_growth_tileset-export.png" id="terrain_3_ub73p"]
-[ext_resource type="Texture2D" path="res://assets/Backgrounds/CH1_Earth/ProjectSET/Background.png" id="terrain_4_qcmxg"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/CH1_Earth/Anokolisa/Props-Rocks.png" id="terrain_5_0raad"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/CH1_Earth/Anokolisa/Tree-Assets.png" id="terrain_6_tkjpg"]
-[ext_resource type="PackedScene" path="res://scenes/Objects/spring.tscn" id="play_spring"]
-[ext_resource type="Script" path="res://src/Level/LevelExit.cs" id="play_exit"]
-[ext_resource type="PackedScene" path="res://scenes/Objects/room_key.tscn" id="play_key"]
-[ext_resource type="PackedScene" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
+[ext_resource type="Texture2D" uid="uid://csv6eqnbqglel" path="res://assets/Sprites/Shared/Tilemap/tileblock.png" id="terrain_1_fj7ff"]
+[ext_resource type="Texture2D" uid="uid://cipt2eta64t6s" path="res://assets/Sprites/CH1_Earth/Natural Resource/Tiles.png" id="terrain_2_07qeo"]
+[ext_resource type="Texture2D" uid="uid://c1583jh1mw5dx" path="res://assets/Sprites/Shared/OldGrowth/old_growth_tileset-export.png" id="terrain_3_ub73p"]
+[ext_resource type="Texture2D" uid="uid://cxwdv7u1yd8ix" path="res://assets/Backgrounds/CH1_Earth/Forest/Background.png" id="terrain_4_qcmxg"]
+[ext_resource type="Texture2D" uid="uid://ckuo8lwrls5p1" path="res://assets/Sprites/CH1_Earth/Natural Resource/Props-Rocks.png" id="terrain_5_0raad"]
+[ext_resource type="Texture2D" uid="uid://d7g3vb4ai7f4" path="res://assets/Sprites/CH1_Earth/Natural Resource/Tree-Assets.png" id="terrain_6_tkjpg"]
+[ext_resource type="PackedScene" uid="uid://dvqpbh8jk8ao" path="res://scenes/Objects/spring.tscn" id="play_spring"]
+[ext_resource type="Script" uid="uid://dypwlrjre06hq" path="res://src/Level/LevelExit.cs" id="play_exit"]
+[ext_resource type="PackedScene" uid="uid://3k6ywanpeymi" path="res://scenes/Objects/room_key.tscn" id="play_key"]
+[ext_resource type="PackedScene" uid="uid://c8wnxy80iq6qv" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
 
 
 

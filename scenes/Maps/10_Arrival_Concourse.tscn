@@ -1,17 +1,15 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene format=4 uid="uid://dgif408rregon"]
 
-[ext_resource type="Texture2D" path="res://assets/Sprites/Shared/IndustrialPunk_GiMiCkO/IndustrialPunk_Tileset.png" id="terrain_1_472b5"]
-[ext_resource type="Texture2D" path="res://assets/Backgrounds/CH3_Directive/ProjectSET/Background.png" id="terrain_2_trjq8"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Bench.png" id="terrain_3_o1tl6"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Barrel1.png" id="terrain_4_sefif"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Fence2.png" id="terrain_5_2mkdf"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/Shared/WarpedCity_Ansimuz/control-box-3.png" id="terrain_6_uwf1m"]
-[ext_resource type="PackedScene" path="res://scenes/Objects/spring.tscn" id="play_spring"]
-[ext_resource type="Script" path="res://src/Level/LevelExit.cs" id="play_exit"]
-[ext_resource type="PackedScene" path="res://scenes/Objects/room_key.tscn" id="play_key"]
-[ext_resource type="PackedScene" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
-
-
+[ext_resource type="Script" uid="uid://dypwlrjre06hq" path="res://src/Level/LevelExit.cs" id="play_exit"]
+[ext_resource type="PackedScene" uid="uid://c8wnxy80iq6qv" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
+[ext_resource type="PackedScene" uid="uid://3k6ywanpeymi" path="res://scenes/Objects/room_key.tscn" id="play_key"]
+[ext_resource type="PackedScene" uid="uid://dvqpbh8jk8ao" path="res://scenes/Objects/spring.tscn" id="play_spring"]
+[ext_resource type="Texture2D" uid="uid://csv6eqnbqglel" path="res://assets/Sprites/Shared/Tilemap/tileblock.png" id="terrain_1_472b5"]
+[ext_resource type="Texture2D" uid="uid://bgmsxw6vexaxv" path="res://assets/Backgrounds/CH3_Directive/Station moon/Background.png" id="terrain_2_trjq8"]
+[ext_resource type="Texture2D" uid="uid://dk4it76ocywca" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Bench.png" id="terrain_3_o1tl6"]
+[ext_resource type="Texture2D" uid="uid://3r6kw4vs7upd" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Barrel1.png" id="terrain_4_sefif"]
+[ext_resource type="Texture2D" uid="uid://7pu1mt08087" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Fence2.png" id="terrain_5_2mkdf"]
+[ext_resource type="Texture2D" uid="uid://m35ycjfnmai2" path="res://assets/Sprites/Shared/WarpedCity_Ansimuz/control-box-3.png" id="terrain_6_uwf1m"]
 
 [sub_resource type="TileSetAtlasSource" id="terrain_TileSetAtlasSource_yygr2"]
 texture = ExtResource("terrain_1_472b5")
@@ -91,14 +89,11 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-
-
-
 [sub_resource type="RectangleShape2D" id="play_ExitTrigger"]
 size = Vector2(96, 96)
 
-
-[node name="Level_10_Arrival_Concourse" type="Node2D"]
+[node name="Level_10_Arrival_Concourse" type="Node2D" unique_id=887946406]
+editor_description = "Level 10 - Arrival Concourse. Ordered entry to the original map. Source: scenes/chapter_maps/arrival_room.tscn. Numbering is for organization; gameplay order is unchanged."
 metadata/chapter = 3
 metadata/design_only = true
 metadata/bounds = Rect2(0, 0, 1280, 720)
@@ -114,8 +109,6 @@ metadata/neighbours = {
 }
 metadata/room_identity = "Grand concourse, underpass and mezzanine"
 metadata/design_revision = 3
-
-editor_description = "Level 10 - Arrival Concourse. Ordered entry to the original map. Source: scenes/chapter_maps/arrival_room.tscn. Numbering is for organization; gameplay order is unchanged."
 metadata/map_order = 10
 metadata/map_title = "Arrival Concourse"
 metadata/original_scene = "res://scenes/chapter_maps/arrival_room.tscn"
@@ -358,77 +351,72 @@ position = Vector2(376, 579)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("terrain_6_uwf1m")
 centered = false
-[node name="StartLeft" type="Marker2D" parent="."]
+
+[node name="StartLeft" type="Marker2D" parent="." unique_id=1869027845]
 position = Vector2(136, 602)
 
-[node name="StartRight" type="Marker2D" parent="."]
+[node name="StartRight" type="Marker2D" parent="." unique_id=1662229827]
 position = Vector2(1168, 602)
 
-[node name="Springs" type="Node2D" parent="."]
+[node name="Springs" type="Node2D" parent="." unique_id=341164167]
 
-[node name="Spring01" parent="Springs" instance=ExtResource("play_spring")]
+[node name="Spring01" parent="Springs" unique_id=482011221 instance=ExtResource("play_spring")]
 position = Vector2(520, 432)
 LaunchSpeed = 1100.0
 
-[node name="Spring02" parent="Springs" instance=ExtResource("play_spring")]
+[node name="Spring02" parent="Springs" unique_id=444605718 instance=ExtResource("play_spring")]
 position = Vector2(904, 384)
 LaunchSpeed = 1100.0
 
-[node name="RoomKey" parent="." instance=ExtResource("play_key")]
+[node name="RoomKey" parent="." unique_id=720039968 instance=ExtResource("play_key")]
 position = Vector2(376, 402)
 KeyId = "room_10_key"
 
-[node name="ExitNext" type="Area2D" parent="."]
+[node name="ExitNext" type="Area2D" parent="." unique_id=1470946782]
 position = Vector2(1240, 600)
 collision_layer = 0
-collision_mask = 1
 script = ExtResource("play_exit")
+RequiredKeyId = "room_10_key"
 TargetRoom = 10
 ArrivalSide = "Entry"
-RequiredKeyId = "room_10_key"
-Direction = "Right"
 
-[node name="Shape" type="CollisionShape2D" parent="ExitNext"]
+[node name="Shape" type="CollisionShape2D" parent="ExitNext" unique_id=1922600893]
 shape = SubResource("play_ExitTrigger")
 
-[node name="LockedGate" parent="ExitNext" instance=ExtResource("play_gate")]
+[node name="LockedGate" parent="ExitNext" unique_id=264442051 instance=ExtResource("play_gate")]
 
-[node name="Label" type="Label" parent="ExitNext"]
+[node name="Label" type="Label" parent="ExitNext" unique_id=430276755]
 offset_left = -70.0
 offset_top = -74.0
 offset_right = 70.0
 offset_bottom = -48.0
-mouse_filter = 2
 theme_override_font_sizes/font_size = 16
 text = "NEXT >"
 horizontal_alignment = 1
 
-[node name="ExitBack" type="Area2D" parent="."]
+[node name="ExitBack" type="Area2D" parent="." unique_id=715282659]
 position = Vector2(64, 602)
 collision_layer = 0
-collision_mask = 1
 script = ExtResource("play_exit")
 TargetRoom = 8
 ArrivalSide = "Return"
-RequiredKeyId = ""
 
-[node name="Shape" type="CollisionShape2D" parent="ExitBack"]
+[node name="Shape" type="CollisionShape2D" parent="ExitBack" unique_id=1561071973]
 shape = SubResource("play_ExitTrigger")
 
-[node name="LockedGate" parent="ExitBack" instance=ExtResource("play_gate")]
+[node name="LockedGate" parent="ExitBack" unique_id=663514704 instance=ExtResource("play_gate")]
 
-[node name="Label" type="Label" parent="ExitBack"]
+[node name="Label" type="Label" parent="ExitBack" unique_id=177453089]
 offset_left = -70.0
 offset_top = -74.0
 offset_right = 70.0
 offset_bottom = -48.0
-mouse_filter = 2
 theme_override_font_sizes/font_size = 16
 text = "< BACK"
 horizontal_alignment = 1
 
-[node name="StartEntry" type="Marker2D" parent="."]
+[node name="StartEntry" type="Marker2D" parent="." unique_id=1863768666]
 position = Vector2(136, 602)
 
-[node name="StartReturn" type="Marker2D" parent="."]
+[node name="StartReturn" type="Marker2D" parent="." unique_id=52756110]
 position = Vector2(1168, 602)

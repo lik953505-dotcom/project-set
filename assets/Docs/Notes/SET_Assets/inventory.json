@@ -1,210 +1,210 @@
 [
   {
-    "path": "SOURCES.txt",
-    "sha256": "9da31a44724a9354d3a944161ea9c775d7d8f92c22328b634cb2eeef3307aca0"
+	"path": "SOURCES.txt",
+	"sha256": "9da31a44724a9354d3a944161ea9c775d7d8f92c22328b634cb2eeef3307aca0"
   },
   {
-    "path": "START_HERE_KO.txt",
-    "sha256": "7ff5183cf4ad0d77ece607ac088ccf007017f0ffa86bf2a457d49b598ae05093"
+	"path": "START_HERE_KO.txt",
+	"sha256": "7ff5183cf4ad0d77ece607ac088ccf007017f0ffa86bf2a457d49b598ae05093"
   },
   {
-    "path": "CH3_The_Old_Mission/Ansimuz_SOURCE.txt",
-    "sha256": "e2f41dfa648bf6ee7ab829eda9679b5aa95dadd82d164c5113cd13015899f366"
+	"path": "CH3_The_Old_Mission/Ansimuz_SOURCE.txt",
+	"sha256": "e2f41dfa648bf6ee7ab829eda9679b5aa95dadd82d164c5113cd13015899f366"
   },
   {
-    "path": "CH3_The_Old_Mission/Ansimuz_LICENSE.pdf",
-    "sha256": "3795df823a2d9ee8f237e682a127d875fcb35c5ab3aac8819e2c98be0235732e"
+	"path": "CH3_The_Old_Mission/Ansimuz_LICENSE.pdf",
+	"sha256": "3795df823a2d9ee8f237e682a127d875fcb35c5ab3aac8819e2c98be0235732e"
   },
   {
-    "path": "CH1_Discarded_Earth/Anokolisa_Terms.txt",
-    "sha256": "9eb2ded9baadbf8b57099c4b630872239850faac85b82c12c0e901fb561f1dd3"
+	"path": "CH1_Discarded_Earth/Anokolisa_Terms.txt",
+	"sha256": "9eb2ded9baadbf8b57099c4b630872239850faac85b82c12c0e901fb561f1dd3"
   },
   {
-    "path": "Shared_16px_Industrial/IndustrialPunk_Tileset.png",
-    "sha256": "ef3796f38912c5a8e76a84b8c8b6496bc8351eec63485bad11fad5a0b1688f82"
+	"path": "Shared_16px_Industrial/IndustrialPunk_Tileset.png",
+	"sha256": "ef3796f38912c5a8e76a84b8c8b6496bc8351eec63485bad11fad5a0b1688f82"
   },
   {
-    "path": "Shared_16px_Industrial/SOURCE_AND_LICENSE.txt",
-    "sha256": "7d581774f322a37c82432d5c7fd34a8982e8c2a34da09339debd1f129531b822"
+	"path": "Shared_16px_Industrial/SOURCE_AND_LICENSE.txt",
+	"sha256": "7d581774f322a37c82432d5c7fd34a8982e8c2a34da09339debd1f129531b822"
   },
   {
-    "path": "CH2_The_Purge/Backgrounds/01_Industrial_Ansimuz/buildings.png",
-    "sha256": "335e5b31d2c74348c80c45623f6298fff7382d0259bda9f89e286de9199f600e"
+	"path": "CH2_The_Purge/Backgrounds/01_Industrial_Ansimuz/buildings.png",
+	"sha256": "335e5b31d2c74348c80c45623f6298fff7382d0259bda9f89e286de9199f600e"
   },
   {
-    "path": "CH2_The_Purge/Backgrounds/01_Industrial_Ansimuz/LICENSE.pdf",
-    "sha256": "3795df823a2d9ee8f237e682a127d875fcb35c5ab3aac8819e2c98be0235732e"
+	"path": "CH2_The_Purge/Backgrounds/01_Industrial_Ansimuz/LICENSE.pdf",
+	"sha256": "3795df823a2d9ee8f237e682a127d875fcb35c5ab3aac8819e2c98be0235732e"
   },
   {
-    "path": "CH2_The_Purge/Backgrounds/01_Industrial_Ansimuz/SOURCE_AND_LICENSE.txt",
-    "sha256": "7a7707c9362123b4545d0f4d6bea702ae89cf51584423dc7e717b74ddd84bbc7"
+	"path": "CH2_The_Purge/Backgrounds/01_Industrial_Ansimuz/SOURCE_AND_LICENSE.txt",
+	"sha256": "7a7707c9362123b4545d0f4d6bea702ae89cf51584423dc7e717b74ddd84bbc7"
   },
   {
-    "path": "CH2_The_Purge/Backgrounds/01_Industrial_Ansimuz/far-buildings.png",
-    "sha256": "cd1ecb998416d598a461081a96572a41e3b25425ec8341d40fc226a3f06861c3"
+	"path": "CH2_The_Purge/Backgrounds/01_Industrial_Ansimuz/far-buildings.png",
+	"sha256": "cd1ecb998416d598a461081a96572a41e3b25425ec8341d40fc226a3f06861c3"
   },
   {
-    "path": "CH2_The_Purge/Backgrounds/01_Industrial_Ansimuz/skill-foreground.png",
-    "sha256": "c1d2a4e0885aa816b4b29d6ef04f061563536213bea47f41add79b5311f64c92"
+	"path": "CH2_The_Purge/Backgrounds/01_Industrial_Ansimuz/skill-foreground.png",
+	"sha256": "c1d2a4e0885aa816b4b29d6ef04f061563536213bea47f41add79b5311f64c92"
   },
   {
-    "path": "CH2_The_Purge/Backgrounds/01_Industrial_Ansimuz/bg.png",
-    "sha256": "c9db5cd26963fe4688a3b69caedb04ef353cbfff31a00d19ea9632411c4ac903"
+	"path": "CH2_The_Purge/Backgrounds/01_Industrial_Ansimuz/bg.png",
+	"sha256": "c9db5cd26963fe4688a3b69caedb04ef353cbfff31a00d19ea9632411c4ac903"
   },
   {
-    "path": "CH2_The_Purge/Backgrounds/02_Caves_SzadiArt/background2.png",
-    "sha256": "cc612fb8dd84a38e6fcf5c000865f463a6d9e48eb18a526f6889f255ca3eed72"
+	"path": "CH2_The_Purge/Backgrounds/02_Caves_SzadiArt/background2.png",
+	"sha256": "cc612fb8dd84a38e6fcf5c000865f463a6d9e48eb18a526f6889f255ca3eed72"
   },
   {
-    "path": "CH2_The_Purge/Backgrounds/02_Caves_SzadiArt/background3.png",
-    "sha256": "2a230a634568da25c4971ef3af841cb12762ec1e376fe8a22cce1143ae0ee958"
+	"path": "CH2_The_Purge/Backgrounds/02_Caves_SzadiArt/background3.png",
+	"sha256": "2a230a634568da25c4971ef3af841cb12762ec1e376fe8a22cce1143ae0ee958"
   },
   {
-    "path": "CH2_The_Purge/Decorations/SzadiArt/props1.png",
-    "sha256": "64c83c251023aa971d845300c20f27e903af65925d0491a57574c42fcb98868a"
+	"path": "CH2_The_Purge/Decorations/SzadiArt/props1.png",
+	"sha256": "64c83c251023aa971d845300c20f27e903af65925d0491a57574c42fcb98868a"
   },
   {
-    "path": "CH2_The_Purge/Decorations/SzadiArt/props2.png",
-    "sha256": "f639e134c2a825672676bba0b1e0d8d270c560f2ba951b2714ea33de9fb47384"
+	"path": "CH2_The_Purge/Decorations/SzadiArt/props2.png",
+	"sha256": "f639e134c2a825672676bba0b1e0d8d270c560f2ba951b2714ea33de9fb47384"
   },
   {
-    "path": "CH2_The_Purge/Platforms/SzadiArt/mainlev_build.png",
-    "sha256": "acbdac89551bc8d91508b5e242a9e7dab3d760666200658bbfa6867d5f3ced25"
+	"path": "CH2_The_Purge/Platforms/SzadiArt/mainlev_build.png",
+	"sha256": "acbdac89551bc8d91508b5e242a9e7dab3d760666200658bbfa6867d5f3ced25"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0007_Lights.png",
-    "sha256": "738b3e2d041055f2377f9df1b0acd58421b576eeca6454b90f7aabfa48910ee1"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0007_Lights.png",
+	"sha256": "738b3e2d041055f2377f9df1b0acd58421b576eeca6454b90f7aabfa48910ee1"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0006_4.png",
-    "sha256": "f09bf8f05931f6dccbc70a48e898ed27c745dea44e3e8b3fae9031597ea223f9"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0006_4.png",
+	"sha256": "f09bf8f05931f6dccbc70a48e898ed27c745dea44e3e8b3fae9031597ea223f9"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0002_7.png",
-    "sha256": "11eed0061810aeecd57296203865a374b3250a90673dc0764c9cc9f9d09c8b88"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0002_7.png",
+	"sha256": "11eed0061810aeecd57296203865a374b3250a90673dc0764c9cc9f9d09c8b88"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0005_5.png",
-    "sha256": "9c053e4b1f61692669ffa62c5b952c5858f55adeadfe71dfcbf2b70dee43f3e1"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0005_5.png",
+	"sha256": "9c053e4b1f61692669ffa62c5b952c5858f55adeadfe71dfcbf2b70dee43f3e1"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0003_6.png",
-    "sha256": "610fc196909f12bc170759961e3388c5da2d2b9f10c919abcd96d0b4d31969f3"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0003_6.png",
+	"sha256": "610fc196909f12bc170759961e3388c5da2d2b9f10c919abcd96d0b4d31969f3"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0001_8.png",
-    "sha256": "7d07451c38b9951c74ba76988ad5930aa09f5d59e65123ea854269a40b461b34"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0001_8.png",
+	"sha256": "7d07451c38b9951c74ba76988ad5930aa09f5d59e65123ea854269a40b461b34"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0010_1.png",
-    "sha256": "17f90d731323f73d5c72485ba7dc1355c15f2c4d0c2ea2537f43172b9a825345"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0010_1.png",
+	"sha256": "17f90d731323f73d5c72485ba7dc1355c15f2c4d0c2ea2537f43172b9a825345"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0009_2.png",
-    "sha256": "fc5eeb67d3c754fdd8b88da32da63563724f34114fa8b54496eb9267cdfc645b"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0009_2.png",
+	"sha256": "fc5eeb67d3c754fdd8b88da32da63563724f34114fa8b54496eb9267cdfc645b"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0008_3.png",
-    "sha256": "c9c7b091b46361b609028c52c507762f496a47a9b289a24a302bd12d3d89d77f"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0008_3.png",
+	"sha256": "c9c7b091b46361b609028c52c507762f496a47a9b289a24a302bd12d3d89d77f"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0011_0.png",
-    "sha256": "2843b1ef9cd3837040f5355d71ce369cbfe201f1d5c042866d1d06bd2ef5592a"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0011_0.png",
+	"sha256": "2843b1ef9cd3837040f5355d71ce369cbfe201f1d5c042866d1d06bd2ef5592a"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/LICENSE.txt",
-    "sha256": "140f80d82a155aa2faf63977f566d04ff2642fdb89101fd47a4e0f0dfc2f6cc9"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/LICENSE.txt",
+	"sha256": "140f80d82a155aa2faf63977f566d04ff2642fdb89101fd47a4e0f0dfc2f6cc9"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0000_9.png",
-    "sha256": "d2a18cf43adfc29109fa41db1ab113773aa2571aae80477f65f562371daef9be"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0000_9.png",
+	"sha256": "d2a18cf43adfc29109fa41db1ab113773aa2571aae80477f65f562371daef9be"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0004_Lights.png",
-    "sha256": "4cb1658de8f0d25ef98a9b88e97d2b4ca13f07b5786d51096593f30128789274"
+	"path": "CH1_Discarded_Earth/Backgrounds/01_Forest_EderMuniz/Layer_0004_Lights.png",
+	"sha256": "4cb1658de8f0d25ef98a9b88e97d2b4ca13f07b5786d51096593f30128789274"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Shade 3.png",
-    "sha256": "6d5c84aa82c0856a28ecbbf840d6ddce381d40a5b209c9f484c680ca0f4fa9db"
+	"path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Shade 3.png",
+	"sha256": "6d5c84aa82c0856a28ecbbf840d6ddce381d40a5b209c9f484c680ca0f4fa9db"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Shade 2.png",
-    "sha256": "bd0e3991a375ef2765564840a10848887a40cdd91a84262c5378a6cb91b4a1f6"
+	"path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Shade 2.png",
+	"sha256": "bd0e3991a375ef2765564840a10848887a40cdd91a84262c5378a6cb91b4a1f6"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Buildings 1.png",
-    "sha256": "8c59377f5feb0ef8bbfda8de3b50c832dd7c38f4f98f9c3caed824aba2a74851"
+	"path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Buildings 1.png",
+	"sha256": "8c59377f5feb0ef8bbfda8de3b50c832dd7c38f4f98f9c3caed824aba2a74851"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Buildings 3.png",
-    "sha256": "7db4db8d40c3018420b01fd7203f9b2b28cc39b4b1a888b65717ea095f327939"
+	"path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Buildings 3.png",
+	"sha256": "7db4db8d40c3018420b01fd7203f9b2b28cc39b4b1a888b65717ea095f327939"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Buildings 2.png",
-    "sha256": "9a7d2d9e6b36215e1cf58343da2298efdca3640fee5a8aafffb266c6032d8660"
+	"path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Buildings 2.png",
+	"sha256": "9a7d2d9e6b36215e1cf58343da2298efdca3640fee5a8aafffb266c6032d8660"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Buildings 4.png",
-    "sha256": "bf19349f6dc7d754b0b4e4ecd94598561f15e2e008a2901998addb3c3656ff03"
+	"path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Buildings 4.png",
+	"sha256": "bf19349f6dc7d754b0b4e4ecd94598561f15e2e008a2901998addb3c3656ff03"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/SOURCE_AND_LICENSE.txt",
-    "sha256": "c83e973dd5bf2a53d928a48e3b6a41896206a8279b3df627e529a861bd3f6489"
+	"path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/SOURCE_AND_LICENSE.txt",
+	"sha256": "c83e973dd5bf2a53d928a48e3b6a41896206a8279b3df627e529a861bd3f6489"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Lights.png",
-    "sha256": "e5bf2d20f3eb00a04002cc3fefd448143c270f8c97d559b217a19bd1ad920161"
+	"path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Lights.png",
+	"sha256": "e5bf2d20f3eb00a04002cc3fefd448143c270f8c97d559b217a19bd1ad920161"
   },
   {
-    "path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Sky.png",
-    "sha256": "b7c612524c2ba97223d4cfb2771b58490ee5497f72e475f9ae2820a45062fab3"
+	"path": "CH1_Discarded_Earth/Backgrounds/02_Distant_City_Karsiori/Sky.png",
+	"sha256": "b7c612524c2ba97223d4cfb2771b58490ee5497f72e475f9ae2820a45062fab3"
   },
   {
-    "path": "CH1_Discarded_Earth/Decorations/Anokolisa/Tree-Assets.png",
-    "sha256": "36f1ea1e9309ba99744ccda66ff75f677aab21c8f1f34c47158b96721b37b4e6"
+	"path": "CH1_Discarded_Earth/Decorations/Anokolisa/Tree-Assets.png",
+	"sha256": "36f1ea1e9309ba99744ccda66ff75f677aab21c8f1f34c47158b96721b37b4e6"
   },
   {
-    "path": "CH1_Discarded_Earth/Decorations/Anokolisa/Props-Rocks.png",
-    "sha256": "5cf899d30565dae68eaacb1dc8418d94ed573891400e78af21a3aa305456073b"
+	"path": "CH1_Discarded_Earth/Decorations/Anokolisa/Props-Rocks.png",
+	"sha256": "5cf899d30565dae68eaacb1dc8418d94ed573891400e78af21a3aa305456073b"
   },
   {
-    "path": "CH1_Discarded_Earth/Platforms/Anokolisa/Tiles.png",
-    "sha256": "77047e90171680e2fdc498b02cd907208b0236f71211fc833f0161491a8a5d25"
+	"path": "CH1_Discarded_Earth/Platforms/Anokolisa/Tiles.png",
+	"sha256": "77047e90171680e2fdc498b02cd907208b0236f71211fc833f0161491a8a5d25"
   },
   {
-    "path": "CH3_The_Old_Mission/Decorations/TPC_SOURCE_AND_LICENSE.txt",
-    "sha256": "d8a490a21b355ae1699ad7a9e21423745d5ab163a02cbf282fc5593b0412a4ec"
+	"path": "CH3_The_Old_Mission/Decorations/TPC_SOURCE_AND_LICENSE.txt",
+	"sha256": "d8a490a21b355ae1699ad7a9e21423745d5ab163a02cbf282fc5593b0412a4ec"
   },
   {
-    "path": "CH3_The_Old_Mission/Decorations/TPC_Station_Panels.png",
-    "sha256": "a892c039c9768a786d3372ed82e7ff146718a74f3289912eb7c31465536a138f"
+	"path": "CH3_The_Old_Mission/Decorations/TPC_Station_Panels.png",
+	"sha256": "a892c039c9768a786d3372ed82e7ff146718a74f3289912eb7c31465536a138f"
   },
   {
-    "path": "CH3_The_Old_Mission/Backgrounds/01_Blue_Space_Ansimuz/blue-stars.png",
-    "sha256": "c59e103712ff68b505ffe02ba8643ba79f43da44010aad66c02d9c1912487428"
+	"path": "CH3_The_Old_Mission/Backgrounds/01_Blue_Space_Ansimuz/blue-stars.png",
+	"sha256": "c59e103712ff68b505ffe02ba8643ba79f43da44010aad66c02d9c1912487428"
   },
   {
-    "path": "CH3_The_Old_Mission/Backgrounds/01_Blue_Space_Ansimuz/blue-back.png",
-    "sha256": "583397582923688fa5b17daf7fc10543e360acd179428bd2af76a80b75273aa7"
+	"path": "CH3_The_Old_Mission/Backgrounds/01_Blue_Space_Ansimuz/blue-back.png",
+	"sha256": "583397582923688fa5b17daf7fc10543e360acd179428bd2af76a80b75273aa7"
   },
   {
-    "path": "CH3_The_Old_Mission/Backgrounds/01_Blue_Space_Ansimuz/asteroid-1.png",
-    "sha256": "5703b9a7e0606c21a6ffc0f08cc57b17c1dc825840880a1c4ffbe5209686e170"
+	"path": "CH3_The_Old_Mission/Backgrounds/01_Blue_Space_Ansimuz/asteroid-1.png",
+	"sha256": "5703b9a7e0606c21a6ffc0f08cc57b17c1dc825840880a1c4ffbe5209686e170"
   },
   {
-    "path": "CH3_The_Old_Mission/Backgrounds/01_Blue_Space_Ansimuz/asteroid-2.png",
-    "sha256": "e4f8ddf10e3792be0bb0cae6d9e82be27d03e7752eb00a1c46feeebab6bf7564"
+	"path": "CH3_The_Old_Mission/Backgrounds/01_Blue_Space_Ansimuz/asteroid-2.png",
+	"sha256": "e4f8ddf10e3792be0bb0cae6d9e82be27d03e7752eb00a1c46feeebab6bf7564"
   },
   {
-    "path": "CH3_The_Old_Mission/Backgrounds/02_Distant_Space_Ansimuz/parallax-space-far-planets.png",
-    "sha256": "0793ff0f154f44706600b6e68df0a3f9ceb3cf45f37c1262d25cc450f300e798"
+	"path": "CH3_The_Old_Mission/Backgrounds/02_Distant_Space_Ansimuz/parallax-space-far-planets.png",
+	"sha256": "0793ff0f154f44706600b6e68df0a3f9ceb3cf45f37c1262d25cc450f300e798"
   },
   {
-    "path": "CH3_The_Old_Mission/Backgrounds/02_Distant_Space_Ansimuz/parallax-space-backgound.png",
-    "sha256": "6c3aea1aad1278e1e1af3f72ab615b52f623ad0bbdb26635d56b92b7d948203d"
+	"path": "CH3_The_Old_Mission/Backgrounds/02_Distant_Space_Ansimuz/parallax-space-backgound.png",
+	"sha256": "6c3aea1aad1278e1e1af3f72ab615b52f623ad0bbdb26635d56b92b7d948203d"
   },
   {
-    "path": "CH3_The_Old_Mission/Backgrounds/02_Distant_Space_Ansimuz/parallax-space-stars.png",
-    "sha256": "237151018e3c06ce50db6634d3d47eafcd8244656d10a244b37b08d37f996ed6"
+	"path": "CH3_The_Old_Mission/Backgrounds/02_Distant_Space_Ansimuz/parallax-space-stars.png",
+	"sha256": "237151018e3c06ce50db6634d3d47eafcd8244656d10a244b37b08d37f996ed6"
   }
 ]

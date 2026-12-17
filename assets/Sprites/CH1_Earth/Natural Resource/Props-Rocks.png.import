@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgm3iii7mc8mr"
-path="res://.godot/imported/Props.png-69d7ff296765ef121c7b2e4b034d3f5f.ctex"
+uid="uid://ckuo8lwrls5p1"
+path="res://.godot/imported/Props-Rocks.png-96911a8f4ed965800a9ef18177a43d61.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/CH1_Earth/ProjectSET/Props.png"
-dest_files=["res://.godot/imported/Props.png-69d7ff296765ef121c7b2e4b034d3f5f.ctex"]
+source_file="res://assets/Sprites/CH1_Earth/Natural Resource/Props-Rocks.png"
+dest_files=["res://.godot/imported/Props-Rocks.png-96911a8f4ed965800a9ef18177a43d61.ctex"]
 
 [params]
 

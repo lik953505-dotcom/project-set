@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://df3mxw22kbk3y"
-path="res://.godot/imported/Jump (28x28).png-9cc46c0a060573aa42675145b2f21e7c.ctex"
+uid="uid://d7g3vb4ai7f4"
+path="res://.godot/imported/Tree-Assets.png-fe2dad989f4c670fb9ae857b43b3eac9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Shared/Spring/Jump (28x28).png"
-dest_files=["res://.godot/imported/Jump (28x28).png-9cc46c0a060573aa42675145b2f21e7c.ctex"]
+source_file="res://assets/Sprites/CH1_Earth/Natural Resource/Tree-Assets.png"
+dest_files=["res://.godot/imported/Tree-Assets.png-fe2dad989f4c670fb9ae857b43b3eac9.ctex"]
 
 [params]
 

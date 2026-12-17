@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d7g3vb4ai7f4"
-path="res://.godot/imported/Tree-Assets.png-cb15dda2f696465946f15c44876f2d7c.ctex"
+uid="uid://b4g4tl2ukg7mo"
+path="res://.godot/imported/Water_factory.png-e6da48de7ed6f9052806833ba241c112.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/CH1_Earth/Anokolisa/Tree-Assets.png"
-dest_files=["res://.godot/imported/Tree-Assets.png-cb15dda2f696465946f15c44876f2d7c.ctex"]
+source_file="res://assets/Backgrounds/CH2_Purge/Water/Water_factory.png"
+dest_files=["res://.godot/imported/Water_factory.png-e6da48de7ed6f9052806833ba241c112.ctex"]
 
 [params]
 

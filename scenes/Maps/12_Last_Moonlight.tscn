@@ -1,16 +1,16 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene format=3 uid="uid://bubif2pgpxvbe"]
 
-[ext_resource type="Texture2D" path="res://assets/Sprites/Shared/IndustrialPunk_GiMiCkO/IndustrialPunk_Tileset.png" id="terrain_1_5i60l"]
-[ext_resource type="Texture2D" path="res://assets/Backgrounds/CH3_Directive/BigMoon_CraftPix/layer_1.png" id="terrain_2_rmq2h"]
-[ext_resource type="Texture2D" path="res://assets/Backgrounds/CH3_Directive/BigMoon_CraftPix/layer_2.png" id="terrain_3_8umg7"]
-[ext_resource type="Texture2D" path="res://assets/Backgrounds/CH3_Directive/BigMoon_CraftPix/layer_3.png" id="terrain_4_7iui0"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Bench.png" id="terrain_5_hyjf3"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Barrel1.png" id="terrain_6_ny1nm"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Fence2.png" id="terrain_7_n4sid"]
-[ext_resource type="PackedScene" path="res://scenes/Objects/spring.tscn" id="play_spring"]
-[ext_resource type="Script" path="res://src/Level/LevelExit.cs" id="play_exit"]
-[ext_resource type="PackedScene" path="res://scenes/Objects/room_key.tscn" id="play_key"]
-[ext_resource type="PackedScene" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
+[ext_resource type="Texture2D" uid="uid://csv6eqnbqglel" path="res://assets/Sprites/Shared/Tilemap/tileblock.png" id="terrain_1_5i60l"]
+[ext_resource type="Texture2D" uid="uid://bnmvgnkncrqgy" path="res://assets/Backgrounds/CH3_Directive/BigMoon_CraftPix/layer_1.png" id="terrain_2_rmq2h"]
+[ext_resource type="Texture2D" uid="uid://bu8q7g0c3krse" path="res://assets/Backgrounds/CH3_Directive/BigMoon_CraftPix/layer_2.png" id="terrain_3_8umg7"]
+[ext_resource type="Texture2D" uid="uid://bbj6nlhj02r84" path="res://assets/Backgrounds/CH3_Directive/BigMoon_CraftPix/layer_3.png" id="terrain_4_7iui0"]
+[ext_resource type="Texture2D" uid="uid://dk4it76ocywca" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Bench.png" id="terrain_5_hyjf3"]
+[ext_resource type="Texture2D" uid="uid://3r6kw4vs7upd" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Barrel1.png" id="terrain_6_ny1nm"]
+[ext_resource type="Texture2D" uid="uid://7pu1mt08087" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Fence2.png" id="terrain_7_n4sid"]
+[ext_resource type="PackedScene" uid="uid://dvqpbh8jk8ao" path="res://scenes/Objects/spring.tscn" id="play_spring"]
+[ext_resource type="Script" uid="uid://dypwlrjre06hq" path="res://src/Level/LevelExit.cs" id="play_exit"]
+[ext_resource type="PackedScene" uid="uid://3k6ywanpeymi" path="res://scenes/Objects/room_key.tscn" id="play_key"]
+[ext_resource type="PackedScene" uid="uid://c8wnxy80iq6qv" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
 
 
 

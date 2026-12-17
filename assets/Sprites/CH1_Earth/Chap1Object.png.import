@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxwdv7u1yd8ix"
-path="res://.godot/imported/Background.png-60179905efb43d55b4629ba95bff47a9.ctex"
+uid="uid://bgm3iii7mc8mr"
+path="res://.godot/imported/Chap1Object.png-f7178827eb681e0d95db1a7a60aa37f5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Backgrounds/CH1_Earth/ProjectSET/Background.png"
-dest_files=["res://.godot/imported/Background.png-60179905efb43d55b4629ba95bff47a9.ctex"]
+source_file="res://assets/Sprites/CH1_Earth/Chap1Object.png"
+dest_files=["res://.godot/imported/Chap1Object.png-f7178827eb681e0d95db1a7a60aa37f5.ctex"]
 
 [params]
 

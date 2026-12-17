@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckuo8lwrls5p1"
-path="res://.godot/imported/Props-Rocks.png-5abff5e6205118ef2a29418bad1f231d.ctex"
+uid="uid://cipt2eta64t6s"
+path="res://.godot/imported/Tiles.png-76767f9ab9426a23e7b9a68e88438a9d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/CH1_Earth/Anokolisa/Props-Rocks.png"
-dest_files=["res://.godot/imported/Props-Rocks.png-5abff5e6205118ef2a29418bad1f231d.ctex"]
+source_file="res://assets/Sprites/CH1_Earth/Natural Resource/Tiles.png"
+dest_files=["res://.godot/imported/Tiles.png-76767f9ab9426a23e7b9a68e88438a9d.ctex"]
 
 [params]
 

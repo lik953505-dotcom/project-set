@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4g4tl2ukg7mo"
-path="res://.godot/imported/Background.png-2223d23edcb84a778521f37af0aaa721.ctex"
+uid="uid://df3mxw22kbk3y"
+path="res://.godot/imported/Jump (28x28).png-5e9a7a1f954af80089b998c531ec3684.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Backgrounds/CH2_Purge/ProjectSET/Background.png"
-dest_files=["res://.godot/imported/Background.png-2223d23edcb84a778521f37af0aaa721.ctex"]
+source_file="res://assets/Sprites/Shared/Objects/Spring/Jump (28x28).png"
+dest_files=["res://.godot/imported/Jump (28x28).png-5e9a7a1f954af80089b998c531ec3684.ctex"]
 
 [params]
 

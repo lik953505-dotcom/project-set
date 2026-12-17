@@ -1,14 +1,14 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene format=3 uid="uid://bwh28w4sb6cfm"]
 
-[ext_resource type="Texture2D" path="res://assets/Sprites/Shared/IndustrialPunk_GiMiCkO/IndustrialPunk_Tileset.png" id="terrain_1_qjqsk"]
-[ext_resource type="Texture2D" path="res://assets/Backgrounds/CH2_Purge/ProjectSET/Background.png" id="terrain_2_3326y"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Bench.png" id="terrain_3_3llw4"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Barrel1.png" id="terrain_4_tgucn"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Fence2.png" id="terrain_5_hmer5"]
-[ext_resource type="PackedScene" path="res://scenes/Objects/spring.tscn" id="play_spring"]
-[ext_resource type="Script" path="res://src/Level/LevelExit.cs" id="play_exit"]
-[ext_resource type="PackedScene" path="res://scenes/Objects/room_key.tscn" id="play_key"]
-[ext_resource type="PackedScene" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
+[ext_resource type="Texture2D" uid="uid://csv6eqnbqglel" path="res://assets/Sprites/Shared/Tilemap/tileblock.png" id="terrain_1_qjqsk"]
+[ext_resource type="Texture2D" uid="uid://b4g4tl2ukg7mo" path="res://assets/Backgrounds/CH2_Purge/Water/Water_factory.png" id="terrain_2_3326y"]
+[ext_resource type="Texture2D" uid="uid://dk4it76ocywca" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Bench.png" id="terrain_3_3llw4"]
+[ext_resource type="Texture2D" uid="uid://3r6kw4vs7upd" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Barrel1.png" id="terrain_4_tgucn"]
+[ext_resource type="Texture2D" uid="uid://7pu1mt08087" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Fence2.png" id="terrain_5_hmer5"]
+[ext_resource type="PackedScene" uid="uid://dvqpbh8jk8ao" path="res://scenes/Objects/spring.tscn" id="play_spring"]
+[ext_resource type="Script" uid="uid://dypwlrjre06hq" path="res://src/Level/LevelExit.cs" id="play_exit"]
+[ext_resource type="PackedScene" uid="uid://3k6ywanpeymi" path="res://scenes/Objects/room_key.tscn" id="play_key"]
+[ext_resource type="PackedScene" uid="uid://c8wnxy80iq6qv" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
 
 
 

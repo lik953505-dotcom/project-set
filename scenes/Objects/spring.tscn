@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dvqpbh8jk8ao"]
 
-[ext_resource type="Texture2D" path="res://assets/Sprites/Shared/Spring/Idle.png" id="2_idle"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/Shared/Spring/Jump (28x28).png" id="3_bounce"]
+[ext_resource type="Texture2D" uid="uid://d3nf3r3o0iwf1" path="res://assets/Sprites/Shared/Objects/Spring/Idle.png" id="2_idle"]
+[ext_resource type="Texture2D" uid="uid://df3mxw22kbk3y" path="res://assets/Sprites/Shared/Objects/Spring/Jump (28x28).png" id="3_bounce"]
 [ext_resource type="AudioStream" uid="uid://r3rlr2ybjvn5" path="res://assets/Audio/power_up.wav" id="4_audio"]
-[ext_resource type="Script" path="res://src/LevelObjects/Spring.cs" id="5_spring_script"]
+[ext_resource type="Script" uid="uid://crlqfb87ujqv1" path="res://src/LevelObjects/Spring.cs" id="5_spring_script"]
 
 [sub_resource type="AtlasTexture" id="Bounce0"]
 atlas = ExtResource("3_bounce")

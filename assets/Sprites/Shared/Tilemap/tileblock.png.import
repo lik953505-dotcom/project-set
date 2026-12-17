@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csv6eqnbqglel"
-path="res://.godot/imported/IndustrialPunk_Tileset.png-3061c2cc45cafa8267ea3f45ebbadc98.ctex"
+path="res://.godot/imported/tileblock.png-a905bd38d008a1393f78249660d93327.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Shared/IndustrialPunk_GiMiCkO/IndustrialPunk_Tileset.png"
-dest_files=["res://.godot/imported/IndustrialPunk_Tileset.png-3061c2cc45cafa8267ea3f45ebbadc98.ctex"]
+source_file="res://assets/Sprites/Shared/Tilemap/tileblock.png"
+dest_files=["res://.godot/imported/tileblock.png-a905bd38d008a1393f78249660d93327.ctex"]
 
 [params]
 
