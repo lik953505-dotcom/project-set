@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://hb84v7qajyba"]
 
-[ext_resource type="Texture2D" uid="uid://csv6eqnbqglel" path="res://assets/Sprites/Shared/Tilemap/tileblock.png" id="terrain_1_2vu8l"]
-[ext_resource type="Texture2D" uid="uid://cipt2eta64t6s" path="res://assets/Sprites/CH1_Earth/Natural Resource/Tiles.png" id="terrain_2_1i3xf"]
-[ext_resource type="Texture2D" uid="uid://c1583jh1mw5dx" path="res://assets/Sprites/Shared/OldGrowth/old_growth_tileset-export.png" id="terrain_3_dijt8"]
+[ext_resource type="TileSet" path="res://assets/Sprites/Shared/Tilesets/MapTiles.tres" id="shared_main"]
+[ext_resource type="TileSet" path="res://assets/Sprites/Shared/Tilesets/MapTiles_OneWay.tres" id="shared_oneway"]
 [ext_resource type="Texture2D" uid="uid://ch00k0eit22sf" path="res://assets/Backgrounds/CH1_Earth/Forest_EderMuniz/Layer_0010_1.png" id="terrain_4_t0pgs"]
 [ext_resource type="Texture2D" uid="uid://c62x615o6mxe1" path="res://assets/Backgrounds/CH1_Earth/Forest_EderMuniz/Layer_0009_2.png" id="terrain_5_x531v"]
 [ext_resource type="Texture2D" uid="uid://bq6xgnr5od3rj" path="res://assets/Backgrounds/CH1_Earth/Forest_EderMuniz/Layer_0008_3.png" id="terrain_6_arf27"]
@@ -20,46 +19,6 @@
 
 
 
-[sub_resource type="TileSetAtlasSource" id="terrain_TileSetAtlasSource_a61bm"]
-texture = ExtResource("terrain_1_2vu8l")
-0:4/0 = 0
-0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:5/0 = 0
-0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-7:1/0 = 0
-7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-7:0/0 = 0
-7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-18:8/0 = 0
-18:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-19:8/0 = 0
-19:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-20:8/0 = 0
-20:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-
-[sub_resource type="TileSetAtlasSource" id="terrain_TileSetAtlasSource_54jw7"]
-texture = ExtResource("terrain_2_1i3xf")
-1:2/0 = 0
-1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:2/0 = 0
-2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-
-[sub_resource type="TileSet" id="terrain_TileSet_6xdps"]
-physics_layer_0/collision_layer = 1
-sources/0 = SubResource("terrain_TileSetAtlasSource_a61bm")
-sources/2 = SubResource("terrain_TileSetAtlasSource_54jw7")
-
-[sub_resource type="TileSetAtlasSource" id="terrain_TileSetAtlasSource_71emo"]
-texture = ExtResource("terrain_3_dijt8")
-19:1/0 = 0
-20:1/0 = 0
-21:1/0 = 0
-22:1/0 = 0
-23:1/0 = 0
-
-[sub_resource type="TileSet" id="terrain_TileSet_xn625"]
-sources/0 = SubResource("terrain_TileSetAtlasSource_71emo")
-
 [sub_resource type="Gradient" id="terrain_Gradient_bxn4q"]
 colors = PackedColorArray(0.02, 0.035, 0.055, 0, 0.01, 0.02, 0.035, 0.43)
 
@@ -70,53 +29,6 @@ height = 144
 fill = 1
 fill_from = Vector2(0.5, 0.45)
 fill_to = Vector2(1, 0.5)
-
-[sub_resource type="TileSetAtlasSource" id="terrain_TileSetAtlasSource_5uxyn"]
-texture = ExtResource("terrain_1_2vu8l")
-0:4/0 = 0
-0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:4/0/physics_layer_0/polygon_0/one_way = true
-0:4/0/physics_layer_0/polygon_0/one_way_margin = 2.0
-0:5/0 = 0
-0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:5/0/physics_layer_0/polygon_0/one_way = true
-0:5/0/physics_layer_0/polygon_0/one_way_margin = 2.0
-7:1/0 = 0
-7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-7:1/0/physics_layer_0/polygon_0/one_way = true
-7:1/0/physics_layer_0/polygon_0/one_way_margin = 2.0
-7:0/0 = 0
-7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-7:0/0/physics_layer_0/polygon_0/one_way = true
-7:0/0/physics_layer_0/polygon_0/one_way_margin = 2.0
-18:8/0 = 0
-18:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-18:8/0/physics_layer_0/polygon_0/one_way = true
-18:8/0/physics_layer_0/polygon_0/one_way_margin = 2.0
-19:8/0 = 0
-19:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-19:8/0/physics_layer_0/polygon_0/one_way = true
-19:8/0/physics_layer_0/polygon_0/one_way_margin = 2.0
-20:8/0 = 0
-20:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-20:8/0/physics_layer_0/polygon_0/one_way = true
-20:8/0/physics_layer_0/polygon_0/one_way_margin = 2.0
-
-[sub_resource type="TileSetAtlasSource" id="terrain_TileSetAtlasSource_f3ur6"]
-texture = ExtResource("terrain_2_1i3xf")
-1:2/0 = 0
-1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:2/0/physics_layer_0/polygon_0/one_way = true
-1:2/0/physics_layer_0/polygon_0/one_way_margin = 2.0
-2:2/0 = 0
-2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:2/0/physics_layer_0/polygon_0/one_way = true
-2:2/0/physics_layer_0/polygon_0/one_way_margin = 2.0
-
-[sub_resource type="TileSet" id="terrain_TileSet_6sa6w"]
-physics_layer_0/collision_layer = 1
-sources/0 = SubResource("terrain_TileSetAtlasSource_5uxyn")
-sources/2 = SubResource("terrain_TileSetAtlasSource_f3ur6")
 
 [sub_resource type="Gradient" id="terrain_Gradient_ntov6"]
 colors = PackedColorArray(0.68, 0.85, 0.65, 0.13, 0.4, 0.6, 0.7, 0)
@@ -191,7 +103,7 @@ texture_filter = 1
 position = Vector2(16, 0)
 scale = Vector2(3, 3)
 tile_map_data = PackedByteArray("AAAAAA0AAgABAAIAAAAAAA4AAgABAAIAAAABAA0AAgACAAIAAAABAA4AAgACAAIAAAACAA0AAgABAAIAAAACAA4AAgABAAIAAAADAA0AAgACAAIAAAADAA4AAgACAAIAAAAEAA0AAgABAAIAAAAEAA4AAgABAAIAAAAIAA0AAgABAAIAAAAIAA4AAgABAAIAAAAJAA0AAgACAAIAAAAJAA4AAgACAAIAAAAKAA0AAgABAAIAAAAKAA4AAgABAAIAAAARAA0AAgACAAIAAAARAA4AAgACAAIAAAASAA0AAgABAAIAAAASAA4AAgABAAIAAAATAA0AAgACAAIAAAATAA4AAgACAAIAAAAUAA0AAgABAAIAAAAUAA4AAgABAAIAAAAVAA0AAgACAAIAAAAVAA4AAgACAAIAAAAWAA0AAgABAAIAAAAWAA4AAgABAAIAAAAXAA0AAgACAAIAAAAXAA4AAgACAAIAAAAYAA0AAgABAAIAAAAYAA4AAgABAAIAAAAZAA0AAgACAAIAAAAZAA4AAgACAAIAAAAEAAsAAgABAAIAAAAFAAsAAgACAAIAAAAVAAoAAgACAAIAAAAFAA4AAgACAAIAAAAGAA4AAgABAAIAAAAHAA4AAgACAAIAAAAPAA4AAgACAAIAAAAQAA4AAgABAAIAAAAFAA0AAgACAAIAAAAGAA0AAgABAAIAAAAHAA0AAgACAAIAAAAPAA0AAgACAAIAAAAQAA0AAgABAAIAAAAXAAsAAgACAAIAAAAYAAsAAgABAAIAAAAJAAwAAgACAAIAAAAKAAwAAgABAAIAAAAPAAwAAgACAAIAAAAQAAwAAgABAAIAAAAEAAwAAgABAAIAAAAFAAwAAgACAAIAAAAHAAwAAgACAAIAAAAIAAwAAgABAAIAAAASAAwAAgABAAIAAAATAAoAAgACAAIAAAATAAsAAgACAAIAAAATAAwAAgACAAIAAAAUAAoAAgABAAIAAAAUAAsAAgABAAIAAAAUAAwAAgABAAIAAAAVAAsAAgACAAIAAAAVAAwAAgACAAIAAAAXAAwAAgACAAIAAAAYAAwAAgABAAIAAAAAAAAAAgABAAIAAAABAAAAAgACAAIAAAACAAAAAgABAAIAAAADAAAAAgACAAIAAAAEAAAAAgABAAIAAAAWAAAAAgABAAIAAAAWAAEAAgABAAIAAAAXAAAAAgACAAIAAAAXAAEAAgACAAIAAAAYAAAAAgABAAIAAAAYAAEAAgABAAIAAAAZAAAAAgACAAIAAAAZAAEAAgACAAIAAAA=")
-tile_set = SubResource("terrain_TileSet_6xdps")
+tile_set = ExtResource("shared_main")
 
 [node name="DistantStructure" type="TileMapLayer" parent="." unique_id=713508660]
 modulate = Color(0.18, 0.28, 0.3, 0.8)
@@ -199,7 +111,7 @@ z_index = -20
 texture_filter = 1
 position = Vector2(16, 0)
 scale = Vector2(3, 3)
-tile_set = SubResource("terrain_TileSet_6xdps")
+tile_set = ExtResource("shared_main")
 collision_enabled = false
 
 [node name="MossEdges" type="TileMapLayer" parent="." unique_id=2014858406]
@@ -208,8 +120,8 @@ z_index = 1
 texture_filter = 1
 position = Vector2(16, 0)
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAAAA0AAAATAAEAAAABAA0AAAAUAAEAAAACAA0AAAAVAAEAAAADAA0AAAAWAAEAAAARAA0AAAAVAAEAAAAWAA0AAAAVAAEAAAAZAA0AAAATAAEAAAAEAAsAAAAXAAEAAAAFAAsAAAATAAEAAAAHAAkAAAAVAAEAAAAIAAkAAAAWAAEAAAAJAAkAAAAXAAEAAAAQAAgAAAAUAAEAAAARAAgAAAAVAAEAAAASAAgAAAAWAAEAAAAVAAoAAAAUAAEAAAAGAA0AAAAUAAEAAAAXAAsAAAAWAAEAAAAYAAsAAAAXAAEAAAAJAAwAAAAXAAEAAAAKAAwAAAATAAEAAAAPAAwAAAATAAEAAAAQAAwAAAAUAAEAAAAHAAwAAAAVAAEAAAAIAAwAAAAWAAEAAAASAAwAAAAWAAEAAAATAAoAAAAXAAEAAAAUAAoAAAATAAEAAAALAAgAAAAUAAEAAAAMAAgAAAAVAAEAAAANAAgAAAAWAAEAAAAOAAgAAAAXAAEAAAA=")
-tile_set = SubResource("terrain_TileSet_xn625")
+tile_map_data = PackedByteArray("AAAAAA0AAwATAAEAAAABAA0AAwAUAAEAAAACAA0AAwAVAAEAAAADAA0AAwAWAAEAAAARAA0AAwAVAAEAAAAWAA0AAwAVAAEAAAAZAA0AAwATAAEAAAAEAAsAAwAXAAEAAAAFAAsAAwATAAEAAAAHAAkAAwAVAAEAAAAIAAkAAwAWAAEAAAAJAAkAAwAXAAEAAAAQAAgAAwAUAAEAAAARAAgAAwAVAAEAAAASAAgAAwAWAAEAAAAVAAoAAwAUAAEAAAAGAA0AAwAUAAEAAAAXAAsAAwAWAAEAAAAYAAsAAwAXAAEAAAAJAAwAAwAXAAEAAAAKAAwAAwATAAEAAAAPAAwAAwATAAEAAAAQAAwAAwAUAAEAAAAHAAwAAwAVAAEAAAAIAAwAAwAWAAEAAAASAAwAAwAWAAEAAAATAAoAAwAXAAEAAAAUAAoAAwATAAEAAAALAAgAAwAUAAEAAAAMAAgAAwAVAAEAAAANAAgAAwAWAAEAAAAOAAgAAwAXAAEAAAA=")
+tile_set = ExtResource("shared_main")
 collision_enabled = false
 
 [node name="BackgroundLayers" type="Node2D" parent="." unique_id=2136224586]
@@ -319,7 +231,7 @@ texture_filter = 1
 position = Vector2(16, 0)
 scale = Vector2(3, 3)
 tile_map_data = PackedByteArray("AAAHAAkAAgACAAIAAAAIAAkAAgABAAIAAAAJAAkAAgACAAIAAAALAAgAAgACAAIAAAAMAAgAAgABAAIAAAANAAgAAgACAAIAAAAOAAgAAgABAAIAAAAQAAgAAgABAAIAAAARAAgAAgACAAIAAAASAAgAAgABAAIAAAA=")
-tile_set = SubResource("terrain_TileSet_6sa6w")
+tile_set = ExtResource("shared_oneway")
 
 [node name="TerrainShadow" type="TileMapLayer" parent="." unique_id=2106885969]
 modulate = Color(0.015, 0.025, 0.04, 0.68)
@@ -328,7 +240,7 @@ texture_filter = 1
 position = Vector2(25, 12)
 scale = Vector2(3, 3)
 tile_map_data = PackedByteArray("AAAAAA0AAgABAAIAAAABAA0AAgACAAIAAAACAA0AAgABAAIAAAADAA0AAgACAAIAAAAEAA0AAgABAAIAAAAFAA0AAgACAAIAAAAGAA0AAgABAAIAAAAHAA0AAgACAAIAAAAIAA0AAgABAAIAAAAJAA0AAgACAAIAAAAKAA0AAgABAAIAAAAPAA0AAgACAAIAAAAQAA0AAgABAAIAAAARAA0AAgACAAIAAAASAA0AAgABAAIAAAATAA0AAgACAAIAAAAUAA0AAgABAAIAAAAVAA0AAgACAAIAAAAWAA0AAgABAAIAAAAXAA0AAgACAAIAAAAYAA0AAgABAAIAAAAZAA0AAgACAAIAAAAAAA4AAgABAAIAAAABAA4AAgACAAIAAAACAA4AAgABAAIAAAADAA4AAgACAAIAAAAEAA4AAgABAAIAAAAFAA4AAgACAAIAAAAGAA4AAgABAAIAAAAHAA4AAgACAAIAAAAIAA4AAgABAAIAAAAJAA4AAgACAAIAAAAKAA4AAgABAAIAAAAPAA4AAgACAAIAAAAQAA4AAgABAAIAAAARAA4AAgACAAIAAAASAA4AAgABAAIAAAATAA4AAgACAAIAAAAUAA4AAgABAAIAAAAVAA4AAgACAAIAAAAWAA4AAgABAAIAAAAXAA4AAgACAAIAAAAYAA4AAgABAAIAAAAZAA4AAgACAAIAAAAEAAsAAgABAAIAAAAEAAwAAgABAAIAAAAFAAsAAgACAAIAAAAFAAwAAgACAAIAAAAHAAwAAgACAAIAAAAIAAwAAgABAAIAAAAJAAwAAgACAAIAAAASAAwAAgABAAIAAAATAAoAAgACAAIAAAATAAsAAgACAAIAAAATAAwAAgACAAIAAAAUAAoAAgABAAIAAAAUAAsAAgABAAIAAAAUAAwAAgABAAIAAAAVAAoAAgACAAIAAAAVAAsAAgACAAIAAAAVAAwAAgACAAIAAAAXAAsAAgACAAIAAAAXAAwAAgACAAIAAAAYAAsAAgABAAIAAAAYAAwAAgABAAIAAAAAAAAAAgABAAIAAAABAAAAAgACAAIAAAACAAAAAgABAAIAAAADAAAAAgACAAIAAAAEAAAAAgABAAIAAAAWAAAAAgABAAIAAAAWAAEAAgABAAIAAAAXAAAAAgACAAIAAAAXAAEAAgACAAIAAAAYAAAAAgABAAIAAAAYAAEAAgABAAIAAAAZAAAAAgACAAIAAAAZAAEAAgACAAIAAAAHAAkAAgACAAIAAAAIAAkAAgABAAIAAAAJAAkAAgACAAIAAAALAAgAAgACAAIAAAAMAAgAAgABAAIAAAANAAgAAgACAAIAAAAOAAgAAgABAAIAAAAQAAgAAgABAAIAAAARAAgAAgACAAIAAAASAAgAAgABAAIAAAAKAAwAAgABAAIAAAAPAAwAAgACAAIAAAAQAAwAAgABAAIAAAA=")
-tile_set = SubResource("terrain_TileSet_6xdps")
+tile_set = ExtResource("shared_main")
 collision_enabled = false
 
 [node name="LandmarkLight" type="Sprite2D" parent="." unique_id=1086402309]
