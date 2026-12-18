@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://bbdamulwj3ib"]
 
 [ext_resource type="Texture2D" uid="uid://clmfgkrq1wgeo" path="res://assets/Sprites/Shared/Tilemap/tilemap_packed.png" id="tex_kenney"]
 [ext_resource type="Texture2D" uid="uid://c1583jh1mw5dx" path="res://assets/Sprites/Shared/OldGrowth/old_growth_tileset-export.png" id="tex_oldgrowth"]

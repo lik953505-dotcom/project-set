@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://bd3bsjswaao8g"]
 
 [ext_resource type="Texture2D" uid="uid://csv6eqnbqglel" path="res://assets/Sprites/Shared/Tilemap/tileblock.png" id="tex_tileblock"]
 [ext_resource type="Texture2D" uid="uid://cipt2eta64t6s" path="res://assets/Sprites/CH1_Earth/Natural Resource/Tiles.png" id="tex_tiles"]

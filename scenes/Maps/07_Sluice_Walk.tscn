@@ -1,8 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=4 uid="uid://cx4tdboaffhtm"]
 
-[ext_resource type="Script" path="res://src/Level/TerrainShadowSync.gd" id="shadow_sync"]
-[ext_resource type="TileSet" path="res://assets/Sprites/Shared/Tilesets/MapTiles.tres" id="shared_main"]
-[ext_resource type="TileSet" path="res://assets/Sprites/Shared/Tilesets/MapTiles_OneWay.tres" id="shared_oneway"]
+[ext_resource type="Script" uid="uid://dypwlrjre06hq" path="res://src/Level/LevelExit.cs" id="play_exit"]
+[ext_resource type="PackedScene" uid="uid://c8wnxy80iq6qv" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
+[ext_resource type="PackedScene" uid="uid://3k6ywanpeymi" path="res://scenes/Objects/room_key.tscn" id="play_key"]
+[ext_resource type="PackedScene" uid="uid://dvqpbh8jk8ao" path="res://scenes/Objects/spring.tscn" id="play_spring"]
+[ext_resource type="Script" uid="uid://d4am3v6jjt3oh" path="res://src/Level/TerrainShadowSync.gd" id="shadow_sync"]
+[ext_resource type="TileSet" uid="uid://bbdamulwj3ib" path="res://assets/Sprites/Shared/Tilesets/MapTiles.tres" id="shared_main"]
+[ext_resource type="TileSet" uid="uid://bd3bsjswaao8g" path="res://assets/Sprites/Shared/Tilesets/MapTiles_OneWay.tres" id="shared_oneway"]
 [ext_resource type="Texture2D" uid="uid://crbo5roqc7xm1" path="res://assets/Backgrounds/CH2_Purge/Industrial_Ansimuz/bg.png" id="terrain_2_n0h7l"]
 [ext_resource type="Texture2D" uid="uid://cvb7iyndkt7qs" path="res://assets/Backgrounds/CH2_Purge/Industrial_Ansimuz/far-buildings.png" id="terrain_3_x5tbs"]
 [ext_resource type="Texture2D" uid="uid://cfjqe2k074fev" path="res://assets/Backgrounds/CH2_Purge/Industrial_Ansimuz/buildings.png" id="terrain_4_ab2dr"]
@@ -10,12 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://dk4it76ocywca" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Bench.png" id="terrain_6_jd32b"]
 [ext_resource type="Texture2D" uid="uid://3r6kw4vs7upd" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Barrel1.png" id="terrain_7_cw3mi"]
 [ext_resource type="Texture2D" uid="uid://7pu1mt08087" path="res://assets/Sprites/CH2_Purge/Factory_CraftPix/Fence2.png" id="terrain_8_jjjcf"]
-[ext_resource type="PackedScene" uid="uid://dvqpbh8jk8ao" path="res://scenes/Objects/spring.tscn" id="play_spring"]
-[ext_resource type="Script" uid="uid://dypwlrjre06hq" path="res://src/Level/LevelExit.cs" id="play_exit"]
-[ext_resource type="PackedScene" uid="uid://3k6ywanpeymi" path="res://scenes/Objects/room_key.tscn" id="play_key"]
-[ext_resource type="PackedScene" uid="uid://c8wnxy80iq6qv" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
-
-
 
 [sub_resource type="Gradient" id="terrain_Gradient_l8js8"]
 colors = PackedColorArray(0.02, 0.035, 0.055, 0, 0.01, 0.02, 0.035, 0.43)
@@ -39,14 +37,11 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-
-
-
 [sub_resource type="RectangleShape2D" id="play_ExitTrigger"]
 size = Vector2(96, 96)
 
-
-[node name="Level_07_Sluice_Walk" type="Node2D"]
+[node name="Level_07_Sluice_Walk" type="Node2D" unique_id=439212233]
+editor_description = "Level 07 - Sluice Walk. Ordered entry to the original map. Source: scenes/chapter_maps/sluice_room.tscn. Numbering is for organization; gameplay order is unchanged."
 metadata/chapter = 2
 metadata/design_only = true
 metadata/bounds = Rect2(0, 0, 1280, 720)
@@ -63,8 +58,6 @@ metadata/neighbours = {
 }
 metadata/room_identity = "Four-way maintenance hub and central descent"
 metadata/design_revision = 3
-
-editor_description = "Level 07 - Sluice Walk. Ordered entry to the original map. Source: scenes/chapter_maps/sluice_room.tscn. Numbering is for organization; gameplay order is unchanged."
 metadata/map_order = 7
 metadata/map_title = "Sluice Walk"
 metadata/original_scene = "res://scenes/chapter_maps/sluice_room.tscn"
@@ -74,10 +67,11 @@ modulate = Color(0.65, 0.89, 1, 1)
 texture_filter = 1
 position = Vector2(16, 0)
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAAAA0AAAAAAAQAAAAAAA4AAAAAAAUAAAABAA0AAAAAAAQAAAABAA4AAAAAAAUAAAACAA0AAAAAAAQAAAACAA4AAAAAAAUAAAADAA0AAAAAAAQAAAADAA4AAAAAAAUAAAAEAA0AAAAAAAUAAAAEAA4AAAAAAAUAAAAFAA0AAAAAAAQAAAAFAA4AAAAAAAUAAAAJAA0AAAAAAAUAAAAJAA4AAAAAAAUAAAAKAA0AAAAAAAUAAAAKAA4AAAAAAAUAAAAPAA0AAAAAAAUAAAAPAA4AAAAAAAUAAAATAA0AAAAAAAUAAAATAA4AAAAAAAUAAAAUAA0AAAAAAAQAAAAUAA4AAAAAAAUAAAAVAA0AAAAAAAUAAAAVAA4AAAAAAAUAAAAWAA0AAAAAAAUAAAAWAA4AAAAAAAUAAAAXAA0AAAAAAAUAAAAXAA4AAAAAAAUAAAAYAA0AAAAAAAQAAAAYAA4AAAAAAAUAAAAZAA0AAAAAAAQAAAAZAA4AAAAAAAUAAAAEAAsAAAAAAAQAAAAGAAsAAAAAAAQAAAAGAA4AAAAAAAUAAAAHAA4AAAAAAAUAAAAIAA4AAAAAAAUAAAAQAA4AAAAAAAUAAAARAA4AAAAAAAUAAAASAA4AAAAAAAUAAAAGAA0AAAAAAAUAAAAHAA0AAAAAAAUAAAAIAA0AAAAAAAUAAAAQAA0AAAAAAAUAAAARAA0AAAAAAAQAAAASAA0AAAAAAAQAAAAHAAkAAAAAAAQAAAAVAAsAAAAAAAQAAAAWAAsAAAAAAAUAAAAXAAsAAAAAAAQAAAAJAAwAAAAAAAQAAAAKAAwAAAAAAAQAAAAPAAwAAAAAAAQAAAAQAAwAAAAAAAQAAAAEAAwAAAAAAAUAAAAGAAwAAAAAAAUAAAAHAAoAAAAAAAUAAAAHAAsAAAAAAAUAAAAHAAwAAAAAAAUAAAAIAAsAAAAAAAQAAAAIAAwAAAAAAAUAAAATAAsAAAAAAAQAAAATAAwAAAAAAAUAAAAVAAwAAAAAAAUAAAAWAAkAAAAAAAQAAAAWAAoAAAAAAAUAAAAWAAwAAAAAAAUAAAAXAAwAAAAAAAUAAAAAAAAAAAAAAAQAAAAAAAEAAAAAAAUAAAABAAAAAAAAAAQAAAABAAEAAAAAAAUAAAACAAAAAAAAAAQAAAACAAEAAAAAAAUAAAADAAAAAAAAAAQAAAADAAEAAAAAAAUAAAAEAAAAAAAAAAQAAAAEAAEAAAAAAAUAAAAXAAAAAAAAAAQAAAAXAAEAAAAAAAUAAAAYAAAAAAAAAAQAAAAYAAEAAAAAAAUAAAAZAAAAAAAAAAQAAAAZAAEAAAAAAAUAAAA=")
+tile_map_data = PackedByteArray("AAAAAA0AAAAAAAQAAAAAAA4AAAAAAAUAAAABAA0AAAAAAAQAAAABAA4AAAAAAAUAAAACAA0AAAAAAAQAAAACAA4AAAAAAAUAAAADAA0AAAAAAAQAAAADAA4AAAAAAAUAAAAEAA0AAAAAAAUAAAAEAA4AAAAAAAUAAAAFAA0AAAAAAAQAAAAFAA4AAAAAAAUAAAAJAA0AAAAAAAUAAAAJAA4AAAAAAAUAAAAKAA0AAAAAAAUAAAAKAA4AAAAAAAUAAAAPAA0AAAAAAAUAAAAPAA4AAAAAAAUAAAATAA0AAAAAAAUAAAATAA4AAAAAAAUAAAAUAA0AAAAAAAQAAAAUAA4AAAAAAAUAAAAVAA0AAAAAAAUAAAAVAA4AAAAAAAUAAAAWAA0AAAAAAAUAAAAWAA4AAAAAAAUAAAAXAA0AAAAAAAUAAAAXAA4AAAAAAAUAAAAYAA0AAAAAAAQAAAAYAA4AAAAAAAUAAAAZAA0AAAAAAAQAAAAZAA4AAAAAAAUAAAAEAAsAAAAAAAQAAAAGAAsAAAAAAAQAAAAGAA4AAAAAAAUAAAAHAA4AAAAAAAUAAAAIAA4AAAAAAAUAAAAQAA4AAAAAAAUAAAARAA4AAAAAAAUAAAASAA4AAAAAAAUAAAAGAA0AAAAAAAUAAAAHAA0AAAAAAAUAAAAIAA0AAAAAAAUAAAAQAA0AAAAAAAUAAAARAA0AAAAAAAQAAAASAA0AAAAAAAQAAAAHAAkAAAAAAAQAAAAVAAsAAAAAAAQAAAAWAAsAAAAAAAUAAAAXAAsAAAAAAAQAAAAJAAwAAAAAAAQAAAAKAAwAAAAAAAQAAAAPAAwAAAAAAAQAAAAQAAwAAAAAAAQAAAAEAAwAAAAAAAUAAAAGAAwAAAAAAAUAAAAHAAoAAAAAAAUAAAAHAAsAAAAAAAUAAAAHAAwAAAAAAAUAAAAIAAsAAAAAAAQAAAAIAAwAAAAAAAUAAAATAAsAAAAAAAQAAAATAAwAAAAAAAUAAAAVAAwAAAAAAAUAAAAWAAkAAAAAAAQAAAAWAAoAAAAAAAUAAAAWAAwAAAAAAAUAAAAXAAwAAAAAAAUAAAAAAAAAAAAAAAQAAAAAAAEAAAAAAAUAAAABAAAAAAAAAAQAAAABAAEAAAAAAAUAAAACAAAAAAAAAAQAAAACAAEAAAAAAAUAAAADAAAAAAAAAAQAAAADAAEAAAAAAAUAAAAEAAAAAAAAAAQAAAAEAAEAAAAAAAUAAAAXAAAAAAAAAAQAAAAXAAEAAAAAAAUAAAAYAAAAAAAAAAQAAAAYAAEAAAAAAAUAAAAZAAAAAAAAAAQAAAAZAAEAAAAAAAUAAAAZAAIAAAAAAAQAAAAZAAMAAAAAAAQAAAAZAAQAAAAAAAQAAAAZAAUAAAAAAAQAAAAZAAYAAAAAAAQAAAAZAAcAAAAAAAQAAAAZAAgAAAAAAAQAAAAZAAkAAAAAAAQAAAAZAAoAAAAAAAQAAAAAAAoAAAAAAAQAAAAAAAkAAAAAAAQAAAAAAAgAAAAAAAQAAAAAAAcAAAAAAAQAAAAAAAYAAAAAAAQAAAAAAAUAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAMAAAAAAAQAAAAAAAIAAAAAAAQAAAA=")
 tile_set = ExtResource("shared_main")
 
 [node name="DistantStructure" type="TileMapLayer" parent="." unique_id=957050856]
+visible = false
 modulate = Color(0.18, 0.28, 0.3, 0.8)
 z_index = -20
 texture_filter = 1
@@ -123,6 +117,7 @@ centered = false
 
 [node name="EdgeAtmosphere" type="Sprite2D" parent="." unique_id=619701357]
 z_index = 20
+position = Vector2(-0.99999994, -24.999998)
 scale = Vector2(5, 5)
 texture = SubResource("terrain_GradientTexture2D_7arnm")
 centered = false
@@ -180,7 +175,7 @@ z_index = -5
 texture_filter = 1
 position = Vector2(25, 12)
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAAAA0AAAAAAAQAAAABAA0AAAAAAAQAAAACAA0AAAAAAAQAAAADAA0AAAAAAAQAAAAEAA0AAAAAAAUAAAAFAA0AAAAAAAQAAAAGAA0AAAAAAAUAAAAHAA0AAAAAAAUAAAAIAA0AAAAAAAUAAAAJAA0AAAAAAAUAAAAKAA0AAAAAAAUAAAAPAA0AAAAAAAUAAAAQAA0AAAAAAAUAAAARAA0AAAAAAAQAAAASAA0AAAAAAAQAAAATAA0AAAAAAAUAAAAUAA0AAAAAAAQAAAAVAA0AAAAAAAUAAAAWAA0AAAAAAAUAAAAXAA0AAAAAAAUAAAAYAA0AAAAAAAQAAAAZAA0AAAAAAAQAAAAAAA4AAAAAAAUAAAABAA4AAAAAAAUAAAACAA4AAAAAAAUAAAADAA4AAAAAAAUAAAAEAA4AAAAAAAUAAAAFAA4AAAAAAAUAAAAGAA4AAAAAAAUAAAAHAA4AAAAAAAUAAAAIAA4AAAAAAAUAAAAJAA4AAAAAAAUAAAAKAA4AAAAAAAUAAAAPAA4AAAAAAAUAAAAQAA4AAAAAAAUAAAARAA4AAAAAAAUAAAASAA4AAAAAAAUAAAATAA4AAAAAAAUAAAAUAA4AAAAAAAUAAAAVAA4AAAAAAAUAAAAWAA4AAAAAAAUAAAAXAA4AAAAAAAUAAAAYAA4AAAAAAAUAAAAZAA4AAAAAAAUAAAAEAAsAAAAAAAQAAAAEAAwAAAAAAAUAAAAGAAsAAAAAAAQAAAAGAAwAAAAAAAUAAAAHAAkAAAAAAAQAAAAHAAoAAAAAAAUAAAAHAAsAAAAAAAUAAAAHAAwAAAAAAAUAAAAIAAsAAAAAAAQAAAAIAAwAAAAAAAUAAAATAAsAAAAAAAQAAAATAAwAAAAAAAUAAAAVAAsAAAAAAAQAAAAVAAwAAAAAAAUAAAAWAAkAAAAAAAQAAAAWAAoAAAAAAAUAAAAWAAsAAAAAAAUAAAAWAAwAAAAAAAUAAAAXAAsAAAAAAAQAAAAXAAwAAAAAAAUAAAAAAAAAAAAAAAQAAAAAAAEAAAAAAAUAAAABAAAAAAAAAAQAAAABAAEAAAAAAAUAAAACAAAAAAAAAAQAAAACAAEAAAAAAAUAAAADAAAAAAAAAAQAAAADAAEAAAAAAAUAAAAEAAAAAAAAAAQAAAAEAAEAAAAAAAUAAAAXAAAAAAAAAAQAAAAXAAEAAAAAAAUAAAAYAAAAAAAAAAQAAAAYAAEAAAAAAAUAAAAZAAAAAAAAAAQAAAAZAAEAAAAAAAUAAAAIAAcAAAAAAAQAAAAJAAcAAAAAAAQAAAAKAAcAAAAAAAQAAAALAAcAAAAAAAQAAAALAAUAAAAAAAQAAAAMAAUAAAAAAAQAAAANAAUAAAAAAAQAAAAOAAUAAAAAAAQAAAAPAAMAAAAAAAQAAAAQAAMAAAAAAAQAAAARAAMAAAAAAAQAAAALAAEAAAAAAAQAAAAMAAEAAAAAAAQAAAANAAEAAAAAAAQAAAAOAAEAAAAAAAQAAAARAAcAAAAAAAQAAAASAAcAAAAAAAQAAAATAAcAAAAAAAQAAAAUAAcAAAAAAAQAAAAPAAkAAAAAAAQAAAAQAAkAAAAAAAQAAAARAAkAAAAAAAQAAAANAAcAAAAAAAQAAAAOAAcAAAAAAAQAAAAPAAcAAAAAAAQAAAAQAAcAAAAAAAQAAAAJAAwAAAAAAAQAAAAKAAwAAAAAAAQAAAAPAAwAAAAAAAQAAAAQAAwAAAAAAAQAAAA=")
+tile_map_data = PackedByteArray("AAAAAA0AAAAAAAQAAAABAA0AAAAAAAQAAAACAA0AAAAAAAQAAAADAA0AAAAAAAQAAAAEAA0AAAAAAAUAAAAFAA0AAAAAAAQAAAAGAA0AAAAAAAUAAAAHAA0AAAAAAAUAAAAIAA0AAAAAAAUAAAAJAA0AAAAAAAUAAAAKAA0AAAAAAAUAAAAPAA0AAAAAAAUAAAAQAA0AAAAAAAUAAAARAA0AAAAAAAQAAAASAA0AAAAAAAQAAAATAA0AAAAAAAUAAAAUAA0AAAAAAAQAAAAVAA0AAAAAAAUAAAAWAA0AAAAAAAUAAAAXAA0AAAAAAAUAAAAYAA0AAAAAAAQAAAAZAA0AAAAAAAQAAAAAAA4AAAAAAAUAAAABAA4AAAAAAAUAAAACAA4AAAAAAAUAAAADAA4AAAAAAAUAAAAEAA4AAAAAAAUAAAAFAA4AAAAAAAUAAAAGAA4AAAAAAAUAAAAHAA4AAAAAAAUAAAAIAA4AAAAAAAUAAAAJAA4AAAAAAAUAAAAKAA4AAAAAAAUAAAAPAA4AAAAAAAUAAAAQAA4AAAAAAAUAAAARAA4AAAAAAAUAAAASAA4AAAAAAAUAAAATAA4AAAAAAAUAAAAUAA4AAAAAAAUAAAAVAA4AAAAAAAUAAAAWAA4AAAAAAAUAAAAXAA4AAAAAAAUAAAAYAA4AAAAAAAUAAAAZAA4AAAAAAAUAAAAEAAsAAAAAAAQAAAAEAAwAAAAAAAUAAAAGAAsAAAAAAAQAAAAGAAwAAAAAAAUAAAAHAAkAAAAAAAQAAAAHAAoAAAAAAAUAAAAHAAsAAAAAAAUAAAAHAAwAAAAAAAUAAAAIAAsAAAAAAAQAAAAIAAwAAAAAAAUAAAATAAsAAAAAAAQAAAATAAwAAAAAAAUAAAAVAAsAAAAAAAQAAAAVAAwAAAAAAAUAAAAWAAkAAAAAAAQAAAAWAAoAAAAAAAUAAAAWAAsAAAAAAAUAAAAWAAwAAAAAAAUAAAAXAAsAAAAAAAQAAAAXAAwAAAAAAAUAAAAAAAAAAAAAAAQAAAAAAAEAAAAAAAUAAAABAAAAAAAAAAQAAAABAAEAAAAAAAUAAAACAAAAAAAAAAQAAAACAAEAAAAAAAUAAAADAAAAAAAAAAQAAAADAAEAAAAAAAUAAAAEAAAAAAAAAAQAAAAEAAEAAAAAAAUAAAAXAAAAAAAAAAQAAAAXAAEAAAAAAAUAAAAYAAAAAAAAAAQAAAAYAAEAAAAAAAUAAAAZAAAAAAAAAAQAAAAZAAEAAAAAAAUAAAAIAAcAAAAAAAQAAAAJAAcAAAAAAAQAAAAKAAcAAAAAAAQAAAALAAcAAAAAAAQAAAALAAUAAAAAAAQAAAAMAAUAAAAAAAQAAAANAAUAAAAAAAQAAAAOAAUAAAAAAAQAAAAPAAMAAAAAAAQAAAAQAAMAAAAAAAQAAAARAAMAAAAAAAQAAAALAAEAAAAAAAQAAAAMAAEAAAAAAAQAAAANAAEAAAAAAAQAAAAOAAEAAAAAAAQAAAARAAcAAAAAAAQAAAASAAcAAAAAAAQAAAATAAcAAAAAAAQAAAAUAAcAAAAAAAQAAAAPAAkAAAAAAAQAAAAQAAkAAAAAAAQAAAARAAkAAAAAAAQAAAANAAcAAAAAAAQAAAAOAAcAAAAAAAQAAAAPAAcAAAAAAAQAAAAQAAcAAAAAAAQAAAAJAAwAAAAAAAQAAAAKAAwAAAAAAAQAAAAPAAwAAAAAAAQAAAAQAAwAAAAAAAQAAAAZAAIAAAAAAAQAAAAZAAMAAAAAAAQAAAAZAAQAAAAAAAQAAAAZAAUAAAAAAAQAAAAZAAYAAAAAAAQAAAAZAAcAAAAAAAQAAAAZAAgAAAAAAAQAAAAZAAkAAAAAAAQAAAAZAAoAAAAAAAQAAAAAAAoAAAAAAAQAAAAAAAkAAAAAAAQAAAAAAAgAAAAAAAQAAAAAAAcAAAAAAAQAAAAAAAYAAAAAAAQAAAAAAAUAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAMAAAAAAAQAAAAAAAIAAAAAAAQAAAA=")
 tile_set = ExtResource("shared_main")
 collision_enabled = false
 script = ExtResource("shadow_sync")
@@ -328,7 +323,7 @@ metadata/visual_only = true
 modulate = Color(0.5, 0.65, 0.72, 1)
 z_index = -2
 texture_filter = 1
-position = Vector2(40, 570)
+position = Vector2(208, 474)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("terrain_6_jd32b")
 centered = false
@@ -368,77 +363,78 @@ position = Vector2(568, 201)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("terrain_7_cw3mi")
 centered = false
-[node name="StartLeft" type="Marker2D" parent="."]
+
+[node name="StartLeft" type="Marker2D" parent="." unique_id=1249572438]
 position = Vector2(1096, 410)
 
-[node name="StartRight" type="Marker2D" parent="."]
-position = Vector2(136, 602)
+[node name="StartRight" type="Marker2D" parent="." unique_id=1742195341]
+position = Vector2(51, 601)
 
-[node name="Springs" type="Node2D" parent="."]
+[node name="Springs" type="Node2D" parent="." unique_id=518341673]
 
-[node name="Spring01" parent="Springs" instance=ExtResource("play_spring")]
+[node name="Spring01" parent="Springs" unique_id=324888835 instance=ExtResource("play_spring")]
 position = Vector2(328, 528)
 LaunchSpeed = 1100.0
 
-[node name="Spring02" parent="Springs" instance=ExtResource("play_spring")]
+[node name="Spring02" parent="Springs" unique_id=876555669 instance=ExtResource("play_spring")]
 position = Vector2(808, 432)
 LaunchSpeed = 1100.0
 
-[node name="RoomKey" parent="." instance=ExtResource("play_key")]
+[node name="RoomKey" parent="." unique_id=1639525011 instance=ExtResource("play_key")]
 position = Vector2(472, 306)
 KeyId = "room_07_key"
 
-[node name="ExitNext" type="Area2D" parent="."]
+[node name="ExitNext" type="Area2D" parent="." unique_id=1567283658]
 position = Vector2(88, 600)
 collision_layer = 0
-collision_mask = 1
 script = ExtResource("play_exit")
 TargetRoom = 7
 ArrivalSide = "Entry"
 RequiredKeyId = "room_07_key"
 Direction = "Left"
 
-[node name="Shape" type="CollisionShape2D" parent="ExitNext"]
+[node name="Shape" type="CollisionShape2D" parent="ExitNext" unique_id=1582495418]
+position = Vector2(-47, -26)
 shape = SubResource("play_ExitTrigger")
 
-[node name="LockedGate" parent="ExitNext" instance=ExtResource("play_gate")]
+[node name="LockedGate" parent="ExitNext" unique_id=609602771 instance=ExtResource("play_gate")]
+position = Vector2(-48, -5)
 
-[node name="Label" type="Label" parent="ExitNext"]
-offset_left = -70.0
-offset_top = -74.0
-offset_right = 70.0
-offset_bottom = -48.0
-mouse_filter = 2
+[node name="Label" type="Label" parent="ExitNext" unique_id=1939728387]
+offset_left = -185.0
+offset_top = -100.0
+offset_right = -45.0
+offset_bottom = -74.0
 theme_override_font_sizes/font_size = 16
 text = "NEXT >"
 horizontal_alignment = 1
 
-[node name="ExitBack" type="Area2D" parent="."]
+[node name="ExitBack" type="Area2D" parent="." unique_id=507785936]
 position = Vector2(1240, 600)
 collision_layer = 0
-collision_mask = 1
 script = ExtResource("play_exit")
 TargetRoom = 5
 ArrivalSide = "Return"
 RequiredKeyId = ""
 
-[node name="Shape" type="CollisionShape2D" parent="ExitBack"]
+[node name="Shape" type="CollisionShape2D" parent="ExitBack" unique_id=612972360]
+position = Vector2(0, -21)
 shape = SubResource("play_ExitTrigger")
 
-[node name="LockedGate" parent="ExitBack" instance=ExtResource("play_gate")]
+[node name="LockedGate" parent="ExitBack" unique_id=2024774595 instance=ExtResource("play_gate")]
+position = Vector2(1, -6)
 
-[node name="Label" type="Label" parent="ExitBack"]
-offset_left = -70.0
-offset_top = -74.0
-offset_right = 70.0
-offset_bottom = -48.0
-mouse_filter = 2
+[node name="Label" type="Label" parent="ExitBack" unique_id=777513047]
+offset_left = -1.0
+offset_top = -91.0
+offset_right = 139.0
+offset_bottom = -65.0
 theme_override_font_sizes/font_size = 16
 text = "< BACK"
 horizontal_alignment = 1
 
-[node name="StartEntry" type="Marker2D" parent="."]
+[node name="StartEntry" type="Marker2D" parent="." unique_id=333313904]
 position = Vector2(1096, 410)
 
-[node name="StartReturn" type="Marker2D" parent="."]
-position = Vector2(136, 602)
+[node name="StartReturn" type="Marker2D" parent="." unique_id=335999826]
+position = Vector2(62, 603)
