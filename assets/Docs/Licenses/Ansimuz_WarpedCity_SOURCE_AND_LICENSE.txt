@@ -1,0 +1,9 @@
+Pack:    Warped City
+Author:  ansimuz (https://ansimuz.itch.io)
+Source:  https://ansimuz.itch.io/warped-city
+Files:   assets/Sprites/Shared/WarpedCity_Ansimuz/
+
+License (from the itch.io page, checked 2026-12-18): Creative Commons Zero v1.0 Universal (CC0).
+Free for personal and commercial use (author confirms commercial use in the page comments).
+Attribution not required (credit appreciated).
+Note: the pack's music once had separate CC-BY terms; the art is CC0.
