@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Robot/robot.tscn" id="robot"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/01_Scrap_Cradle.tscn" id="room1"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/02_Drainage_Passage.tscn" id="room2"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/03_Purification_Shaft.tscn" id="room3"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/04_Tenement_Hollow.tscn" id="room4"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/05_Reclamation_Hall.tscn" id="room5"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/06_Flood_Bypass.tscn" id="room6"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/07_Canopy_Crossing.tscn" id="room7"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/08_Viaduct_Lift.tscn" id="room8"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/09_Signal_Approach.tscn" id="room9"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/10_Last_Uplink_Station.tscn" id="room10"]
+
+[node name="Chapter1_World" type="Node2D"]
+metadata/chapter = "01 / Forgotten Earth"
+metadata/world_size_px = Vector2i(4416, 2736)
+metadata/navigation = "Continuous shared world; walk through paired openings"
+
+[node name="WorldRooms" type="Node2D" parent="."]
+
+[node name="01_Scrap_Cradle" parent="WorldRooms" instance=ExtResource("room1")]
+position = Vector2(0, 2016)
+
+[node name="02_Drainage_Passage" parent="WorldRooms" instance=ExtResource("room2")]
+position = Vector2(1152, 2304)
+
+[node name="03_Purification_Shaft" parent="WorldRooms" instance=ExtResource("room3")]
+position = Vector2(1152, 1152)
+
+[node name="04_Tenement_Hollow" parent="WorldRooms" instance=ExtResource("room4")]
+position = Vector2(0, 1152)
+
+[node name="05_Reclamation_Hall" parent="WorldRooms" instance=ExtResource("room5")]
+position = Vector2(1728, 1152)
+
+[node name="06_Flood_Bypass" parent="WorldRooms" instance=ExtResource("room6")]
+position = Vector2(1728, 2016)
+
+[node name="07_Canopy_Crossing" parent="WorldRooms" instance=ExtResource("room7")]
+position = Vector2(0, 576)
+
+[node name="08_Viaduct_Lift" parent="WorldRooms" instance=ExtResource("room8")]
+position = Vector2(1728, 288)
+
+[node name="09_Signal_Approach" parent="WorldRooms" instance=ExtResource("room9")]
+position = Vector2(2304, 288)
+
+[node name="10_Last_Uplink_Station" parent="WorldRooms" instance=ExtResource("room10")]
+position = Vector2(3456, 0)
+
+[node name="Robot" parent="." instance=ExtResource("robot")]
+position = Vector2(216, 2664)
+scale = Vector2(3, 3)
+
+[node name="Camera2D" parent="Robot" index="0"]
+zoom = Vector2(1, 1)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+limit_left = 0
+limit_top = 0
+limit_right = 4416
+limit_bottom = 2736
+
+[editable path="Robot"]

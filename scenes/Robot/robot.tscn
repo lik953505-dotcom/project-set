@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cih43oqu0ievy"]
 
-[ext_resource type="Script" path="res://src/Robot/Robot.cs" id="1_br0rw"]
+[ext_resource type="Script" uid="uid://3hnpooo1b2u8" path="res://src/Robot/Robot.cs" id="1_br0rw"]
 [ext_resource type="Texture2D" uid="uid://o7yvym7jepeu" path="res://assets/Characters/Player.png" id="2_ykvnc"]
-[ext_resource type="PackedScene" path="res://scenes/Robot/area_2d.tscn" id="3_1vg6f"]
+[ext_resource type="PackedScene" uid="uid://33siaqsgxpt7" path="res://scenes/Robot/area_2d.tscn" id="3_1vg6f"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i42o3"]
 atlas = ExtResource("2_ykvnc")
@@ -79,7 +79,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ykvnc"]
-size = Vector2(6, 12)
+size = Vector2(6, 12.9)
 
 [node name="Robot" type="CharacterBody2D" unique_id=857412747]
 script = ExtResource("1_br0rw")
@@ -95,6 +95,7 @@ animation = &"jump"
 frame_progress = 0.20680475
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=952161864]
+position = Vector2(0, 1.3)
 shape = SubResource("RectangleShape2D_ykvnc")
 
 [node name="RiderCollisionShape" type="CollisionShape2D" parent="." unique_id=474497654]
