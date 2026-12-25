@@ -1,15 +1,18 @@
 using Godot;
+// control player movement and input
+// assign player ownership
 
 public partial class Robot : CharacterBody2D
 {
-	public const float Speed = 250.0f;
-	public const float JumpVelocity = -750.0f;
+	public const float Speed = 300.0f;
+	public const float JumpVelocity = -1000.0f;
 
 	private AnimatedSprite2D animatedSprite;
 	private RobotCarry robotCarry;
 
-	[Export] public Camera2D PlayerCamera { get; set; }
-    private Callable ownerChangedCallback;
+	
+	private Callable ownerChangedCallback;
+	// Callable is a method reference, used for signal callback
 
 	public override void _Ready()
 	{
@@ -17,24 +20,27 @@ public partial class Robot : CharacterBody2D
 		robotCarry = GetNodeOrNull<RobotCarry>("CarryArea");
 
 		// Listen for ownership changes
-        ownerChangedCallback = Callable.From<int>(OnOwnerChanged);
-        GDSync.ConnectGDSyncOwnerChanged(this, ownerChangedCallback);
+		ownerChangedCallback = Callable.From<int>(OnOwnerChanged);
+		GDSync.ConnectGDSyncOwnerChanged(this, ownerChangedCallback);
 
-        // Set the initial camera state
-        PlayerCamera.Enabled = GDSync.IsGDSyncOwner(this);
 	}
 
 	private void OnOwnerChanged(int ownerId)
-    {
-        bool isOwner = GDSync.IsGDSyncOwner(this);
+	{
+		bool isOwner = GDSync.IsGDSyncOwner(this);
 
-        // Only enable the local player's camera
-        PlayerCamera.Enabled = isOwner;
-    }
+		// Only enable the local player's camera
+		GetNode<Camera2D>("Camera2D").Enabled = GDSync.IsGDSyncOwner(this);
+	}
 
 
 	public override void _PhysicsProcess(double delta)
 	{
+		// only the owner can control the robot
+		if (!GDSync.IsGDSyncOwner(this))
+		{
+			return;
+		}
 		// Press Q to lift your teammate. Press Q again to release them.
 		if (robotCarry != null && Input.IsActionJustPressed("Stack"))
 		{
@@ -68,36 +74,41 @@ public partial class Robot : CharacterBody2D
 		Velocity = velocity;
 		MoveAndSlide();
 
-		if (horizontalDirection < 0.0f)
+	}
+	private void Spawn() {
+		if (!GDSync.IsGDSyncOwner(this))
 		{
-			animatedSprite.FlipH = true;
-		}
-		else if (horizontalDirection > 0.0f)
-		{
-			animatedSprite.FlipH = false;
-		}
-
-		if (IsOnFloor() == false)
-		{
-			animatedSprite.Play("jump");
-		}
-		else if (Mathf.IsZeroApprox(Velocity.X))
-		{
-			animatedSprite.Play("idle");
-		}
-		else
-		{
-			animatedSprite.Play("walk");
+			return;
 		}
 	}
+
+	private void Kill()
+	{
+		if (!GDSync.IsGDSyncOwner(this))
+		{
+			return;
+		}
+	}
+
 	// Called by a spring on the computer that controls this robot.
 	public bool TrySpringBounce(float launchSpeed)
 	{
+		if (!GDSync.IsGDSyncOwner(this))
+		{
+			return false;
+		}
+
 		if (!IsPhysicsProcessing() || !Visible || !float.IsFinite(launchSpeed)
 			|| launchSpeed <= 0 || Velocity.Y < -1.0f)
 			return false;
 
 		Velocity = new Vector2(Velocity.X, -launchSpeed);
 		return true;
+	}
+
+	public override void _ExitTree()
+	{
+		// Stop listening for ownership changes
+		GDSync.DisconnectGDSyncOwnerChanged(this, ownerChangedCallback);
 	}
 }
