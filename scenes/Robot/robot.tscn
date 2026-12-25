@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://3hnpooo1b2u8" path="res://src/Robot/Robot.cs" id="1_br0rw"]
 [ext_resource type="Texture2D" uid="uid://o7yvym7jepeu" path="res://assets/Characters/Player.png" id="2_ykvnc"]
 [ext_resource type="PackedScene" uid="uid://33siaqsgxpt7" path="res://scenes/Robot/area_2d.tscn" id="3_1vg6f"]
+[ext_resource type="PackedScene" uid="uid://bjupth8pla5hi" path="res://scenes/ItemMagnet.tscn" id="4_pppy4"]
+[ext_resource type="Script" uid="uid://bke424yy1fthi" path="res://src/Modules/ItemMagnet.cs" id="5_qx41u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i42o3"]
 atlas = ExtResource("2_ykvnc")
@@ -81,6 +83,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ykvnc"]
 size = Vector2(6, 12.9)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(5, 12)
+
 [node name="Robot" type="CharacterBody2D" unique_id=857412747]
 script = ExtResource("1_br0rw")
 
@@ -110,3 +115,15 @@ texture_filter = 1
 position = Vector2(0, -12)
 
 [node name="CarryArea" parent="." unique_id=1004372475 instance=ExtResource("3_1vg6f")]
+
+[node name="MagnetArea" parent="." unique_id=896846802 instance=ExtResource("4_pppy4")]
+script = ExtResource("5_qx41u")
+
+[node name="MagnetPoint" type="Marker2D" parent="." unique_id=674017330]
+position = Vector2(11.000002, 0)
+scale = Vector2(3, 3)
+
+[node name="HeldCollisionShape" type="CollisionShape2D" parent="." unique_id=1590125429]
+position = Vector2(20, -9)
+shape = SubResource("RectangleShape2D_4kxuq")
+disabled = true

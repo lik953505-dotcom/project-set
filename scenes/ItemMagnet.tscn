@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bjupth8pla5hi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 32.01562
+
+[node name="ItemMagnet" type="Area2D" unique_id=896846802]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1861217282]
+shape = SubResource("CircleShape2D_4kxuq")
+debug_color = Color(0.5921569, 0.54509807, 0, 0.08627451)
