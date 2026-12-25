@@ -8,11 +8,30 @@ public partial class Robot : CharacterBody2D
 	private AnimatedSprite2D animatedSprite;
 	private RobotCarry robotCarry;
 
+	[Export] public Camera2D PlayerCamera { get; set; }
+    private Callable ownerChangedCallback;
+
 	public override void _Ready()
 	{
 		animatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		robotCarry = GetNodeOrNull<RobotCarry>("CarryArea");
+
+		// Listen for ownership changes
+        ownerChangedCallback = Callable.From<int>(OnOwnerChanged);
+        GDSync.ConnectGDSyncOwnerChanged(this, ownerChangedCallback);
+
+        // Set the initial camera state
+        PlayerCamera.Enabled = GDSync.IsGDSyncOwner(this);
 	}
+
+	private void OnOwnerChanged(int ownerId)
+    {
+        bool isOwner = GDSync.IsGDSyncOwner(this);
+
+        // Only enable the local player's camera
+        PlayerCamera.Enabled = isOwner;
+    }
+
 
 	public override void _PhysicsProcess(double delta)
 	{

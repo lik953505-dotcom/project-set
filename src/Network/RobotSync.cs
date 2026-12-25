@@ -17,6 +17,7 @@ public class RobotSync
     private long sentSequenceNumber;
     private long lastReceivedSequenceNumber;
 
+
     public RobotSync(CharacterBody2D localRobot, CharacterBody2D remoteRobot)
     {
         this.localRobot = localRobot;

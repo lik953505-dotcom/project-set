@@ -1,6 +1,6 @@
 using Godot;
 using System;
-
+// spawn all players from code
 public partial class PlayerSpawner : Node2D
 {
     // Assign the player scene in the Inspector
@@ -43,13 +43,14 @@ public partial class PlayerSpawner : Node2D
 
         if (player != null)
         {
+            // delete node
             player.QueueFree();
         }
     }
 
     public override void _ExitTree()
     {
-        // Unsubscribe from the signals
+        // Unsubscribe the signals
         GDSync.ClientJoined -= OnClientJoined;
         GDSync.ClientLeft -= OnClientLeft;
     }
