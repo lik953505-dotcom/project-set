@@ -1,248 +1,20 @@
-[gd_scene format=4 uid="uid://dt0kn3s4vwupw"]
+[gd_scene format=3 uid="uid://dt0kn3s4vwupw"]
 
-[ext_resource type="Texture2D" uid="uid://clmfgkrq1wgeo" path="res://assets/Sprites/Shared/Tilemap/tilemap_packed.png" id="1_1vg6f"]
-[ext_resource type="PackedScene" path="res://scenes/Robot/robot.tscn" id="2_w3gk0"]
-[ext_resource type="Script" path="res://src/Network/RobotLanSession.cs" id="3_w3gk0"]
+[ext_resource type="PackedScene" uid="uid://cih43oqu0ievy" path="res://scenes/Robot/robot.tscn" id="2_w3gk0"]
+[ext_resource type="Script" uid="uid://clu0jrhbq3mln" path="res://src/Network/RobotLanSession.cs" id="3_w3gk0"]
+[ext_resource type="PackedScene" uid="uid://bflhcj3hpyxjm" path="res://scenes/Maps/01_Starting_Area.tscn" id="room_00"]
+[ext_resource type="PackedScene" uid="uid://dh1ivpc20xy8q" path="res://scenes/Maps/02_Relay_Cistern.tscn" id="room_01"]
+[ext_resource type="PackedScene" uid="uid://b1qrxrdo2gx7d" path="res://scenes/Maps/03_Transit_Vault.tscn" id="room_02"]
+[ext_resource type="PackedScene" uid="uid://hb84v7qajyba" path="res://scenes/Maps/04_Tram_Approach.tscn" id="room_03"]
+[ext_resource type="PackedScene" uid="uid://c8cmslvtws40f" path="res://scenes/Maps/05_Root_Gallery.tscn" id="room_04"]
+[ext_resource type="PackedScene" uid="uid://dd3tdn7b4w1q3" path="res://scenes/Maps/06_Viaduct_Remains.tscn" id="room_05"]
+[ext_resource type="PackedScene" uid="uid://cx4tdboaffhtm" path="res://scenes/Maps/07_Sluice_Walk.tscn" id="room_06"]
+[ext_resource type="PackedScene" uid="uid://dajur73ov6gae" path="res://scenes/Maps/08_Filter_Chamber.tscn" id="room_07"]
+[ext_resource type="PackedScene" uid="uid://bwh28w4sb6cfm" path="res://scenes/Maps/09_Overflow_Balcony.tscn" id="room_08"]
+[ext_resource type="PackedScene" uid="uid://dgif408rregon" path="res://scenes/Maps/10_Arrival_Concourse.tscn" id="room_09"]
+[ext_resource type="PackedScene" uid="uid://j3j4rv2fphf2" path="res://scenes/Maps/11_Departure_Gallery.tscn" id="room_10"]
+[ext_resource type="PackedScene" uid="uid://bubif2pgpxvbe" path="res://scenes/Maps/12_Last_Moonlight.tscn" id="room_11"]
 [ext_resource type="Script" path="res://src/Level/LevelManager.cs" id="room_manager"]
-[ext_resource type="PackedScene" path="res://scenes/Maps/01_Starting_Area.tscn" id="room_00"]
-[ext_resource type="PackedScene" path="res://scenes/Maps/02_Relay_Cistern.tscn" id="room_01"]
-[ext_resource type="PackedScene" path="res://scenes/Maps/03_Transit_Vault.tscn" id="room_02"]
-[ext_resource type="PackedScene" path="res://scenes/Maps/04_Tram_Approach.tscn" id="room_03"]
-[ext_resource type="PackedScene" path="res://scenes/Maps/05_Root_Gallery.tscn" id="room_04"]
-[ext_resource type="PackedScene" path="res://scenes/Maps/06_Viaduct_Remains.tscn" id="room_05"]
-[ext_resource type="PackedScene" path="res://scenes/Maps/07_Sluice_Walk.tscn" id="room_06"]
-[ext_resource type="PackedScene" path="res://scenes/Maps/08_Filter_Chamber.tscn" id="room_07"]
-[ext_resource type="PackedScene" path="res://scenes/Maps/09_Overflow_Balcony.tscn" id="room_08"]
-[ext_resource type="PackedScene" path="res://scenes/Maps/10_Arrival_Concourse.tscn" id="room_09"]
-[ext_resource type="PackedScene" path="res://scenes/Maps/11_Departure_Gallery.tscn" id="room_10"]
-[ext_resource type="PackedScene" path="res://scenes/Maps/12_Last_Moonlight.tscn" id="room_11"]
-
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w3gk0"]
-texture = ExtResource("1_1vg6f")
-texture_region_size = Vector2i(18, 18)
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:0/0 = 0
-3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:0/0 = 0
-4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:0/0 = 0
-5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:0/0 = 0
-7:0/0 = 0
-8:0/0 = 0
-9:0/0 = 0
-10:0/0 = 0
-11:0/0 = 0
-12:0/0 = 0
-13:0/0 = 0
-14:0/0 = 0
-15:0/0 = 0
-16:0/0 = 0
-0:1/0 = 0
-0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:1/0 = 0
-1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:1/0 = 0
-2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:1/0 = 0
-3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:1/0 = 0
-4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:1/0 = 0
-5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:1/0 = 0
-7:1/0 = 0
-8:1/0 = 0
-9:1/0 = 0
-10:1/0 = 0
-11:1/0 = 0
-12:1/0 = 0
-13:1/0 = 0
-14:1/0 = 0
-15:1/0 = 0
-16:1/0 = 0
-0:2/0 = 0
-0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:2/0 = 0
-1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:2/0 = 0
-2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:2/0 = 0
-3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:2/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-7:2/0 = 0
-8:2/0 = 0
-9:2/0 = 0
-10:2/0 = 0
-11:2/0 = 0
-12:2/0 = 0
-13:2/0 = 0
-14:2/0 = 0
-15:2/0 = 0
-16:2/0 = 0
-0:3/0 = 0
-0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:3/0 = 0
-1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:3/0 = 0
-2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:3/0 = 0
-3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:3/0 = 0
-5:3/0 = 0
-6:3/0 = 0
-7:3/0 = 0
-8:3/0 = 0
-9:3/0 = 0
-10:3/0 = 0
-11:3/0 = 0
-12:3/0 = 0
-13:3/0 = 0
-14:3/0 = 0
-15:3/0 = 0
-16:3/0 = 0
-0:4/0 = 0
-0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:4/0 = 0
-1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:4/0 = 0
-2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:4/0 = 0
-3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:4/0 = 0
-5:4/0 = 0
-6:4/0 = 0
-7:4/0 = 0
-8:4/0 = 0
-9:4/0 = 0
-10:4/0 = 0
-11:4/0 = 0
-12:4/0 = 0
-13:4/0 = 0
-14:4/0 = 0
-15:4/0 = 0
-16:4/0 = 0
-17:4/0 = 0
-0:5/0 = 0
-0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:5/0 = 0
-1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:5/0 = 0
-2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:5/0 = 0
-3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:5/0 = 0
-4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:5/0 = 0
-6:5/0 = 0
-7:5/0 = 0
-8:5/0 = 0
-9:5/0 = 0
-10:5/0 = 0
-11:5/0 = 0
-12:5/0 = 0
-13:5/0 = 0
-14:5/0 = 0
-15:5/0 = 0
-16:5/0 = 0
-17:5/0 = 0
-0:6/0 = 0
-0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:6/0 = 0
-1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:6/0 = 0
-2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:6/0 = 0
-3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:6/0 = 0
-5:6/0 = 0
-6:6/0 = 0
-7:6/0 = 0
-8:6/0 = 0
-9:6/0 = 0
-10:6/0 = 0
-11:6/0 = 0
-12:6/0 = 0
-13:6/0 = 0
-14:6/0 = 0
-15:6/0 = 0
-16:6/0 = 0
-17:6/0 = 0
-18:6/0 = 0
-19:6/0 = 0
-0:7/0 = 0
-0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:7/0 = 0
-1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:7/0 = 0
-2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:7/0 = 0
-3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:7/0 = 0
-5:7/0 = 0
-7:7/0 = 0
-8:7/0 = 0
-9:7/0 = 0
-10:7/0 = 0
-11:7/0 = 0
-12:7/0 = 0
-13:7/0 = 0
-14:7/0 = 0
-15:7/0 = 0
-16:7/0 = 0
-17:7/0 = 0
-18:7/0 = 0
-19:7/0 = 0
-0:8/0 = 0
-1:8/0 = 0
-2:8/0 = 0
-3:8/0 = 0
-4:8/0 = 0
-5:8/0 = 0
-6:8/0 = 0
-7:8/0 = 0
-8:8/0 = 0
-9:8/0 = 0
-10:8/0 = 0
-11:8/0 = 0
-12:8/0 = 0
-13:8/0 = 0
-14:8/0 = 0
-15:8/0 = 0
-16:8/0 = 0
-17:8/0 = 0
-18:8/0 = 0
-19:8/0 = 0
-6:7/0 = 0
-17:3/0 = 0
-17:0/0 = 0
-18:0/0 = 0
-19:0/0 = 0
-19:1/0 = 0
-18:1/0 = 0
-17:1/0 = 0
-17:2/0 = 0
-18:2/0 = 0
-19:2/0 = 0
-19:3/0 = 0
-18:3/0 = 0
-18:5/size_in_atlas = Vector2i(2, 1)
-18:5/0 = 0
-18:4/size_in_atlas = Vector2i(2, 1)
-18:4/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_hdseh"]
-physics_layer_0/collision_layer = 1
-sources/1 = SubResource("TileSetAtlasSource_w3gk0")
-
 
 [node name="LevelRoot" type="Node2D" unique_id=1389635528]
 
@@ -250,19 +22,13 @@ sources/1 = SubResource("TileSetAtlasSource_w3gk0")
 position = Vector2(106, 189)
 scale = Vector2(3, 3)
 
-[node name="Robot2" parent="." unique_id=1869303130 instance=ExtResource("2_w3gk0")]
-modulate = Color(0.87058824, 0.627451, 0, 1)
-position = Vector2(200.00002, 188)
-scale = Vector2(3, 3)
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1836683121 node_paths=PackedStringArray("HostRobot", "GuestRobot")]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1836683121]
 script = ExtResource("3_w3gk0")
-HostRobot = NodePath("../Robot")
-GuestRobot = NodePath("../Robot2")
 
-[node name="Rooms" type="Node2D" parent="."]
+[node name="Rooms" type="Node2D" parent="." unique_id=634548529]
 script = ExtResource("room_manager")
 RoomScenes = Array[PackedScene]([ExtResource("room_00"), ExtResource("room_01"), ExtResource("room_02"), ExtResource("room_03"), ExtResource("room_04"), ExtResource("room_05"), ExtResource("room_06"), ExtResource("room_07"), ExtResource("room_08"), ExtResource("room_09"), ExtResource("room_10"), ExtResource("room_11")])
 RoomTitles = Array[String](["Starting Area", "Relay Cistern", "Transit Vault", "Tram Approach", "Root Gallery", "Viaduct Remains", "Sluice Walk", "Filter Chamber", "Overflow Balcony", "Arrival Concourse", "Departure Gallery", "Last Moonlight"])
+UseLan = null
 
-[node name="StartRoom" parent="Rooms" instance=ExtResource("room_00")]
+[node name="StartRoom" parent="Rooms" unique_id=1258100187 instance=ExtResource("room_00")]

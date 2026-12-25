@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://hi8sco1j6esa"]
 
-[ext_resource type="Script" path="res://src/Game.cs" id="1_yqjtg"]
-[ext_resource type="PackedScene" path="res://scenes/level_root.tscn" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://cdd83pwcv7iui" path="res://src/Game.cs" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://baqsnhrjbriuc" path="res://src/Robot/PlayerSpawner.cs" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://dt0kn3s4vwupw" path="res://scenes/level_root.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://cih43oqu0ievy" path="res://scenes/Robot/robot.tscn" id="3_lbhrr"]
 
 [node name="Game" type="Node2D" unique_id=784956701]
 script = ExtResource("1_yqjtg")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=295046870]
+[node name="Players" type="Node2D" parent="." unique_id=295046870]
+script = ExtResource("2_lnu2h")
+PlayerScene = ExtResource("3_lbhrr")
 
 [node name="LevelRoot" parent="." unique_id=1389635528 instance=ExtResource("2_yqjtg")]
