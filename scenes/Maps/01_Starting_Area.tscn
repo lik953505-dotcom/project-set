@@ -1,0 +1,91 @@
+[gd_scene format=4 uid="uid://bflhcj3hpyxjm"]
+
+[ext_resource type="Script" uid="uid://dypwlrjre06hq" path="res://src/Level/LevelExit.cs" id="play_exit"]
+[ext_resource type="PackedScene" uid="uid://c8wnxy80iq6qv" path="res://scenes/Objects/locked_gate.tscn" id="play_gate"]
+[ext_resource type="PackedScene" uid="uid://3k6ywanpeymi" path="res://scenes/Objects/room_key.tscn" id="play_key"]
+[ext_resource type="PackedScene" uid="uid://dvqpbh8jk8ao" path="res://scenes/Objects/spring.tscn" id="play_spring"]
+[ext_resource type="TileSet" uid="uid://bbdamulwj3ib" path="res://assets/Sprites/Shared/Tilesets/MapTiles.tres" id="shared_main"]
+
+[sub_resource type="RectangleShape2D" id="play_ExitTrigger"]
+size = Vector2(96, 96)
+
+[node name="Level_01_Starting_Area" type="Node2D" unique_id=1226952989]
+editor_description = "Level 01 - Starting Area. Ordered entry to the original map. Source: scenes/level_root.tscn. Numbering is for organization; gameplay order is unchanged."
+metadata/map_order = 1
+metadata/map_title = "Starting Area"
+metadata/original_scene = "res://scenes/Maps/Starting_Area_Layout.tscn"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=978571009]
+texture_filter = 1
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAAAAA4AAQAEAAAAAAABAA4AAQAEAAAAAAACAA4AAQAEAAAAAAADAA4AAQAEAAAAAAAEAA4AAQAEAAAAAAAFAA4AAQAEAAAAAAAGAA4AAQAEAAAAAAAHAA4AAQAEAAAAAAAIAA4AAQAEAAAAAAAJAA4AAQAEAAAAAAAKAA4AAQAEAAAAAAALAA4AAQAEAAAAAAAMAA4AAQAEAAAAAAANAA4AAQAEAAAAAAAOAA4AAQAEAAAAAAAPAA4AAQAEAAAAAAAQAA4AAQAEAAAAAAARAA4AAQAEAAAAAAASAA4AAQAEAAAAAAATAA4AAQAEAAAAAAAUAA4AAQAEAAAAAAAVAA4AAQAEAAAAAAAWAA4AAQAEAAAAAAAXAA4AAQAEAAAAAAAYAA4AAQAEAAAAAAAZAA4AAQAEAAAAAAAaAA4AAQAEAAAAAAABAAAAAQAEAAAAAAACAAAAAQAEAAAAAAADAAAAAQAEAAAAAAAEAAAAAQAEAAAAAAAFAAAAAQAEAAAAAAAGAAAAAQAEAAAAAAAHAAAAAQAEAAAAAAAIAAAAAQAEAAAAAAAJAAAAAQAEAAAAAAAKAAAAAQAEAAAAAAAPAAAAAQAEAAAAAAAQAAAAAQAEAAAAAAARAAAAAQAEAAAAAAASAAAAAQAEAAAAAAATAAAAAQAEAAAAAAAUAAAAAQAEAAAAAAAVAAAAAQAEAAAAAAAWAAAAAQAEAAAAAAAXAAAAAQAEAAAAAAAZAAAAAQAEAAAAAAAYAAAAAQAEAAAAAAAAAA0AAQAEAAAAAAAAAAwAAQAEAAAAAAAAAAsAAQAEAAAAAAAAAAoAAQAEAAAAAAAAAAkAAQAEAAAAAAAAAAgAAQAEAAAAAAAAAAcAAQAEAAAAAAAAAAYAAQAEAAAAAAAAAAUAAQAEAAAAAAAAAAEAAQAEAAAAAAAAAAAAAQAEAAAAAAAaAAAAAQAEAAAAAAAaAAEAAQAEAAAAAAAaAAIAAQAEAAAAAAAaAAMAAQAEAAAAAAAaAAQAAQAEAAAAAAAaAAcAAQAAAAAAAAAaAAgAAQAEAAAAAAAaAAkAAQAEAAAAAAAaAAoAAQAEAAAAAAAaAAsAAQAEAAAAAAAaAAwAAQAEAAAAAAAaAA0AAQAEAAAAAAAFAAwAAQAAAAAAAAAJAAoAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAkAAQAAAAAAAAAOAAgAAQAAAAAAAAAPAAgAAQAAAAAAAAARAAcAAQAAAAAAAAASAAcAAQAAAAAAAAATAAcAAQAAAAAAAAAUAAcAAQAAAAAAAAAVAAcAAQAAAAAAAAAWAAcAAQAAAAAAAAAXAAcAAQAAAAAAAAAYAAcAAQAAAAAAAAAZAAcAAQAAAAAAAAAUAAUAAQAAAAAAAAASAAQAAQAAAAAAAAARAAQAAQAAAAAAAAAPAAMAAQAAAAAAAAAOAAMAAQAAAAAAAAALAAAAAQAEAAAAAAANAAMAAQABAAAAAAABAAUAAQABAAAAAAACAAUAAQABAAAAAAADAAUAAQABAAAAAAAEAAUAAQABAAAAAAAFAAUAAQABAAAAAAAGAAUAAQABAAAAAAAHAAUAAQABAAAAAAAIAAUAAQABAAAAAAAJAAUAAQABAAAAAAABAAYAAQABAAAAAAACAAYAAQABAAAAAAADAAYAAQABAAAAAAAEAAYAAQABAAAAAAAFAAYAAQABAAAAAAAGAAYAAQABAAAAAAAHAAYAAQABAAAAAAAIAAYAAQABAAAAAAAJAAYAAQABAAAAAAAKAAYAAQABAAAAAAABAA0AAQABAAAAAAACAA0AAQABAAAAAAADAA0AAQABAAAAAAAEAA0AAQABAAAAAAAFAA0AAQABAAAAAAADAAwAAQABAAAAAAAEAAwAAQABAAAAAAABAAwAAQABAAAAAAACAAwAAQABAAAAAAAGAA0AAQABAAAAAAAHAA0AAQABAAAAAAAGAAwAAQABAAAAAAAHAAwAAQABAAAAAAAIAA0AAQABAAAAAAAIAAwAAQABAAAAAAAJAAwAAQABAAAAAAAJAA0AAQABAAAAAAAKAA0AAQABAAAAAAALAA0AAQABAAAAAAAMAA0AAQABAAAAAAANAA0AAQABAAAAAAAOAA0AAQABAAAAAAAPAA0AAQABAAAAAAAQAA0AAQABAAAAAAARAA0AAQABAAAAAAASAA0AAQABAAAAAAATAA0AAQABAAAAAAAUAA0AAQABAAAAAAAVAA0AAQABAAAAAAAWAA0AAQABAAAAAAAXAA0AAQABAAAAAAAYAA0AAQABAAAAAAAZAA0AAQABAAAAAAAAAAIAAQAEAAEAAAA=")
+tile_set = ExtResource("shared_main")
+
+[node name="StartLeft" type="Marker2D" parent="." unique_id=955009385]
+position = Vector2(192, 214)
+
+[node name="StartRight" type="Marker2D" parent="." unique_id=307813356]
+position = Vector2(1148, 310)
+
+[node name="Springs" type="Node2D" parent="." unique_id=271245382]
+
+[node name="Spring01" parent="Springs" unique_id=1783137896 instance=ExtResource("play_spring")]
+position = Vector2(264, 576)
+
+[node name="Spring02" parent="Springs" unique_id=697989350 instance=ExtResource("play_spring")]
+position = Vector2(696, 384)
+
+[node name="RoomKey" parent="." unique_id=1342255675 instance=ExtResource("play_key")]
+position = Vector2(408, 210)
+
+[node name="ExitNext" type="Area2D" parent="." unique_id=1288712731]
+position = Vector2(1244, 306)
+collision_layer = 0
+script = ExtResource("play_exit")
+RequiredKeyId = "start_key"
+ArrivalSide = "Entry"
+
+[node name="Shape" type="CollisionShape2D" parent="ExitNext" unique_id=750399795]
+position = Vector2(28, -14)
+shape = SubResource("play_ExitTrigger")
+
+[node name="LockedGate" parent="ExitNext" unique_id=978381041 instance=ExtResource("play_gate")]
+position = Vector2(28, 4)
+
+[node name="Label" type="Label" parent="ExitNext" unique_id=498929699]
+offset_left = -124.0
+offset_top = -70.0
+offset_right = 16.0
+offset_bottom = -44.0
+theme_override_font_sizes/font_size = 16
+text = "NEXT >"
+horizontal_alignment = 1
+
+[node name="StartEntry" type="Marker2D" parent="." unique_id=1277120614]
+position = Vector2(192, 214)
+
+[node name="StartReturn" type="Marker2D" parent="." unique_id=424643784]
+position = Vector2(1148, 310)
+
+[node name="ExitBack" type="Area2D" parent="." unique_id=775402304]
+position = Vector2(88, 214)
+collision_layer = 0
+script = ExtResource("play_exit")
+TargetRoom = 11
+ArrivalSide = "Return"
+
+[node name="Shape" type="CollisionShape2D" parent="ExitBack" unique_id=1116305891]
+position = Vector2(-57, -6)
+shape = SubResource("play_ExitTrigger")
+
+[node name="LockedGate" parent="ExitBack" unique_id=552482870 instance=ExtResource("play_gate")]
+position = Vector2(-64, -1)
+
+[node name="Label" type="Label" parent="ExitBack" unique_id=619432252]
+offset_left = -70.0
+offset_top = -74.0
+offset_right = 70.0
+offset_bottom = -48.0
+theme_override_font_sizes/font_size = 16
+text = "< BACK"
+horizontal_alignment = 1

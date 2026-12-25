@@ -1,0 +1,288 @@
+[
+  {
+    "path": "FINAL_PREVIEW.png",
+    "bytes": 89125,
+    "sha256": "f7d1f61758be909ed884865b48fe3dc103566f512d17f371f511073ee705342f",
+    "size": [
+      1152,
+      1000
+    ]
+  },
+  {
+    "path": "READ_FIRST_KO.txt",
+    "bytes": 4143,
+    "sha256": "12bf56b99fdd5c94ab08bf68ad7ebc2a8ead9d38d065d19e6917b6a33dd23010"
+  },
+  {
+    "path": "CH2_Purge_Industry/ORIGINAL_LICENSE_LINK.txt",
+    "bytes": 35,
+    "sha256": "0c0f673571adbb935c734ac17fbc6e51fb4368a225b915aa25031712b03960d4"
+  },
+  {
+    "path": "Shared_16px_Warped_City/LICENSE_CC0.pdf",
+    "bytes": 834989,
+    "sha256": "3795df823a2d9ee8f237e682a127d875fcb35c5ab3aac8819e2c98be0235732e"
+  },
+  {
+    "path": "CH3_Lunar_Directive/ORIGINAL_LICENSE_LINK.txt",
+    "bytes": 35,
+    "sha256": "0c0f673571adbb935c734ac17fbc6e51fb4368a225b915aa25031712b03960d4"
+  },
+  {
+    "path": "CH1_Reclaimed_Earth/ORIGINAL_LICENSE_LINK.txt",
+    "bytes": 35,
+    "sha256": "0c0f673571adbb935c734ac17fbc6e51fb4368a225b915aa25031712b03960d4"
+  },
+  {
+    "path": "CH1_Reclaimed_Earth/Background/layer_2.png",
+    "bytes": 24079,
+    "sha256": "6b37a45d9f2306f95cdea1a4db8a285d0379a0152ed331cf4b30b3399c0a7c9e",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH1_Reclaimed_Earth/Background/layer_3.png",
+    "bytes": 27612,
+    "sha256": "e638594bbdf5fe462e7a93c3b8ed14af95a75b6420660ad1efad8f04415eb51e",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH1_Reclaimed_Earth/Background/layer_1.png",
+    "bytes": 1521,
+    "sha256": "e3871c6428b2697e40e2042d17ba8825254cab1fb8090f49ac2f2316c0956200",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH1_Reclaimed_Earth/Background/COMPOSITE_PREVIEW.png",
+    "bytes": 42809,
+    "sha256": "49cf1812a4e5bee93878bb5979d0f6104be4008761cae47dc95fbc8786396bf2",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH1_Reclaimed_Earth/Background/layer_4.png",
+    "bytes": 24633,
+    "sha256": "ec6f2ef8b407c4035d3182251edb5b90e0db7a7c58095bebda199ae831846c24",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH3_Lunar_Directive/Background/layer_2.png",
+    "bytes": 6370,
+    "sha256": "1c97923e11945ab4abeb93c3781372ee9c2b9a7dc4185d35ec052af3790c6aaf",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH3_Lunar_Directive/Background/layer_3.png",
+    "bytes": 5961,
+    "sha256": "de623b479d56926c34ebda0464992d9255727aa725e96e5b68d8b8b7878db630",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH3_Lunar_Directive/Background/layer_1.png",
+    "bytes": 2289,
+    "sha256": "bba3c290ba07d878f2b6731f14d1f89f4ba5dbc59b0dc78b583bb4d531bae152",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH3_Lunar_Directive/Background/COMPOSITE_PREVIEW.png",
+    "bytes": 12503,
+    "sha256": "7162c7f6e8a8615a75a3ba9e97e61564556c6817b615405f99bedbc30b37ac81",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "Shared_16px_Warped_City/Platforms/tileset_16px.png",
+    "bytes": 7127,
+    "sha256": "b84bbcac67eb7497c5be1644acced216e4cb170b1573b89bef1d2ba78be02536",
+    "size": [
+      384,
+      256
+    ]
+  },
+  {
+    "path": "Shared_16px_Warped_City/Decorations/control-box-1.png",
+    "bytes": 659,
+    "sha256": "033df177c1ea6048b91b7c448aae48dea8cfc159b06277ed60ada99134983948",
+    "size": [
+      32,
+      30
+    ]
+  },
+  {
+    "path": "Shared_16px_Warped_City/Decorations/control-box-3.png",
+    "bytes": 662,
+    "sha256": "d4121f674aa53443c34954d91cb31909d5771dfd1545499b4dc2961b81a4be30",
+    "size": [
+      62,
+      30
+    ]
+  },
+  {
+    "path": "Shared_16px_Warped_City/Decorations/control-box-2.png",
+    "bytes": 470,
+    "sha256": "ed80e3b0eee31e7e74b5c34f2cfe77a23ec290f865eb0e459a403f8c6b85b01d",
+    "size": [
+      17,
+      27
+    ]
+  },
+  {
+    "path": "Shared_16px_Warped_City/Decorations/antenna.png",
+    "bytes": 721,
+    "sha256": "d6fc0acd73b1158a1c8b2b1e8cf692946e57fc0b6f6acf6cb0347262444d34d8",
+    "size": [
+      22,
+      96
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Background/Background.png",
+    "bytes": 6589,
+    "sha256": "3a159f7637058ea3b710de5f7cb9d43703f58c65e9c5501ad641a93772167047",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Background/4.png",
+    "bytes": 3559,
+    "sha256": "f80e1f117da2a9f6319ff8eb5472c6043a7416e2a1deba3acad42b897ff2de21",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Background/5.png",
+    "bytes": 2672,
+    "sha256": "7854fd923eddbcd89b1839fad22e45f02b1242d998a9728dac1d0a800ea970bf",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Background/2.png",
+    "bytes": 5741,
+    "sha256": "971eb500639fbe6eb1fb9446ef62c480453e00cc66c31b8b2109044c2f006b5d",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Background/3.png",
+    "bytes": 2404,
+    "sha256": "c3a89dd658132878d05393e0fd0f7358e311959e70ea0d1a732d3f081935adba",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Background/1.png",
+    "bytes": 1202,
+    "sha256": "4d6eb6a604651acba67a4619b2b2202fadacca2bbe618336495c1a05e76eb10f",
+    "size": [
+      576,
+      324
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Decorations/Box1.png",
+    "bytes": 1025,
+    "sha256": "74f87185150c6a45badffbcb1981465ec3503bc7f421099fc6433d3e37069876",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Decorations/Bench.png",
+    "bytes": 1019,
+    "sha256": "18b71adb84e8b5c48be77ee8809cde643da7b6986008f62c93ffed6af51ba340",
+    "size": [
+      32,
+      36
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Decorations/Box2.png",
+    "bytes": 1019,
+    "sha256": "6dc791871812d666c0afbf7f60d9651c853dae3591fdd898cb65c6c22fb4c95a",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Decorations/Barrel2.png",
+    "bytes": 1078,
+    "sha256": "e24378b558d9230f323633fe323497716376e15697a81f54e41d97fc24a517a3",
+    "size": [
+      18,
+      26
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Decorations/Barrel1.png",
+    "bytes": 1056,
+    "sha256": "eac265431fba107997e6f5cc45b39f9ffef65bf907d0adc1d2c766af9c60a77e",
+    "size": [
+      18,
+      26
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Decorations/Fence2.png",
+    "bytes": 1015,
+    "sha256": "d4c14b7acf045f5730891bf52f4ed82f0816476db524106b8d439b46d97605f0",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Decorations/Fence1.png",
+    "bytes": 1059,
+    "sha256": "1d6cba23c313b7ab6f98044cd36e01691c26cdb798fbd73298fb32453aaccb8a",
+    "size": [
+      32,
+      32
+    ]
+  },
+  {
+    "path": "CH2_Purge_Industry/Decorations/Bucket.png",
+    "bytes": 1034,
+    "sha256": "2d8bed0fc054dbefc5db82c654ebc3d7717ededf15af2971b5be419815a03bb2",
+    "size": [
+      32,
+      36
+    ]
+  }
+]

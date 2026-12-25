@@ -1,0 +1,11 @@
+Pack:    Old Growth Adventure (asset pack) - LIKELY SOURCE, NOT YET CONFIRMED
+Author:  BucketBrigade (https://bucketbrigader.itch.io)
+Source:  https://bucketbrigader.itch.io/old-growth-asset-pack
+         itch.io summary: "Make a mysterious pixel platformer in the old growth forests of the north west."
+Files:   assets/Sprites/Shared/OldGrowth/old_growth_tileset-export.png
+
+Why this pack: same "Old Growth" name and file naming (old_growth_tileset, old_growth_parallax_*,
+old_growth_items_sprites), and it is a pixel-platformer asset pack.
+
+TO DO: open the page above, check that its previews match this sheet, and copy its license here.
+The page could not be read automatically (itch.io rate limit, 2026-12-18).

@@ -5,4 +5,8 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <RootNamespace>Projectset</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- This unfinished file duplicates the RobotLanSession class. Preserve it without compiling it. -->
+    <Compile Remove="src/Network/LevelSync.cs" />
+  </ItemGroup>
 </Project>

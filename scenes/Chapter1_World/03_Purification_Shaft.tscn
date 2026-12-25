@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" path="res://scenes/Chapter1_World/Tilesets/Chapter1_Terrain.tres" id="terrain"]
+[ext_resource type="TileSet" path="res://scenes/Chapter1_World/Tilesets/Chapter1_Ledges.tres" id="ledges"]
+[ext_resource type="Texture2D" path="res://assets/Backgrounds/Shared/RoomHorizons/relay_cistern_horizon.png" id="bg0"]
+[ext_resource type="Texture2D" path="res://assets/Backgrounds/CH2_Purge/Industrial_Ansimuz/far-buildings.png" id="bg1"]
+[ext_resource type="Texture2D" path="res://assets/Backgrounds/CH2_Purge/Industrial_Ansimuz/buildings.png" id="bg2"]
+
+[node name="Room_03_Purification_Shaft" type="Node2D"]
+metadata/room_number = 3
+metadata/room_size_px = Vector2i(576, 1152)
+metadata/world_origin_px = Vector2i(1152, 1152)
+metadata/native_tile_px = 16
+metadata/tile_scale = 3
+metadata/story = "A tall maintenance shaft exposes the infrastructure of the Cycle."
+metadata/connections = PackedInt32Array(2, 4, 5, 7)
+
+[node name="BackgroundLayers" type="Node2D" parent="."]
+z_index = -20
+
+[node name="01_relay_cistern_horizon" type="Polygon2D" parent="BackgroundLayers"]
+color = Color(0.58, 0.71, 0.72, 1)
+texture = ExtResource("bg0")
+texture_filter = 1
+polygon = PackedVector2Array(0, 0, 576, 0, 576, 1152, 0, 1152)
+uv = PackedVector2Array(156.0, 0, 276.0, 0, 276.0, 240.0, 156.0, 240.0)
+
+[node name="02_far-buildings" type="Polygon2D" parent="BackgroundLayers"]
+color = Color(0.45, 0.62, 0.65, 0.5)
+texture = ExtResource("bg1")
+texture_filter = 1
+polygon = PackedVector2Array(0, 0, 576, 0, 576, 1152, 0, 1152)
+uv = PackedVector2Array(71.0, 0, 142.0, 0, 142.0, 142.0, 71.0, 142.0)
+
+[node name="03_buildings" type="Polygon2D" parent="BackgroundLayers"]
+color = Color(0.32, 0.46, 0.48, 0.55)
+texture = ExtResource("bg2")
+texture_filter = 1
+polygon = PackedVector2Array(0, 0, 576, 0, 576, 1152, 0, 1152)
+uv = PackedVector2Array(98.5, 0, 173.5, 0, 173.5, 150.0, 98.5, 150.0)
+
+[node name="UpperAtmosphere" type="Polygon2D" parent="BackgroundLayers"]
+polygon = PackedVector2Array(0, 0, 576, 0, 576, 120, 0, 120)
+vertex_colors = PackedColorArray(0.01, 0.025, 0.04, 0.5, 0.01, 0.025, 0.04, 0.5, 0.01, 0.025, 0.04, 0, 0.01, 0.025, 0.04, 0)
+
+[node name="LowerAtmosphere" type="Polygon2D" parent="BackgroundLayers"]
+polygon = PackedVector2Array(0, 1032, 576, 1032, 576, 1152, 0, 1152)
+vertex_colors = PackedColorArray(0.01, 0.025, 0.04, 0, 0.01, 0.025, 0.04, 0, 0.01, 0.025, 0.04, 0.5, 0.01, 0.025, 0.04, 0.5)
+
+[node name="Terrain" type="TileMapLayer" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+modulate = Color(0.6, 0.76, 0.73, 1)
+tile_set = ExtResource("terrain")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAQAAAABAAAAAAACAAQAAAACAAAAAAABAAQAAAADAAAAAAADAAQAAAAKAAAAAAAAAAQAAAALAAAAAAADAAQAAAAAAAEAAAAAAAUAAAABAAEAAAAAAAcAAAACAAEAAAADAAUAAAAKAAEAAAAAAAUAAAALAAEAAAADAAUAAAAAAAIAAAAAAAUAAAABAAIAAAAAAAcAAAACAAIAAAADAAUAAAAKAAIAAAAAAAUAAAALAAIAAAADAAUAAAAAAAMAAAAAAAUAAAABAAMAAAABAAYAAAACAAMAAAADAAYAAAAKAAMAAAAAAAUAAAALAAMAAAADAAUAAAAAAAQAAAAAAAUAAAAJAAQAAAAAAAQAAAAKAAQAAAABAAYAAAALAAQAAAADAAUAAAAAAAUAAAAAAAUAAAALAAUAAAAAAAUAAAAAAAYAAAAAAAUAAAALAAYAAAAAAAUAAAAAAAcAAAAAAAUAAAALAAcAAAAAAAUAAAAAAAgAAAAAAAUAAAALAAgAAAAAAAUAAAAAAAkAAAAAAAUAAAALAAkAAAAAAAYAAAAAAAoAAAAAAAUAAAAAAAsAAAAAAAYAAAALAA8AAAAAAAQAAAALABAAAAAAAAUAAAAAABEAAAAAAAQAAAALABEAAAAAAAUAAAAAABIAAAAAAAUAAAALABIAAAAAAAUAAAAAABMAAAAAAAUAAAABABMAAAABAAQAAAACABMAAAADAAQAAAALABMAAAAAAAUAAAAAABQAAAAAAAUAAAABABQAAAAAAAcAAAACABQAAAADAAUAAAALABQAAAAAAAUAAAAAABUAAAAAAAUAAAABABUAAAAAAAcAAAACABUAAAADAAUAAAALABUAAAAAAAUAAAAAABYAAAAAAAUAAAABABYAAAAAAAcAAAACABYAAAADAAUAAAALABYAAAAAAAUAAAAAABcAAAAAAAYAAAABABcAAAABAAYAAAACABcAAAACAAYAAAADABcAAAADAAQAAAAKABcAAAAAAAQAAAALABcAAAADAAYAAAA=")
+
+[node name="Ledges_OneWay" type="TileMapLayer" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+modulate = Color(0.6, 0.76, 0.73, 1)
+tile_set = ExtResource("ledges")
+tile_map_data = PackedByteArray("AAAFAAAAAAAAAAQAAAAGAAAAAAABAAQAAAAHAAAAAAADAAQAAAAFAAIAAAAAAAQAAAAGAAIAAAABAAQAAAAHAAIAAAADAAQAAAAHAAQAAAAAAAQAAAAIAAQAAAADAAQAAAAFAAYAAAAAAAQAAAAGAAYAAAABAAQAAAAHAAYAAAADAAQAAAADAAgAAAAAAAQAAAAEAAgAAAABAAQAAAAFAAgAAAADAAQAAAAFAAoAAAAAAAQAAAAGAAoAAAABAAQAAAAHAAoAAAADAAQAAAAHAAwAAAAAAAQAAAAIAAwAAAABAAQAAAAJAAwAAAADAAQAAAAFAA4AAAAAAAQAAAAGAA4AAAABAAQAAAAHAA4AAAACAAQAAAAIAA4AAAABAAQAAAAJAA4AAAACAAQAAAAKAA4AAAABAAQAAAALAA4AAAADAAQAAAAAABAAAAAAAAQAAAABABAAAAACAAQAAAACABAAAAABAAQAAAADABAAAAACAAQAAAAEABAAAAABAAQAAAAFABAAAAADAAQAAAAFABIAAAAAAAQAAAAGABIAAAABAAQAAAAHABIAAAADAAQAAAAHABQAAAAAAAQAAAAIABQAAAABAAQAAAAJABQAAAADAAQAAAAFABYAAAAAAAQAAAAGABYAAAABAAQAAAAHABYAAAADAAQAAAA=")
+
+[node name="Connections" type="Node2D" parent="."]
+
+[node name="To_02" type="Marker2D" parent="Connections"]
+position = Vector2(336.0, 1152)
+metadata/connected_room = 2
+metadata/transition = "Walk through: no teleport"
+
+[node name="To_04" type="Marker2D" parent="Connections"]
+position = Vector2(0, 696.0)
+metadata/connected_room = 4
+metadata/transition = "Walk through: no teleport"
+
+[node name="To_05" type="Marker2D" parent="Connections"]
+position = Vector2(576, 600.0)
+metadata/connected_room = 5
+metadata/transition = "Walk through: no teleport"
+
+[node name="To_07" type="Marker2D" parent="Connections"]
+position = Vector2(336.0, 0)
+metadata/connected_room = 7
+metadata/transition = "Walk through: no teleport"

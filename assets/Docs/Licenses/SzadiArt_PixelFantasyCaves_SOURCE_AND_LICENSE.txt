@@ -1,0 +1,8 @@
+Pack:    Pixel Fantasy Caves
+Author:  Szadi art. (https://szadiart.itch.io)
+Source:  https://szadiart.itch.io/pixel-fantasy-caves
+Files:   assets/Backgrounds/CH2_Purge/Caves_SzadiArt/
+
+License (from the itch.io page, checked 2026-12-18):
+  "You can use this asset personally and commercially."
+Attribution: not required ("Credit is not required but appreciated." - author, in the page comments).

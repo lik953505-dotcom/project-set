@@ -1,0 +1,8 @@
+Pack:    Pixel Platformer
+Author:  Kenney (https://kenney.nl)
+Source:  https://kenney.nl/assets/pixel-platformer
+Files:   assets/Sprites/Shared/Tilemap/tilemap_packed.png (+ TerrainTilemap.tres, which is built for its 18x18 tiles)
+
+License (from the Kenney page, checked 2026-12-18): CC0 1.0 (public domain).
+Free for personal and commercial use. Attribution not required.
+Identified by matching file name (tilemap_packed.png), sheet size 360x162 and 18x18 tile size.

@@ -1,0 +1,13 @@
+Industrial Parallax Background
+Creator: Luis Zuno / Ansimuz
+Official source: https://ansimuz.itch.io/industrial-parallax-background
+Checked: 2026-12-11 (Toronto)
+Download cost: $0; no paid expansion purchased
+
+Included: 4 separated PNG layers, PSD, and industrial music in WAV/OGG/MP3.
+
+License: Bundled public-license.pdf explicitly grants CC0 to all included assets. Official page metadata was CC BY 4.0 while page text says no attribution required; retain bundled license and give credit with source link to cover attribution.
+
+Project use: Best atmospheric background match: distant factory silhouettes and foreground scaffolding. Floodwater/fog/lighting still need to be implemented in Godot.
+
+This folder is a private local working collection. Original creator retains rights where applicable.

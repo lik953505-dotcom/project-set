@@ -1,0 +1,13 @@
+Industrial Punk
+Creator: GiMiCkO
+Official source: https://gimicko.itch.io/industrial-punk
+Checked: 2026-12-11 (Toronto)
+Download cost: $0; no paid expansion purchased
+
+Included: 480 individual 16 x 16 tiles, PNG atlas 480 x 256, Aseprite source and mockups.
+
+License: CC0, according to official page.
+
+Project use: Chapter 1 settlement and salvage district; use selected muted metal/concrete tiles. Default mockup is very bright, so do not use its full palette unchanged.
+
+This folder is a private local working collection. Original creator retains rights where applicable.
