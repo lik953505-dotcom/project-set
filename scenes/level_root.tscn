@@ -2,28 +2,33 @@
 
 [ext_resource type="Script" uid="uid://clu0jrhbq3mln" path="res://src/Network/RobotLanSession.cs" id="3_w3gk0"]
 [ext_resource type="PackedScene" uid="uid://bflhcj3hpyxjm" path="res://scenes/Maps/01_Starting_Area.tscn" id="room_00"]
-[ext_resource type="PackedScene" uid="uid://dh1ivpc20xy8q" path="res://scenes/Maps/02_Relay_Cistern.tscn" id="room_01"]
-[ext_resource type="PackedScene" uid="uid://b1qrxrdo2gx7d" path="res://scenes/Maps/03_Transit_Vault.tscn" id="room_02"]
-[ext_resource type="PackedScene" uid="uid://hb84v7qajyba" path="res://scenes/Maps/04_Tram_Approach.tscn" id="room_03"]
-[ext_resource type="PackedScene" uid="uid://c8cmslvtws40f" path="res://scenes/Maps/05_Root_Gallery.tscn" id="room_04"]
-[ext_resource type="PackedScene" uid="uid://dd3tdn7b4w1q3" path="res://scenes/Maps/06_Viaduct_Remains.tscn" id="room_05"]
-[ext_resource type="PackedScene" uid="uid://cx4tdboaffhtm" path="res://scenes/Maps/07_Sluice_Walk.tscn" id="room_06"]
-[ext_resource type="PackedScene" uid="uid://dajur73ov6gae" path="res://scenes/Maps/08_Filter_Chamber.tscn" id="room_07"]
-[ext_resource type="PackedScene" uid="uid://bwh28w4sb6cfm" path="res://scenes/Maps/09_Overflow_Balcony.tscn" id="room_08"]
-[ext_resource type="PackedScene" uid="uid://dgif408rregon" path="res://scenes/Maps/10_Arrival_Concourse.tscn" id="room_09"]
-[ext_resource type="PackedScene" uid="uid://j3j4rv2fphf2" path="res://scenes/Maps/11_Departure_Gallery.tscn" id="room_10"]
-[ext_resource type="PackedScene" uid="uid://bubif2pgpxvbe" path="res://scenes/Maps/12_Last_Moonlight.tscn" id="room_11"]
-[ext_resource type="Script" path="res://src/Level/LevelManager.cs" id="room_manager"]
 
 [node name="LevelRoot" type="Node2D" unique_id=1389635528]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1836683121]
 script = ExtResource("3_w3gk0")
 
+[node name="HostButton" type="Button" parent="CanvasLayer" unique_id=183906450]
+offset_left = 105.0
+offset_top = 61.0
+offset_right = 113.0
+offset_bottom = 69.0
+text = "Host"
+
+[node name="JoinButton" type="Button" parent="CanvasLayer" unique_id=981404931]
+offset_left = 195.0
+offset_top = 61.0
+offset_right = 233.0
+offset_bottom = 92.0
+text = "Join"
+
+[node name="StatusLabel" type="Label" parent="CanvasLayer" unique_id=1581502709]
+offset_left = 280.0
+offset_top = 66.0
+offset_right = 334.0
+offset_bottom = 89.0
+text = "Status:"
+
 [node name="Rooms" type="Node2D" parent="." unique_id=634548529]
-script = ExtResource("room_manager")
-RoomScenes = Array[PackedScene]([ExtResource("room_00"), ExtResource("room_01"), ExtResource("room_02"), ExtResource("room_03"), ExtResource("room_04"), ExtResource("room_05"), ExtResource("room_06"), ExtResource("room_07"), ExtResource("room_08"), ExtResource("room_09"), ExtResource("room_10"), ExtResource("room_11")])
-RoomTitles = Array[String](["Starting Area", "Relay Cistern", "Transit Vault", "Tram Approach", "Root Gallery", "Viaduct Remains", "Sluice Walk", "Filter Chamber", "Overflow Balcony", "Arrival Concourse", "Departure Gallery", "Last Moonlight"])
-UseLan = null
 
 [node name="StartRoom" parent="Rooms" unique_id=1258100187 instance=ExtResource("room_00")]

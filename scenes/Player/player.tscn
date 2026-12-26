@@ -84,7 +84,7 @@ animations = [{
 size = Vector2(6, 12.9)
 
 [node name="Player" type="CharacterBody2D" unique_id=857412747]
-position = Vector2(175, 223)
+scale = Vector2(3, 3)
 script = ExtResource("1_uiqp4")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=395051605]
@@ -121,7 +121,7 @@ script = ExtResource("5_wwtew")
 broadcast = 2
 refresh_rate = 60
 node_path = NodePath("..")
-properties = PackedStringArray("GobalPosition")
+properties = PackedStringArray("global_position")
 interpolated = true
 interpolation_speed = 60.0
 extrapolated = false

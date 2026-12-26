@@ -9,6 +9,7 @@
 script = ExtResource("1_yqjtg")
 
 [node name="Players" type="Node2D" parent="." unique_id=295046870]
+position = Vector2(138, 195)
 script = ExtResource("2_lnu2h")
 PlayerScene = ExtResource("3_lbhrr")
 
