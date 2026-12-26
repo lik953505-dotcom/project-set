@@ -22,7 +22,7 @@ public partial class Spring : Area2D
 	private void OnBodyEntered(Node2D body)
 	{
 		// Ignore objects that are not robots.
-		if (body is not Robot robot)
+		if (body is not Player robot)
 		{
 			return;
 		}

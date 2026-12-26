@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b3c50thb1i8mo"]
 
-[ext_resource type="Script" path="res://src/Robot/Robot.cs" id="1_uiqp4"]
+[ext_resource type="Script" uid="uid://3hnpooo1b2u8" path="res://src/Player/Player.cs" id="1_uiqp4"]
 [ext_resource type="Texture2D" uid="uid://o7yvym7jepeu" path="res://assets/Characters/Player.png" id="2_hvfru"]
-[ext_resource type="Script" path="res://scenes/Robot/AnimatedSprite2d.cs" id="3_a06cl"]
-[ext_resource type="PackedScene" path="res://scenes/Robot/area_2d.tscn" id="4_dl1wr"]
+[ext_resource type="Script" uid="uid://csqtlonwqtgof" path="res://src/Player/AnimatedSprite2d.gd" id="3_a06cl"]
+[ext_resource type="PackedScene" uid="uid://beuv57m6cbhkt" path="res://scenes/Player/carry_area.tscn" id="4_dl1wr"]
 [ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="5_wwtew"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i42o3"]

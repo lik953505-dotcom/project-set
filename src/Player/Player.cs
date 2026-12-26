@@ -2,7 +2,7 @@ using Godot;
 // control player movement and input
 // assign player ownership
 
-public partial class Robot : CharacterBody2D
+public partial class Player : CharacterBody2D
 {
 	public const float Speed = 300.0f;
 	public const float JumpVelocity = -1000.0f;

@@ -27,7 +27,7 @@ public partial class RobotLanSession : Node
     {
         GD.Print("LAN ready, choose host or join");
         // Automatically join the lobby after successfully creating it
-        OnLobbyCreated("Test Lobby");
+        GDSync.CreateLobby("Test Lobby");
 
     }
 
@@ -43,7 +43,7 @@ public partial class RobotLanSession : Node
     private void OnLobbyCreated(string lobbyName)
     {
         GD.Print("Created Lobby: " + lobbyName);
-        OnLobbyJoined(lobbyName);
+        GDSync.JoinLobby(lobbyName);
     }
 
     private void OnLobbyCreationFailed(string lobbyName, int error)
@@ -51,7 +51,7 @@ public partial class RobotLanSession : Node
         GD.Print("Failed to create lobby ", lobbyName);
         // If the lobby already exists we can just join it instead
         if (error == (int)GDSync.LOBBY_CREATION_ERROR.LOBBY_ALREADY_EXISTS)
-            OnLobbyJoined(lobbyName);
+            GDSync.JoinLobby(lobbyName);
     }
 
     private void OnLobbyJoined(string lobbyName)
