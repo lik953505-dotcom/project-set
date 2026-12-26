@@ -74,6 +74,7 @@ public partial class RobotLanSession : CanvasLayer
     private void OnLobbyCreated(string lobbyName)
     {
         GD.Print("Created Lobby: " + lobbyName);
+        GDSync.JoinLobby("Test Lobby");
     }
 
     private void OnLobbyCreationFailed(string lobbyName, int error)

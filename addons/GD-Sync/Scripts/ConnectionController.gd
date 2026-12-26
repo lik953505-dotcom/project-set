@@ -282,7 +282,7 @@ func start_local_multiplayer() -> void:
 	
 	var rng : RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.randomize()
-	client_id = abs(rng.randi())
+	client_id = rng.randi_range(1, 2147483647)
 	logger.write_log("Local client id generated. <"+str(client_id)+">")
 	
 	if local_server.start_local_peer():
