@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://3hnpooo1b2u8" path="res://src/Player/Player.cs" id="1_uiqp4"]
 [ext_resource type="Texture2D" uid="uid://o7yvym7jepeu" path="res://assets/Characters/Player.png" id="2_hvfru"]
-[ext_resource type="Script" uid="uid://csqtlonwqtgof" path="res://src/Player/AnimatedSprite2d.gd" id="3_a06cl"]
+[ext_resource type="Script" uid="uid://dqpkvnosbpdvd" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimatedSprite2D.gd" id="3_uiqp4"]
 [ext_resource type="PackedScene" uid="uid://beuv57m6cbhkt" path="res://scenes/Player/carry_area.tscn" id="4_dl1wr"]
 [ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="5_wwtew"]
 
@@ -88,15 +88,13 @@ scale = Vector2(3, 3)
 script = ExtResource("1_uiqp4")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=395051605]
-scale = Vector2(3, 3)
 zoom = Vector2(2, 2)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=594013176]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_yqjtg")
-animation = &"jump"
-frame_progress = 0.20680475
-script = ExtResource("3_a06cl")
+animation = &"idle"
+script = ExtResource("3_uiqp4")
 metadata/_custom_type_script = "uid://dqpkvnosbpdvd"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=952161864]

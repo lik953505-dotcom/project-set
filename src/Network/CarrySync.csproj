@@ -2,10 +2,10 @@ using Godot;
 
 public class CarrySync
 {
-    private readonly CharacterBody2D localRobot;
-    private readonly CharacterBody2D remoteRobot;
-    private readonly RobotCarry localCarry;
-    private readonly RobotCarry remoteCarry;
+    private  CharacterBody2D localRobot;
+    private  CharacterBody2D remoteRobot;
+    private  RobotCarry localCarry;
+    private  RobotCarry remoteCarry;
     private bool lastSentCarryState;
 
     public bool LocalRobotIsCarrying => localCarry.IsAttached;

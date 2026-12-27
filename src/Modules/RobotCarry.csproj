@@ -2,36 +2,64 @@ using Godot;
 
 public partial class RobotCarry : Area2D
 {
-    // The carrier lifts the rider.
+    // Player references
     private CharacterBody2D carrier;
     private CharacterBody2D rider;
+
+    // Node references
     private Marker2D carryPoint;
     private CollisionShape2D riderCollisionShape;
     private CollisionShape2D upperCollisionShape;
-    private AnimatedSprite2D riderAnimatedSprite;
 
+    // Previous rider state
     private bool riderCollisionWasDisabled;
     private bool riderPhysicsWasRunning;
 
-    public bool IsAttached { get; private set; }
+    // Current carry state
     public Vector2 CarryPosition => carryPoint.GlobalPosition;
 
-    public void Configure(CharacterBody2D carrier, CharacterBody2D rider)
+    public override void _Ready()
     {
-        this.carrier = carrier;
-        this.rider = rider;
-
+        // get its own player node
+        carrier = GetParent<Player>();
         carryPoint = carrier.GetNode<Marker2D>("CarryPoint");
-        riderCollisionShape = rider.GetNode<CollisionShape2D>("CollisionShape2D");
-        riderAnimatedSprite = rider.GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+    }
 
-        // MoveAndSlide checks both shapes on the carrier as one body.
-        upperCollisionShape = carrier.GetNode<CollisionShape2D>("RiderCollisionShape");
-        upperCollisionShape.Shape = riderCollisionShape.Shape;
-        upperCollisionShape.Transform = carryPoint.Transform * riderCollisionShape.Transform;
+    public bool IsCarrying()
+    {
+        if (rider != null)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    public void Attach(Player target)
+    {
+        rider = target;
+        rider.SetPhysicsProcess(false);
+    }
+    public void Detach()
+    {
+        rider.SetPhysicsProcess(true);
+        rider = null;
+    }
 
-        // Follow after the network session has moved the remote carrier.
-        ProcessPhysicsPriority = 1;
+    private Player FindTeammate()
+    {
+        foreach (Node2D body in GetOverlappingBodies())
+        {
+            if (body is Player player
+                && player != carrier
+                && player.Visible)
+            {
+                return player;
+            }
+        }
+
+        return null;
     }
 
     public bool CanLift(bool grounded)

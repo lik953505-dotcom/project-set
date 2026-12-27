@@ -16,7 +16,7 @@ public partial class RobotLanSession : CanvasLayer
         joinButton = GetNode<Button>("JoinButton");
         statusLabel = GetNode<Label>("StatusLabel");
 
-// listen for player input
+        // listen for player input
         hostButton.Pressed += HostGame;
         joinButton.Pressed += JoinGame;
 

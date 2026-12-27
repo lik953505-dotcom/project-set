@@ -1,5 +1,6 @@
+using System.Runtime.CompilerServices;
 using Godot;
-// control player movement and input
+// control player movement and input, animation
 // assign player ownership
 
 public partial class Player : CharacterBody2D
@@ -10,7 +11,7 @@ public partial class Player : CharacterBody2D
 	private AnimatedSprite2D animatedSprite;
 	private RobotCarry robotCarry;
 
-	
+
 	private Callable ownerChangedCallback;
 	// Callable is a method reference, used for signal callback
 
@@ -62,7 +63,7 @@ public partial class Player : CharacterBody2D
 		float horizontalDirection = Input.GetAxis("left", "right");
 		velocity.X = horizontalDirection * Speed;
 
-		if (IsOnFloor() == false)
+		if (!IsOnFloor())
 		{
 			velocity = velocity + GetGravity() * (float)delta;
 		}
@@ -73,9 +74,46 @@ public partial class Player : CharacterBody2D
 
 		Velocity = velocity;
 		MoveAndSlide();
-
+		UpdateAnimation();
 	}
-	private void Spawn() {
+
+	private void UpdateAnimation()
+	{
+		float horizontalSpeed = Velocity.X;
+		bool moving = !Mathf.IsZeroApprox(horizontalSpeed);
+		if (moving)
+		{
+			animatedSprite.FlipH = horizontalSpeed < 0;
+		}
+
+		// Update the animation state.
+		if (!IsOnFloor())
+		{
+			PlayAnimation("jump");
+		}
+		else if (moving)
+		{
+			PlayAnimation("walk", Mathf.Abs(horizontalSpeed) / Speed);
+		}
+		else
+		{
+			PlayAnimation("idle");
+		}
+	}
+	private void PlayAnimation(string name, float speed = 1.0f)
+	{
+		animatedSprite.SpeedScale = speed;
+
+		// Only synchronize when the animation changes or stops
+		if (animatedSprite.Animation != name || !animatedSprite.IsPlaying())
+		{
+			animatedSprite.Call("play_synced", name);
+		}
+	}
+
+	// use them in future
+	private void Spawn()
+	{
 		if (!GDSync.IsGDSyncOwner(this))
 		{
 			return;
