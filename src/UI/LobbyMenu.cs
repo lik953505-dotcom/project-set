@@ -10,14 +10,11 @@ public partial class LobbyMenu : Control
 
     public override void _Ready()
     {
-        hostButton = GetNode<Button>(
-    "PanelContainer/VBoxContainer/HostButton");
+        hostButton = GetNode<Button>("PanelContainer/VBoxContainer/HostButton");
 
-        joinButton = GetNode<Button>(
-            "PanelContainer/VBoxContainer/JoinButton");
+        joinButton = GetNode<Button>("PanelContainer/VBoxContainer/JoinButton");
 
-        statusLabel = GetNode<Label>(
-            "PanelContainer/VBoxContainer/StatusLabel");
+        statusLabel = GetNode<Label>("PanelContainer/VBoxContainer/StatusLabel");
 
         UpdateMenu("Starting LAN...", false);
     }

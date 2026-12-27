@@ -9,7 +9,7 @@ public partial class Player : CharacterBody2D
 	public const float JumpVelocity = -1000.0f;
 
 	private AnimatedSprite2D animatedSprite;
-	//private RobotCarry robotCarry;
+	private RobotCarry robotCarry;
 
 
 	private Callable ownerChangedCallback;
@@ -18,7 +18,7 @@ public partial class Player : CharacterBody2D
 	public override void _Ready()
 	{
 		animatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-//robotCarry = GetNodeOrNull<RobotCarry>("CarryArea");
+		robotCarry = GetNodeOrNull<RobotCarry>("CarryArea");
 
 		// Listen for ownership changes
 		ownerChangedCallback = Callable.From<int>(OnOwnerChanged);
@@ -43,7 +43,7 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 		// Press Q to lift your teammate. Press Q again to release them.
-		//if (robotCarry != null && Input.IsActionJustPressed("Stack"))
+		if (robotCarry != null && Input.IsActionJustPressed("Stack"))
 		{
 			//tight
 			int facingDirection = 1;
@@ -55,7 +55,7 @@ public partial class Player : CharacterBody2D
 			// offset to relase robot on ground
 			Vector2 releasePosition = GlobalPosition + new Vector2(facingDirection * 24.0f, 0.0f);
 			Vector2 releaseVelocity = new Vector2(facingDirection * 120.0f, -150.0f);
-			//robotCarry.ToggleCarry(IsOnFloor(), releasePosition, releaseVelocity);
+			robotCarry.ToggleCarry();
 		}
 
 		// Use A and D to move left and right, and W to jump.

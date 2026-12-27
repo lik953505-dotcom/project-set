@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cp25cvmsisgsu"]
 
-[ext_resource type="Script" path="res://src/UI/ButtonMananger.cs" id="1_opjng"]
+[ext_resource type="Script" uid="uid://bpndh8renx6mc" path="res://src/UI/LobbyMenu.cs" id="1_opjng"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opjng"]
 bg_color = Color(0.3384714, 0.59270227, 1, 1)
