@@ -77,6 +77,10 @@ public partial class RobotLanSession : Node
     {
         GD.Print("Lobby join failed ", lobbyName);
         GD.Print((GDSync.LOBBY_JOIN_ERROR)error);
+        UpdateMenu(
+        $"Join failed: {(GDSync.LOBBY_JOIN_ERROR)error}",
+        true
+    );
     }
     private void UpdateMenu(string message, bool canChoose)
     {

@@ -4,7 +4,7 @@
 
 [node name="Lobby Menu" type="Node2D" unique_id=929305869]
 
-[node name="Button mananger" type="Control" parent="." unique_id=1212333615]
+[node name="Lobby Menu" type="Control" parent="." unique_id=1212333615]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 56.0
@@ -13,7 +13,7 @@ offset_right = 96.0
 offset_bottom = 91.0
 script = ExtResource("1_opjng")
 
-[node name="Host" type="Button" parent="Button mananger" unique_id=837895808]
+[node name="HostButton" type="Button" parent="Lobby Menu" unique_id=837895808]
 layout_mode = 0
 offset_left = -33.0
 offset_top = 2.0
@@ -21,16 +21,15 @@ offset_right = 11.0
 offset_bottom = 33.0
 text = "Host"
 
-[node name="Join" type="Button" parent="Button mananger" unique_id=1375064544]
+[node name="JoinButton" type="Button" parent="Lobby Menu" unique_id=1375064544]
 layout_mode = 0
 offset_left = -32.0
 offset_top = 52.0
 offset_right = 6.0
 offset_bottom = 83.0
-button_mask = 0
 text = "Join"
 
-[node name="Label" type="Label" parent="Button mananger" unique_id=1119138734]
+[node name="StatusLabel" type="Label" parent="Lobby Menu" unique_id=1119138734]
 layout_mode = 0
 offset_left = -33.0
 offset_top = -38.0

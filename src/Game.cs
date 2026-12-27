@@ -15,17 +15,17 @@ public partial class Game : Node2D
 
 	private bool IsGameRunning { get; set; }
 	public override void _Ready()
-{
-    RobotLanSession session =
-        GetNode<RobotLanSession>("RobotLanSession");
+	{
+		RobotLanSession session =
+			GetNode<RobotLanSession>("LevelRoot/LanSession");
 
-    LobbyMenu menu =
-        GetNode<LobbyMenu>("CanvasLayer/LobbyMenu");
+		LobbyMenu menu =
+			GetNode<LobbyMenu>("Lobby Menu/Lobby Menu");
 
-    menu.ConnectToSession(session);
+		menu.ConnectToSession(session);
 
-    session.StartLan();
-}
+		session.StartLan();
+	}
 
 	public void EndGame()
 	{
