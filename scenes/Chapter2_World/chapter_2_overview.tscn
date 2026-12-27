@@ -1,0 +1,90 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-1.tscn" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-2.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-3.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-4.tscn" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-5.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-6.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-7.tscn" id="r7"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-8.tscn" id="r8"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-9.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-10.tscn" id="r10"]
+[ext_resource type="Script" path="res://scenes/SET_World/Shared/live_layout.gd" id="live_layout"]
+[sub_resource type="Gradient" id="dash_gradient"]
+offsets = PackedFloat32Array(0, 0.48, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0)
+[sub_resource type="GradientTexture2D" id="dash_texture"]
+gradient = SubResource("dash_gradient")
+width = 32
+height = 2
+fill_from = Vector2(0, 0)
+fill_to = Vector2(1, 0)
+[node name="Chapter_2" type="Node2D"]
+script = ExtResource("live_layout")
+dash_texture = SubResource("dash_texture")
+chapter = 2
+metadata/purpose = "Overview only: 10 separate inherited rooms, dashed links, no gameplay world assembly"
+[node name="Connections" type="Node2D" parent="."]
+z_index = -1
+[node name="Rooms" type="Node2D" parent="."]
+[node name="Labels" type="Node2D" parent="."]
+[node name="2-1" parent="Rooms" instance=ExtResource("r1")]
+position = Vector2(432, 4608)
+[node name="Label_2-1" type="Label" parent="Labels"]
+position = Vector2(432, 4544)
+text = "2-1"
+theme_override_font_sizes/font_size = 42
+[node name="2-2" parent="Rooms" instance=ExtResource("r2")]
+position = Vector2(2832, 4896)
+[node name="Label_2-2" type="Label" parent="Labels"]
+position = Vector2(2832, 4832)
+text = "2-2"
+theme_override_font_sizes/font_size = 42
+[node name="2-3" parent="Rooms" instance=ExtResource("r3")]
+position = Vector2(5664, 4320)
+[node name="Label_2-3" type="Label" parent="Labels"]
+position = Vector2(5664, 4256)
+text = "2-3"
+theme_override_font_sizes/font_size = 42
+[node name="2-4" parent="Rooms" instance=ExtResource("r4")]
+position = Vector2(8640, 4032)
+[node name="Label_2-4" type="Label" parent="Labels"]
+position = Vector2(8640, 3968)
+text = "2-4"
+theme_override_font_sizes/font_size = 42
+[node name="2-5" parent="Rooms" instance=ExtResource("r5")]
+position = Vector2(528, 2304)
+[node name="Label_2-5" type="Label" parent="Labels"]
+position = Vector2(528, 2240)
+text = "2-5"
+theme_override_font_sizes/font_size = 42
+[node name="2-6" parent="Rooms" instance=ExtResource("r6")]
+position = Vector2(2928, 2016)
+[node name="Label_2-6" type="Label" parent="Labels"]
+position = Vector2(2928, 1952)
+text = "2-6"
+theme_override_font_sizes/font_size = 42
+[node name="2-7" parent="Rooms" instance=ExtResource("r7")]
+position = Vector2(6048, 1632)
+[node name="Label_2-7" type="Label" parent="Labels"]
+position = Vector2(6048, 1568)
+text = "2-7"
+theme_override_font_sizes/font_size = 42
+[node name="2-8" parent="Rooms" instance=ExtResource("r8")]
+position = Vector2(8400, 2400)
+[node name="Label_2-8" type="Label" parent="Labels"]
+position = Vector2(8400, 2336)
+text = "2-8"
+theme_override_font_sizes/font_size = 42
+[node name="2-9" parent="Rooms" instance=ExtResource("r9")]
+position = Vector2(2880, 576)
+[node name="Label_2-9" type="Label" parent="Labels"]
+position = Vector2(2880, 512)
+text = "2-9"
+theme_override_font_sizes/font_size = 42
+[node name="2-10" parent="Rooms" instance=ExtResource("r10")]
+position = Vector2(5856, 192)
+[node name="Label_2-10" type="Label" parent="Labels"]
+position = Vector2(5856, 128)
+text = "2-10"
+theme_override_font_sizes/font_size = 42

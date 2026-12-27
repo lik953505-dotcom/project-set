@@ -1,0 +1,59 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/Robot/robot.tscn" id="robot"]
+[ext_resource type="Script" path="res://src/Level/LevelManager.cs" id="manager"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/Maps/1-1.tscn" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/Maps/1-9.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/Maps/1-8.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/Maps/1-2.tscn" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/Maps/1-6.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/Maps/1-4.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/Maps/1-7.tscn" id="r7"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/Maps/1-5.tscn" id="r8"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/Maps/1-3.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter1_World/Maps/1-10.tscn" id="r10"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-1.tscn" id="r11"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-2.tscn" id="r12"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-3.tscn" id="r13"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-4.tscn" id="r14"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-5.tscn" id="r15"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-6.tscn" id="r16"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-7.tscn" id="r17"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-8.tscn" id="r18"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-9.tscn" id="r19"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter2_World/Maps/2-10.tscn" id="r20"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter3_World/Maps/3-1.tscn" id="r21"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter3_World/Maps/3-2.tscn" id="r22"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter3_World/Maps/3-3.tscn" id="r23"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter3_World/Maps/3-4.tscn" id="r24"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter3_World/Maps/3-5.tscn" id="r25"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter3_World/Maps/3-6.tscn" id="r26"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter3_World/Maps/3-7.tscn" id="r27"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter3_World/Maps/3-8.tscn" id="r28"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter3_World/Maps/3-9.tscn" id="r29"]
+[ext_resource type="PackedScene" path="res://scenes/Chapter3_World/Maps/3-10.tscn" id="r30"]
+[node name="SET_World" type="Node2D"]
+metadata/stage = "Open layout review, no puzzle gates"
+[node name="Robot" parent="." instance=ExtResource("robot")]
+position = Vector2(264, 504.75)
+scale = Vector2(3, 3)
+[node name="Camera2D" parent="Robot" index="0"]
+zoom = Vector2(1, 1)
+enabled = true
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+[node name="Robot2" parent="." instance=ExtResource("robot")]
+position = Vector2(306, 504.75)
+scale = Vector2(3, 3)
+[node name="Camera2D" parent="Robot2" index="0"]
+zoom = Vector2(1, 1)
+enabled = false
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+[node name="Rooms" type="Node2D" parent="."]
+script = ExtResource("manager")
+UseLan = false
+RoomScenes = Array[PackedScene]([ExtResource("r1"), ExtResource("r4"), ExtResource("r9"), ExtResource("r6"), ExtResource("r8"), ExtResource("r5"), ExtResource("r7"), ExtResource("r3"), ExtResource("r2"), ExtResource("r10"), ExtResource("r11"), ExtResource("r12"), ExtResource("r13"), ExtResource("r14"), ExtResource("r15"), ExtResource("r16"), ExtResource("r17"), ExtResource("r18"), ExtResource("r19"), ExtResource("r20"), ExtResource("r21"), ExtResource("r22"), ExtResource("r23"), ExtResource("r24"), ExtResource("r25"), ExtResource("r26"), ExtResource("r27"), ExtResource("r28"), ExtResource("r29"), ExtResource("r30")])
+RoomTitles = Array[String](["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10", "3-1", "3-2", "3-3", "3-4", "3-5", "3-6", "3-7", "3-8", "3-9", "3-10"])
+[node name="StartRoom" parent="Rooms" instance=ExtResource("r1")]
+[editable path="Robot"]
+[editable path="Robot2"]

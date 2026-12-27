@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" path="res://scenes/SET_World/Shared/Tilesets/Terrain.tres" id="terrain"]
+[ext_resource type="TileSet" path="res://scenes/SET_World/Shared/Tilesets/Platforms.tres" id="ledges"]
+
+[node name="template" type="Node2D"]
+metadata/layout_stage = "Structure only; no puzzle gates"
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -20
+[node name="BackgroundLayers" type="Node2D" parent="Background"]
+[node name="SharedBackground" type="Node2D" parent="Background/BackgroundLayers"]
+[node name="Backdrop" type="Polygon2D" parent="Background/BackgroundLayers/SharedBackground"]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+color = Color(0.035, 0.055, 0.075, 1)
+[node name="Decorations" type="Node2D" parent="Background"]
+[node name="Environment" type="Node2D" parent="."]
+[node name="Terrain" type="TileMapLayer" parent="Environment"]
+tile_set = ExtResource("terrain")
+modulate = Color(0.66, 0.76, 0.78, 1)
+scale = Vector2(3, 3)
+texture_filter = 1
+[node name="OneWayPlatforms" type="TileMapLayer" parent="Environment"]
+tile_set = ExtResource("ledges")
+modulate = Color(0.66, 0.76, 0.78, 1)
+scale = Vector2(3, 3)
+texture_filter = 1
+[node name="TerrainShadow" type="Node2D" parent="Environment"]
+[node name="InteractiveObjects" type="Node2D" parent="."]
+[node name="Springs" type="Node2D" parent="InteractiveObjects"]
+[node name="MovingPlatforms" type="Node2D" parent="InteractiveObjects"]
+[node name="RoomKey" type="Node2D" parent="InteractiveObjects"]
+[node name="Checkpoints" type="Node2D" parent="InteractiveObjects"]
+[node name="SpawnPoints" type="Node2D" parent="."]
+[node name="Entry" type="Marker2D" parent="SpawnPoints"]
+[node name="Return" type="Marker2D" parent="SpawnPoints"]
+[node name="Exits" type="Node2D" parent="."]
