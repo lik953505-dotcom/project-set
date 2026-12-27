@@ -19,4 +19,3 @@ PlayerScene = ExtResource("3_lbhrr")
 [node name="Lobby Menu" parent="." unique_id=929305869 instance=ExtResource("5_iywne")]
 top_level = true
 position = Vector2(32, 18)
-scale = Vector2(2, 2)
