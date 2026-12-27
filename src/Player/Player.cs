@@ -55,7 +55,7 @@ public partial class Player : CharacterBody2D
 			// offset to relase robot on ground
 			Vector2 releasePosition = GlobalPosition + new Vector2(facingDirection * 24.0f, 0.0f);
 			Vector2 releaseVelocity = new Vector2(facingDirection * 120.0f, -150.0f);
-			robotCarry.ToggleCarry(IsOnFloor(), releasePosition, releaseVelocity);
+			//robotCarry.ToggleCarry(IsOnFloor(), releasePosition, releaseVelocity);
 		}
 
 		// Use A and D to move left and right, and W to jump.
