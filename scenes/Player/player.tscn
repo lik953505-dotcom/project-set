@@ -117,12 +117,10 @@ position = Vector2(0, -12)
 [node name="PropertySynchronizer" type="Node" parent="." unique_id=92188575]
 script = ExtResource("5_wwtew")
 broadcast = 2
-refresh_rate = 60
 node_path = NodePath("..")
-reliable = true
 properties = PackedStringArray("global_position")
 interpolated = true
-interpolation_speed = 60.0
+interpolation_speed = 30.0
 extrapolated = false
 max_extrapolation_time = 0.2
 metadata/_custom_type_script = "uid://fcoih1ax5dcs"

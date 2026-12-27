@@ -5,29 +5,8 @@
 
 [node name="LevelRoot" type="Node2D" unique_id=1389635528]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1836683121]
+[node name="LanSession" type="Node" parent="." unique_id=1199638525]
 script = ExtResource("3_w3gk0")
-
-[node name="HostButton" type="Button" parent="CanvasLayer" unique_id=183906450]
-offset_left = 99.0
-offset_top = 63.0
-offset_right = 143.0
-offset_bottom = 94.0
-text = "Host"
-
-[node name="JoinButton" type="Button" parent="CanvasLayer" unique_id=981404931]
-offset_left = 201.0
-offset_top = 65.0
-offset_right = 239.0
-offset_bottom = 96.0
-text = "Join"
-
-[node name="StatusLabel" type="Label" parent="CanvasLayer" unique_id=1581502709]
-offset_left = 280.0
-offset_top = 66.0
-offset_right = 334.0
-offset_bottom = 89.0
-text = "Status:"
 
 [node name="Rooms" type="Node2D" parent="." unique_id=634548529]
 

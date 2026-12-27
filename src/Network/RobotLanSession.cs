@@ -1,27 +1,11 @@
 using System;
 using Godot;
 
-public partial class RobotLanSession : CanvasLayer
+public partial class RobotLanSession : Node
 {
-    // tempory menu system, will be removed to UI
-    private Button hostButton;
-    private Button joinButton;
-    private Label statusLabel;
-
-
     public override void _Ready()
 
     {
-        hostButton = GetNode<Button>("HostButton");
-        joinButton = GetNode<Button>("JoinButton");
-        statusLabel = GetNode<Label>("StatusLabel");
-
-        // listen for player input
-        hostButton.Pressed += HostGame;
-        joinButton.Pressed += JoinGame;
-
-        UpdateMenu("Starting LAN...", false);
-
 
         // Subscribe to the signals
         GDSync.Connected += OnConnected;
@@ -33,26 +17,25 @@ public partial class RobotLanSession : CanvasLayer
         GDSync.LobbyJoined += OnLobbyJoined;
         GDSync.LobbyJoinFailed += OnLobbyJoinFailed;
 
-
+    }
+    public event Action<string, bool> StatusChanged;
+    public void StartLan()
+    {
         GDSync.StartLocalMultiplayer();
     }
+
     public void HostGame()
     {
+        UpdateMenu("Creating lobby...", false);
         GDSync.CreateLobby("Test Lobby", playerLimit: 2);
     }
 
     public void JoinGame()
     {
+        UpdateMenu("Joining lobby...", false);
         GDSync.JoinLobby("Test Lobby");
     }
 
-    private void UpdateMenu(string message, bool canChoose)
-    {
-        statusLabel.Text = message;
-
-        hostButton.Disabled = !canChoose;
-        joinButton.Disabled = !canChoose;
-    }
 
     private void OnConnected()
     {
@@ -63,7 +46,11 @@ public partial class RobotLanSession : CanvasLayer
 
     private void OnConnectionFailed(int error)
     {
-        UpdateMenu($"LAN failed ({error})", false);
+        UpdateMenu(
+            $"LAN failed: {(GDSync.CONNECTION_FAILED)error}",
+            false
+        );
+
         if (error == (int)GDSync.CONNECTION_FAILED.INVALID_PUBLIC_KEY)
             GD.PushError("The public or private key you entered were invalid.");
 
@@ -80,9 +67,6 @@ public partial class RobotLanSession : CanvasLayer
     private void OnLobbyCreationFailed(string lobbyName, int error)
     {
         GD.Print("Failed to create lobby ", lobbyName);
-        // If the lobby already exists we can just join it instead
-        if (error == (int)GDSync.LOBBY_CREATION_ERROR.LOBBY_ALREADY_EXISTS)
-            GDSync.JoinLobby(lobbyName);
     }
 
     private void OnLobbyJoined(string lobbyName)
@@ -92,8 +76,13 @@ public partial class RobotLanSession : CanvasLayer
     private void OnLobbyJoinFailed(string lobbyName, int error)
     {
         GD.Print("Lobby join failed ", lobbyName);
+        GD.Print((GDSync.LOBBY_JOIN_ERROR)error);
     }
-
+    private void UpdateMenu(string message, bool canChoose)
+    {
+        GD.Print(message);
+        StatusChanged?.Invoke(message, canChoose);
+    }
     public override void _ExitTree()
     {
         // unsubscribe to the signals
@@ -106,7 +95,5 @@ public partial class RobotLanSession : CanvasLayer
         GDSync.LobbyJoined -= OnLobbyJoined;
         GDSync.LobbyJoinFailed -= OnLobbyJoinFailed;
 
-        hostButton.Pressed -= HostGame;
-        joinButton.Pressed -= JoinGame;
     }
 }

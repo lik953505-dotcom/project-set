@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://baqsnhrjbriuc" path="res://src/Player/PlayerSpawner.cs" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://dt0kn3s4vwupw" path="res://scenes/level_root.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://b3c50thb1i8mo" path="res://scenes/Player/player.tscn" id="3_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://cp25cvmsisgsu" path="res://scenes/UI/lobby_menu.tscn" id="5_iywne"]
 
 [node name="Game" type="Node2D" unique_id=784956701]
 script = ExtResource("1_yqjtg")
@@ -14,3 +15,6 @@ script = ExtResource("2_lnu2h")
 PlayerScene = ExtResource("3_lbhrr")
 
 [node name="LevelRoot" parent="." unique_id=1389635528 instance=ExtResource("2_yqjtg")]
+
+[node name="Lobby Menu" parent="." unique_id=929305869 instance=ExtResource("5_iywne")]
+position = Vector2(6, -12)
