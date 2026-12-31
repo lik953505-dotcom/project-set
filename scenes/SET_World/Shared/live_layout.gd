@@ -223,12 +223,26 @@ func _raster_tiles(image: Image, layer: TileMapLayer, bounds: Rect2, factor: flo
 		image.blend_rect(cache[key], Rect2i(Vector2i.ZERO, dimensions), _pixel(origin, bounds, factor))
 
 func _raster_objects(image: Image, node: Node, bounds: Rect2, factor: float) -> void:
+	if node is CanvasItem and not node.visible: return
+	if node is TileMapLayer:
+		_raster_tiles(image, node, bounds, factor, {})
+	if node is Polygon2D:
+		var points := PackedVector2Array()
+		for p in node.polygon: points.append(Vector2(_pixel(to_local(node.to_global(p)), bounds, factor)))
+		_raster_polygon(image, points, node.color)
+	if node is Line2D:
+		for i in range(node.points.size() - 1):
+			var a := Vector2(_pixel(to_local(node.to_global(node.points[i])), bounds, factor))
+			var b := Vector2(_pixel(to_local(node.to_global(node.points[i + 1])), bounds, factor))
+			var steps := maxi(1, ceili(a.distance_to(b)))
+			for step in steps + 1:
+				image.fill_rect(Rect2i(Vector2i(a.lerp(b, float(step) / steps)), Vector2i.ONE), node.default_color)
 	var texture: Texture2D
 	if node is AnimatedSprite2D and node.sprite_frames != null:
 		texture = node.sprite_frames.get_frame_texture(node.animation, 0)
 	elif node is Sprite2D: texture = node.texture
 	if texture != null:
-		var art := texture.get_image()
+		var art: Image = texture.get_image().duplicate()
 		var dimensions := Vector2i((Vector2(art.get_size()) * node.global_transform.get_scale() * factor).ceil())
 		if dimensions.x > 0 and dimensions.y > 0:
 			var origin := to_local(node.to_global(-Vector2(art.get_size()) / 2.0))
@@ -263,6 +277,7 @@ func _export_png() -> void:
 		for name in ["Terrain", "OneWayPlatforms"]:
 			_raster_tiles(image, room.get_node("Environment/" + name), bounds, factor, cache)
 		_raster_objects(image, room.get_node("InteractiveObjects"), bounds, factor)
+		_raster_objects(image, room.get_node("Exits"), bounds, factor)
 		_raster_text(image, str(room.name), _pixel(room.position + Vector2(0,-80), bounds, factor))
 	for node in get_node("Connections").get_children():
 		if node is Label: _raster_text(image, node.text.replace("→", ">"), _pixel(node.position, bounds, factor), 1)

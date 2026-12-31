@@ -1,0 +1,28 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/LevelObjects/InternalGate.cs" id="code"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Shared/LockedGate/LockedGate_Bars.png" id="art"]
+[sub_resource type="RectangleShape2D" id="barrier"]
+size = Vector2(48, 144)
+[node name="InternalGate" type="Node2D"]
+script = ExtResource("code")
+texture_filter = 1
+[node name="Barrier" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape2D" parent="Barrier"]
+shape = SubResource("barrier")
+[node name="Frame" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-28,-76,28,-76,28,-68,-28,-68)
+color = Color(0.28,0.37,0.42,1)
+[node name="Bars" type="Node2D" parent="."]
+[node name="Metal" type="Sprite2D" parent="Bars"]
+texture = ExtResource("art")
+scale = Vector2(3,6)
+[node name="Indicator" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-15,-74,15,-74,15,-71,-15,-71)
+color = Color(0.9,0.65,0.28,1)
+[node name="Caption" type="Label" parent="."]
+position = Vector2(-8, -97)
+text = "A"
+theme_override_font_sizes/font_size = 12
+modulate = Color(0.65,0.77,0.8,1)

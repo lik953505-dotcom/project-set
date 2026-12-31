@@ -1,0 +1,18 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Shared/LockedGate/LockedGate_Bars.png" id="bars"]
+[node name="RoomExitDoor" type="Node2D"]
+texture_filter = 1
+[node name="Socket" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-24,-72,24,-72,24,72,-24,72)
+color = Color(0.025,0.04,0.055,1)
+[node name="Bars" type="Sprite2D" parent="."]
+texture = ExtResource("bars")
+scale = Vector2(2.9,6)
+[node name="Frame" type="Line2D" parent="."]
+points = PackedVector2Array(-24,72,-24,-72,24,-72,24,72,-24,72)
+width = 4.0
+default_color = Color(0.42,0.52,0.56,1)
+[node name="HeaderLight" type="Line2D" parent="."]
+points = PackedVector2Array(-18,-68,18,-68)
+width = 3.0
+default_color = Color(0.35,0.78,0.84,1)

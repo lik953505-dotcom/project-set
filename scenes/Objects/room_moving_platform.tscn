@@ -1,0 +1,44 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/LevelObjects/MovingPlatform.cs" id="motion"]
+[ext_resource type="TileSet" path="res://scenes/SET_World/Shared/Tilesets/Terrain.tres" id="tiles"]
+[sub_resource type="RectangleShape2D" id="surface"]
+size = Vector2(88,16)
+[node name="RoomMovingPlatform" type="AnimatableBody2D"]
+texture_filter = 1
+collision_mask = 0
+script = ExtResource("motion")
+[node name="PlatformTiles" type="TileMapLayer" parent="."]
+tile_set = ExtResource("tiles")
+collision_enabled = false
+[node name="Surface" type="CollisionShape2D" parent="."]
+position = Vector2(48,8)
+shape = SubResource("surface")
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(0.6666667,1)
+[node name="MetalBody" type="Polygon2D" parent="Visual"]
+z_index = 1
+polygon = PackedVector2Array(0,0,144,0,136,18,116,24,28,24,8,18)
+color = Color(0.41,0.45,0.48,1)
+[node name="TopPlate" type="Polygon2D" parent="Visual"]
+z_index = 1
+polygon = PackedVector2Array(2,0,142,0,138,6,6,6)
+color = Color(0.68,0.72,0.73,1)
+[node name="Underside" type="Polygon2D" parent="Visual"]
+z_index = 1
+polygon = PackedVector2Array(10,14,134,14,116,24,28,24)
+color = Color(0.19,0.25,0.28,1)
+[node name="CyanMark1" type="Line2D" parent="Visual"]
+z_index = 2
+points = PackedVector2Array(24,8,20,12,24,16,30,14)
+width = 3.0
+default_color = Color(0.30,0.76,0.80,1)
+[node name="CyanMark2" type="Line2D" parent="Visual"]
+z_index = 2
+points = PackedVector2Array(66,8,62,12,66,16,72,14)
+width = 3.0
+default_color = Color(0.30,0.76,0.80,1)
+[node name="CyanMark3" type="Line2D" parent="Visual"]
+z_index = 2
+points = PackedVector2Array(108,8,104,12,108,16,114,14)
+width = 3.0
+default_color = Color(0.30,0.76,0.80,1)
