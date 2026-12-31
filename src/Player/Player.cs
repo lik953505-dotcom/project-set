@@ -8,8 +8,12 @@ public partial class Player : CharacterBody2D
 	public const float Speed = 300.0f;
 	public const float JumpVelocity = -1000.0f;
 
+	// Shared by both robots so one key press is only used once.
+	private static bool magnetKeyWasDown;
 	private AnimatedSprite2D animatedSprite;
 	private RobotCarry robotCarry;
+	private ItemMagnet itemMagnet;
+	private Callable receiveMagnetPosition;
 
 
 	private Callable ownerChangedCallback;
@@ -19,10 +23,19 @@ public partial class Player : CharacterBody2D
 	{
 		animatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		robotCarry = GetNodeOrNull<RobotCarry>("CarryArea");
+		itemMagnet = GetNodeOrNull<ItemMagnet>("MagnetArea");
 
 		// Listen for ownership changes
 		ownerChangedCallback = Callable.From<int>(OnOwnerChanged);
 		GDSync.ConnectGDSyncOwnerChanged(this, ownerChangedCallback);
+
+		// Lets the robots find each other for the magnet.
+		AddToGroup("Robots");
+
+
+		// Lets the other computer call ReceiveMagnetPosition through GD-Sync.
+		receiveMagnetPosition = new Callable(this, nameof(ReceiveMagnetPosition));
+		GDSync.ExposeFunction(receiveMagnetPosition);
 
 	}
 
@@ -37,6 +50,8 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		bool isMagnetizing = itemMagnet != null && itemMagnet.IsMagnetized;
+
 		// only the owner can control the robot
 		if (!GDSync.IsGDSyncOwner(this))
 		{
@@ -56,6 +71,16 @@ public partial class Player : CharacterBody2D
 			Vector2 releasePosition = GlobalPosition + new Vector2(facingDirection * 24.0f, 0.0f);
 			Vector2 releaseVelocity = new Vector2(facingDirection * 120.0f, -150.0f);
 			robotCarry.ToggleCarry();
+
+		}
+		// Press M to pull your teammate in. They are let go when they arrive.
+		// This reads the M key directly, so no Input Map action is needed.
+		bool magnetKeyIsDown = Input.IsPhysicalKeyPressed(Key.M);
+		bool magnetKeyPressed = magnetKeyIsDown && magnetKeyWasDown == false;
+		magnetKeyWasDown = magnetKeyIsDown;
+		if (magnetKeyPressed)
+		{
+			UseMagnet();
 		}
 
 		// Use A and D to move left and right, and W to jump.
@@ -144,9 +169,69 @@ public partial class Player : CharacterBody2D
 		return true;
 	}
 
+
+
+	private bool FindMagnetTarget()
+	{
+		foreach (Node node in GetTree().GetNodesInGroup("Robots"))
+		{
+			if (node is Player otherPlayer && otherPlayer != this)
+			{
+				itemMagnet.Configure(this, otherPlayer);
+				return true;
+			}
+		}
+
+
+		return false;
+	}
+
+
+	private void UseMagnet()
+	{
+		if (itemMagnet == null)
+		{
+			GD.Print("Magnet: MagnetArea is missing or ItemMagnet.cs is not attached to it.");
+			return;
+		}
+
+
+		if (itemMagnet.IsMagnetized == false && FindMagnetTarget() == false)
+		{
+			GD.Print("Magnet: there is no other robot in the level.");
+			return;
+		}
+
+
+		itemMagnet.ToggleMagnet();
+	}
+
+
+	// Tells the computer that controls this robot where the magnet moved it.
+	public void SendMagnetPosition(Vector2 position)
+	{
+		if (GDSync.IsActive() && GDSync.GetLobbyPlayerCount() > 1)
+		{
+			GDSync.CallFunc(receiveMagnetPosition, position);
+		}
+	}
+
+
+	public void ReceiveMagnetPosition(Vector2 position)
+	{
+		// Only the computer that controls this robot runs its physics.
+		if (IsPhysicsProcessing() && position.IsFinite())
+		{
+			GlobalPosition = position;
+			Velocity = Vector2.Zero;
+		}
+	}
+
 	public override void _ExitTree()
 	{
 		// Stop listening for ownership changes
 		GDSync.DisconnectGDSyncOwnerChanged(this, ownerChangedCallback);
+
+		GDSync.HideFunction(receiveMagnetPosition);
 	}
 }

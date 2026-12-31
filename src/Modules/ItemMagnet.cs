@@ -285,9 +285,9 @@ public partial class ItemMagnet : Area2D
 
 
 			// Online, move the teammate on their own computer too.
-			if (target is Robot robot)
+			if (target is Player player)
 			{
-				robot.SendMagnetPosition(pullPosition);
+				player.SendMagnetPosition(pullPosition);
 			}
 		}
 		else if (IsSettling())
